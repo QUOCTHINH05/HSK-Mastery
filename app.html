@@ -59,6 +59,14 @@
                             class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all nav-tab"
                             :class="currentView === 'reader' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
                                 class="fa-solid fa-align-left mr-2"></i>Đọc văn bản</button>
+                        <button type="button" @click="showView('voice')"
+                            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all nav-tab"
+                            :class="currentView === 'voice' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
+                                class="fa-solid fa-microphone mr-2"></i>Giọng đọc</button>
+                        <button type="button" @click="showView('records')"
+                            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all nav-tab"
+                            :class="currentView === 'records' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
+                                class="fa-solid fa-trophy mr-2"></i>Kỷ lục</button>
                         <button type="button" @click="showView('notebook')"
                             class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all relative nav-tab"
                             :class="currentView === 'notebook' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
@@ -130,55 +138,6 @@
                             thách</strong> để bắt đầu.</p>
                 </section>
 
-                <section class="glass rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm">
-                    <h2 class="text-lg font-bold text-slate-900 mb-1">Kỷ lục cá nhân — {{ modeLabel }}</h2>
-                    <p class="text-sm text-slate-500 mt-1">Hiển thị kỷ lục tốt nhất cho mỗi số từ trong phiên, theo từng
-                        cấp HSK.</p>
-                    <div class="mt-4 overflow-x-auto">
-                        <table class="w-full text-sm">
-                            <thead>
-                                <tr class="text-left text-slate-600 text-xs">
-                                    <th class="px-3 py-2">Số từ</th>
-                                    <th class="px-3 py-2">HSK 1</th>
-                                    <th class="px-3 py-2">HSK 2</th>
-                                    <th class="px-3 py-2">HSK 3</th>
-                                    <th class="px-3 py-2">HSK 4</th>
-                                    <th class="px-3 py-2">HSK 5</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr v-for="n in wordCountOptions" :key="`rec-${n}`" class="border-t border-slate-100">
-                                    <td class="px-3 py-2 font-medium">{{ n }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 1), n) }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 2), n) }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 3), n) }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 4), n) }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 5), n) }}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <section class="glass rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm">
-                    <h2 class="text-lg font-bold text-slate-900 mb-1">Giọng đọc tiếng Trung</h2>
-                    <div class="space-y-3 mt-4">
-                        <label v-for="v in voiceOptions" :key="v.id"
-                            class="flex items-center gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all voice-option"
-                            :class="selectedVoiceId === v.id ? 'border-blue-500 bg-blue-50/80' : 'border-slate-100 bg-white hover:border-slate-200'">
-                            <input type="radio" class="sr-only" :value="v.id" v-model="selectedVoiceId">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg"
-                                :class="selectedVoiceId === v.id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'"><i
-                                    class="fa-solid fa-microphone"></i></span>
-                            <span class="flex-1"><span class="block font-semibold text-slate-900">{{ v.label
-                                    }}</span><span class="text-xs text-slate-500">{{ v.file }}</span></span>
-                            <button type="button" @click.stop.prevent="previewVoice(v.file)"
-                                class="shrink-0 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-blue-50 hover:text-blue-700"><i
-                                    class="fa-solid fa-headphones"></i></button>
-                        </label>
-                    </div>
-                </section>
-
                 <section>
                     <h2 class="text-lg font-bold text-slate-900 mb-4">Chọn cấp độ HSK</h2>
                     <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
@@ -208,6 +167,75 @@
                 </section>
             </main>
 
+            <main v-else-if="currentView === 'voice'" class="fade-in space-y-5">
+                <section class="glass rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+                            <i class="fa-solid fa-microphone"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-900">Giọng đọc tiếng Trung</h2>
+                            <p class="text-sm text-slate-500 mt-1">Chọn giọng dùng khi nghe từ vựng và đọc văn bản.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 mt-6">
+                        <label v-for="v in voiceOptions" :key="v.id"
+                            class="flex items-center gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all voice-option"
+                            :class="selectedVoiceId === v.id ? 'border-blue-500 bg-blue-50/80' : 'border-slate-100 bg-white hover:border-slate-200'">
+                            <input type="radio" class="sr-only" :value="v.id" v-model="selectedVoiceId">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg"
+                                :class="selectedVoiceId === v.id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'"><i
+                                    class="fa-solid fa-microphone"></i></span>
+                            <span class="flex-1"><span class="block font-semibold text-slate-900">{{ v.label
+                                    }}</span><span class="text-xs text-slate-500">{{ v.file }}</span></span>
+                            <button type="button" @click.stop.prevent="previewVoice(v.file)"
+                                class="shrink-0 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+                                :aria-label="`Nghe thử ${v.label}`" :title="`Nghe thử ${v.label}`"><i
+                                    class="fa-solid fa-headphones"></i></button>
+                        </label>
+                    </div>
+                </section>
+            </main>
+
+            <main v-else-if="currentView === 'records'" class="fade-in space-y-5">
+                <section class="glass rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span
+                            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+                            <i class="fa-solid fa-trophy"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-900">Kỷ lục cá nhân</h2>
+                            <p class="text-sm text-slate-500 mt-1">Kỷ lục tốt nhất theo chế độ, số từ và cấp HSK.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="text-left text-slate-600 text-xs">
+                                    <th class="px-3 py-2">Số từ</th>
+                                    <th class="px-3 py-2">HSK 1</th>
+                                    <th class="px-3 py-2">HSK 2</th>
+                                    <th class="px-3 py-2">HSK 3</th>
+                                    <th class="px-3 py-2">HSK 4</th>
+                                    <th class="px-3 py-2">HSK 5</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="n in wordCountOptions" :key="`rec-${n}`" class="border-t border-slate-100">
+                                    <td class="px-3 py-2 font-medium">{{ n }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 1), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 2), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 3), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 4), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 5), n) }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
             <main v-else-if="currentView === 'dictionary'" class="fade-in space-y-5">
                 <section class="glass rounded-3xl border border-slate-200/80 p-6 shadow-sm">
                     <div class="flex flex-wrap gap-2 items-center justify-between">
@@ -220,11 +248,21 @@
                         </div>
                     </div>
                     <div class="mt-4 flex flex-wrap gap-2">
-                        <button v-for="page in dictTabPages" :key="`dict-page-${page}`" @click="selectDictPage(page)"
-                            class="px-3 py-1.5 rounded-lg text-sm font-semibold border transition-all"
-                            :class="dictPage === page ? 'border-blue-500 bg-blue-500 text-white' : 'border-slate-200 bg-white text-slate-600'">Tab
-                            {{ page }} <span class="text-xs opacity-80">({{ (page - 1) * 100 + 1 }}-{{ Math.min(page *
-                                100, getWordCount(dictLevel)) }})</span></button>
+                        <div v-for="page in dictTabPages" :key="`dict-page-${page}`"
+                            class="flex items-center rounded-lg border transition-all"
+                            :class="dictPage === page ? 'border-blue-500 bg-blue-500 text-white' : 'border-slate-200 bg-white text-slate-600'">
+                            <button type="button" @click="selectDictPage(page)"
+                                class="px-3 py-1.5 text-sm font-semibold">
+                                Tab {{ page }} <span class="text-xs opacity-80">({{ (page - 1) * 100 + 1 }}-{{
+                                    Math.min(page *
+                                    100, getWordCount(dictLevel)) }})</span>
+                            </button>
+                            <button type="button" @click="selectDictPage(page); startDictionaryReview()"
+                                class="px-2.5 py-2 border-l border-current/20 hover:bg-black/10 transition-colors"
+                                :aria-label="`Ôn tập tab ${page}`" :title="`Ôn tập tab ${page}`">
+                                <i class="fa-solid fa-play text-xs"></i>
+                            </button>
+                        </div>
                     </div>
                 </section>
 

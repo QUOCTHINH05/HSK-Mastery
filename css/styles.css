@@ -84,6 +84,20 @@
     transform: translate(-50%, 0);
 }
 
+.app-footer {
+    background: rgba(255, 255, 255, 0.62);
+}
+
+.app-footer-link {
+    color: #64748b;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.app-footer-link:hover {
+    color: #2563eb;
+    transform: translateX(2px);
+}
+
 ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -99,8 +113,15 @@
 }
 
 /* Dark mode (light default via JS toggle adds class `dark` on <html>) */
+html.dark {
+    --dark-bg: #0b1424;
+    --dark-surface: #142238;
+    --dark-surface-raised: #1a2b43;
+    --dark-border: rgba(148, 163, 184, 0.24);
+}
+
 html.dark body {
-    background: #050b18 !important;
+    background: var(--dark-bg) !important;
     color: #e5e7eb !important;
 }
 
@@ -119,19 +140,18 @@ html.dark .landing-nav-link:hover {
 }
 
 html.dark .glass {
-    background: rgba(2, 6, 23, 0.58) !important;
-    border-color: rgba(148, 163, 184, 0.22) !important;
-    box-shadow: 0 10px 35px -18px rgba(0, 0, 0, 0.45) !important;
+    background: var(--dark-surface) !important;
+    border-color: var(--dark-border) !important;
+    box-shadow: 0 16px 35px -22px rgba(0, 0, 0, 0.6) !important;
 }
 
 html.dark .hero-gradient {
-    /* Match landing-nav dark background for consistency */
-    background: rgba(2, 6, 23, 0.65) !important;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+    background: linear-gradient(135deg, #123b72 0%, #1856a0 100%) !important;
+    border-bottom: 1px solid rgba(147, 197, 253, 0.28) !important;
 }
 
 html.dark .landing-mesh {
-    background: #050b18 !important;
+    background: var(--dark-bg) !important;
 }
 
 html.dark .landing-footer {
@@ -147,57 +167,67 @@ html.dark .landing-footer-link:hover {
     color: #93c5fd !important;
 }
 
+html.dark .app-footer {
+    background: rgba(20, 34, 56, 0.72) !important;
+    border-top-color: var(--dark-border) !important;
+}
+
+html.dark .app-footer-link {
+    color: #a5b6ca;
+}
+
+html.dark .app-footer-link:hover {
+    color: #93c5fd;
+}
+
 html.dark #toast {
-    background-color: #0b1220 !important;
-    border-color: rgba(148, 163, 184, 0.35) !important;
+    background-color: var(--dark-surface-raised) !important;
+    border-color: var(--dark-border) !important;
 }
 
 /* Common text colors */
 html.dark .text-slate-900,
-html.dark .text-slate-800,
-html.dark .text-slate-700,
-html.dark .text-slate-600,
-html.dark .text-slate-500,
-html.dark .text-slate-400 {
-    color: #e5e7eb !important;
+html.dark .text-slate-800 {
+    color: #f1f5f9 !important;
 }
 
+html.dark .text-slate-700,
 html.dark .text-slate-600 {
-    color: #cbd5e1 !important;
+    color: #c4d1e1 !important;
 }
 
 html.dark .text-slate-500 {
-    color: #94a3b8 !important;
+    color: #a5b6ca !important;
 }
 
 html.dark .text-slate-400 {
-    color: #a7b3c8 !important;
+    color: #91a4bb !important;
 }
 
 /* Common background colors */
 html.dark .bg-slate-50 {
-    background-color: #050b18 !important;
+    background-color: var(--dark-bg) !important;
 }
 html.dark .bg-slate-100 {
-    background-color: #0b1220 !important;
+    background-color: var(--dark-surface-raised) !important;
 }
 html.dark .bg-white {
-    background-color: rgba(3, 7, 18, 0.88) !important;
+    background-color: var(--dark-surface-raised) !important;
 }
 html.dark .bg-white\/40 {
-    background-color: rgba(3, 7, 18, 0.55) !important;
+    background-color: rgba(20, 34, 56, 0.72) !important;
 }
 html.dark .bg-white\/60 {
-    background-color: rgba(3, 7, 18, 0.68) !important;
+    background-color: rgba(20, 34, 56, 0.82) !important;
 }
 html.dark .bg-white\/80 {
-    background-color: rgba(3, 7, 18, 0.75) !important;
+    background-color: rgba(26, 43, 67, 0.9) !important;
 }
 html.dark .bg-white\/90 {
-    background-color: rgba(3, 7, 18, 0.86) !important;
+    background-color: rgba(26, 43, 67, 0.96) !important;
 }
 html.dark .bg-slate-200\/80 {
-    background-color: rgba(15, 23, 42, 0.65) !important;
+    background-color: rgba(26, 43, 67, 0.78) !important;
 }
 
 /* Common border colors */
@@ -206,7 +236,18 @@ html.dark .border-slate-100,
 html.dark .border-slate-200\/80,
 html.dark .border-slate-100\/80,
 html.dark .border-slate-200\/80 {
-    border-color: rgba(148, 163, 184, 0.28) !important;
+    border-color: var(--dark-border) !important;
+}
+
+html.dark table thead,
+html.dark input,
+html.dark textarea {
+    background-color: var(--dark-surface-raised) !important;
+    border-color: var(--dark-border) !important;
+}
+
+html.dark table tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.12) !important;
 }
 
 /* Improved contrast for header navigation tabs and quiz mode in dark theme */

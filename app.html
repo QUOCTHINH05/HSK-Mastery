@@ -540,6 +540,56 @@
             </main>
         </div>
 
+        <footer class="app-footer border-t border-slate-200/80">
+            <div class="max-w-6xl mx-auto w-full px-4 py-8 md:py-10">
+                <div class="grid gap-8 md:grid-cols-[1.5fr_1fr_1fr]">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
+                                <i class="fa-solid fa-dragon"></i>
+                            </span>
+                            <div>
+                                <p class="font-bold text-slate-900">HSK Mastery</p>
+                                <p class="text-xs text-slate-500">Học từ vựng tiếng Trung có hệ thống</p>
+                            </div>
+                        </div>
+                        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-500">
+                            Ôn tập HSK 1–5 qua trắc nghiệm, từ điển, phát âm và Collections — ngay trên trình duyệt.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Truy cập nhanh</h2>
+                        <div class="mt-3 flex flex-col items-start gap-2 text-sm">
+                            <button type="button" @click="showView('dashboard')" class="app-footer-link">Học</button>
+                            <button type="button" @click="showView('dictionary')" class="app-footer-link">Từ
+                                điển</button>
+                            <button type="button" @click="showView('notebook')"
+                                class="app-footer-link">Collections</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Công cụ</h2>
+                        <div class="mt-3 flex flex-col items-start gap-2 text-sm">
+                            <button type="button" @click="showView('reader')" class="app-footer-link">Đọc văn
+                                bản</button>
+                            <button type="button" @click="showView('voice')" class="app-footer-link">Giọng đọc</button>
+                            <button type="button" @click="showView('records')" class="app-footer-link">Kỷ lục cá
+                                nhân</button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="mt-8 flex flex-col gap-2 border-t border-slate-200/80 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+                    <p>© 2026 HSK Mastery. Học đều, tiến bộ từng ngày.</p>
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i>Dữ liệu
+                        được lưu trên thiết bị của bạn</p>
+                </div>
+            </div>
+        </footer>
+
         <div id="toast"
             class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-2 px-6 py-3 rounded-full bg-slate-900 text-white text-sm font-medium shadow-2xl opacity-0 transition-all duration-300 pointer-events-none z-50 max-w-[90vw] text-center">
         </div>

@@ -240,6 +240,21 @@ createApp({
             }
         };
 
+        const startDictionaryReview = () => {
+            const words = dictVisibleWords.value;
+            if (words.length < 4) {
+                showToast('Tab này chưa đủ từ vựng để tạo bài trắc nghiệm (cần ít nhất 4 từ).');
+                return;
+            }
+            currentLevel.value = dictLevel.value;
+            quizQueue.value = [...words].sort(() => Math.random() - 0.5);
+            quizIndex.value = 0;
+            sessionCorrectCount.value = 0;
+            startTimer();
+            generateOptions();
+            showView('quiz');
+        };
+
         const startChallenge = (lvl) => {
             const words = wordsByLevel.value[lvl] || [];
             if (!words.length) {
@@ -471,6 +486,7 @@ createApp({
             selectDictLevel,
             selectDictPage,
             startLevel,
+            startDictionaryReview,
             startChallenge,
             startReview,
             checkAnswer,

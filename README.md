@@ -1,108 +1,233 @@
-# HSK Mastery Hub - Chinh Phục Từ Vựng Tiếng Trung
+# HSK Mastery
 
-**HSK Mastery Hub** là một ứng dụng web tương tác hiện đại, được thiết kế để giúp người học tiếng Trung ôn tập và ghi nhớ từ vựng từ cấp độ HSK 1 đến HSK 4 một cách hiệu quả. Ứng dụng kết hợp phương pháp trắc nghiệm thông minh, âm thanh trực quan và khả năng lưu trữ cá nhân hóa để tối ưu hóa lộ trình học tập.
+**Góc học tiếng Trung dành cho người Việt**, từ HSK 1 đến HSK 5. Ứng dụng kết hợp luyện từ vựng, từ điển, Collections, phát âm và các công cụ AI để hỗ trợ tự học.
 
----
+Frontend chạy trực tiếp trên trình duyệt, không cần bước build. Các chức năng học tập cơ bản hoạt động độc lập; AI Tutor, Scan & Translate và AI Quiz sử dụng backend FastAPI kết nối với Ollama trên máy cá nhân.
 
-## 📋 Mục lục
-* [✨ Tính năng nổi bật](#-tính-năng-nổi-bật)
-* [🛠 Công nghệ sử dụng](#-công-nghệ-sử-dụng)
-* [📂 Cấu trúc thư mục](#-cấu-trúc-thư-mục)
-* [🚀 Hướng dẫn cài đặt cục bộ](#-hướng-dẫn-cài-đặt-cục-bộ)
-* [📊 Nguồn dữ liệu](#-nguồn-dữ-liệu)
-* [🤝 Đóng góp](#-đóng-góp)
+[Website](https://quocthinh05.github.io/HSK-Mastery/) · [Mã nguồn](https://github.com/QUOCTHINH05/HSK-Mastery)
 
----
+## Tính năng hiện tại
 
-## ✨ Tính năng nổi bật
+| Khu vực | Chức năng |
+| --- | --- |
+| **Landing page** | Giới thiệu ứng dụng, tính năng và chọn nhanh cấp HSK 1–5 để bắt đầu học. |
+| **Góc học tập** | Chọn cấp HSK, chiều **Trung → Việt / Việt → Trung**, số từ **10 / 20 / 50 / 100** và kiểu bài **trắc nghiệm / thử thách nhập đáp án**. |
+| **Từ điển HSK** | Xem từ theo cấp và trang, gồm chữ Hán, pinyin, từ loại, nghĩa tiếng Việt và nút nghe phát âm. |
+| **Collections** | Lưu từ cần ôn theo cấp HSK và luyện tập lại từ danh sách cá nhân. |
+| **Đọc văn bản** | Nhập đoạn tiếng Trung để nghe đọc; có thể dừng phát. |
+| **Giọng đọc** | Chọn cấu hình giọng đọc, nghe mẫu MP3, tạm dừng, tiếp tục hoặc dừng mẫu đang phát. |
+| **Kỷ lục** | Theo dõi thành tích luyện tập được lưu trên trình duyệt. |
+| **AI Tutor** | Hỏi đáp theo cấp HSK, luyện hội thoại, nhận gợi ý; trả lời dạng streaming, hỗ trợ dừng và thử lại. |
+| **Scan & Translate** | Tải ảnh hoặc chụp ảnh, OCR chữ Trung, kiểm tra/chỉnh sửa văn bản rồi dịch sang tiếng Việt. |
+| **AI Quiz** | Tạo bài chọn từ theo nghĩa hoặc điền từ vào câu, chấm điểm, xem giải thích và ôn bằng flashcard; thêm từ vào Collections. |
 
-*   **📚 Phân loại cấp độ:** Hệ thống bài học được chia rõ ràng từ HSK 1 đến HSK 4, phù hợp với trình độ của từng người học.
-*   **🔄 Chế độ học linh hoạt:**
-    *   **Trung → Việt:** Rèn luyện khả năng nhận diện mặt chữ và nhớ nghĩa.
-    *   **Việt → Trung:** Thử thách khả năng nhớ mặt chữ Hán dựa trên nghĩa tiếng Việt.
-    *   **Trung → Anh:** Học 2 ngôn ngữ cùng lúc.
-    *   **Anh → Trung:** Học 2 ngôn ngữ cùng lúc.
-*   **🔊 Phát âm chuẩn:** Tích hợp công nghệ **Web Speech API** giúp người dùng nghe phát âm chuẩn xác của từng từ vựng ngay khi học.
-*   **📓 Sổ tay từ khó:** Tính năng cho phép lưu lại những từ vựng bạn hay chọn sai hoặc cần chú ý thêm để ôn tập riêng biệt.
-*   **💾 Lưu trữ cục bộ:** Toàn bộ dữ liệu sổ tay cá nhân được lưu trữ an toàn trên trình duyệt (**LocalStorage**), đảm bảo tiến độ học tập không bị mất đi khi tải lại trang.
-*   **📱 Thiết kế Responsive:** Giao diện tối ưu, bắt mắt và mượt mà trên mọi thiết bị từ điện thoại di động đến máy tính.
+Giao diện sử dụng **Be Vietnam Pro**, hỗ trợ sáng/tối và màn hình nhỏ. Sidebar có thể đóng/mở bằng nút ba gạch. Footer ở trang giới thiệu và trang học có liên kết đến các tính năng chính.
 
----
+### Các công cụ AI
 
-## 🛠 Công nghệ sử dụng
+- **AI Tutor:** có ba chế độ Tutor, hội thoại và gợi ý. Lịch sử chỉ được lưu lâu dài trên thiết bị khi bật tùy chọn tương ứng.
+- **Scan & Translate:** nhận một ảnh JPEG/PNG mỗi lần. Người học chủ động bấm OCR, sửa kết quả nếu cần, rồi bấm dịch. Khả năng mở camera phụ thuộc thiết bị và trình duyệt.
+- **AI Quiz:** mỗi đề có 1–3 câu, lấy từ cấp HSK đã chọn hoặc Collections cùng cấp. Backend kiểm tra JSON và đối chiếu từ vựng/đáp án với dữ liệu CSV; câu ví dụ do AI tạo vẫn cần được xem xét về ngôn ngữ.
+- **Flashcard:** xuất hiện sau khi nộp bài AI Quiz, có chữ Hán, pinyin, nghĩa và thao tác lưu từ.
 
-Dự án được xây dựng với kiến trúc nhẹ nhàng, tập trung vào tốc độ và trải nghiệm người dùng:
+## Công nghệ và kiến trúc
 
-*   **Frontend Framework:** `Vue.js 3` (Composition API) để quản lý trạng thái và giao diện tương tác.
-*   **CSS Framework:** `Tailwind CSS` cho giao diện hiện đại và linh hoạt.
-*   **Icon System:** `Font Awesome 6` cung cấp bộ biểu tượng trực quan.
-*   **Audio Engine:** `Web Speech API` xử lý giọng đọc tự nhiên mà không cần file âm thanh nặng.
-*   **Hosting:** Triển khai miễn phí và nhanh chóng trên `GitHub Pages`.
+| Thành phần | Công nghệ |
+| --- | --- |
+| Frontend | HTML, JavaScript ES Modules, Vue 3 Composition API qua CDN |
+| Giao diện | Tailwind CSS cho trang học, CSS tùy chỉnh, Font Awesome, Be Vietnam Pro |
+| Dữ liệu từ vựng | CSV, Papa Parse |
+| Lưu trữ cá nhân | localStorage của trình duyệt |
+| Âm thanh | Web Speech API cho từ/văn bản, HTML Audio cho các mẫu MP3 |
+| Backend AI | Python, FastAPI, Pydantic, HTTPX, Pillow |
+| Chạy mô hình | Ollama: `qwen3:4b-instruct` và `qwen3-vl:2b-instruct` |
 
----
+Luồng xử lý:
 
-## 📂 Cấu trúc thư mục
+1. Trình duyệt đọc CSV và xử lý bài học thông thường.
+2. Khi dùng tính năng AI, frontend gửi yêu cầu đến FastAPI.
+3. Backend kiểm tra đầu vào, xử lý ảnh hoặc dữ liệu bài tập và đưa yêu cầu vào hàng đợi inference.
+4. Ollama chạy mô hình Text hoặc Vision; backend trả kết quả về giao diện.
 
-```text
-├── index.html          # Trang giới thiệu và điều hướng chính
-├── app.html            # Giao diện ứng dụng học tập tập trung
-├── css/
-│   └── styles.css      # Các tùy chỉnh giao diện và hiệu ứng bổ sung
-├── js/
-│   ├── app.js          # Logic xử lý chính của Vue.js
-│   ├── config.js       # Các cấu hình hệ thống
-│   ├── csv.js          # Module xử lý và nạp dữ liệu từ file CSV
-│   └── speech.js       # Module quản lý giọng đọc và âm thanh
-├── voices/             # Kho lưu trữ các tài nguyên âm thanh bổ sung
-└── data/               # Thư mục chứa các file từ vựng HSK 1-4 dạng CSV
+Hiện tại mô hình được **giữ chạy local**, phục vụ nhu cầu sử dụng cá nhân. Backend dùng một worker inference và hàng đợi giới hạn để điều phối các yêu cầu.
+
+## Bắt đầu trên máy cá nhân
+
+Các lệnh dưới đây dùng **Windows PowerShell**, chạy từ thư mục gốc repository.
+
+### 1. Chuẩn bị mã nguồn và Python
+
+Cần Python **3.12 hoặc 3.13**; khuyến nghị 3.12 theo cấu hình phát triển hiện tại.
+
+```powershell
+git clone https://github.com/QUOCTHINH05/HSK-Mastery.git
+Set-Location HSK-Mastery
+py -3.12 -m venv backend\.venv
+.\backend\.venv\Scripts\python.exe -m pip install -e ./backend
 ```
 
----
+Các thư viện frontend và font được tải qua CDN nên cần kết nối mạng khi chưa có tài nguyên trong bộ nhớ đệm. Không cần cài npm để chạy giao diện.
 
-## 🚀 Hướng dẫn cài đặt cục bộ
+### 2. Chạy giao diện
 
-Để chạy dự án này trên môi trường máy tính của bạn:
+```powershell
+.\backend\.venv\Scripts\python.exe backend\scripts\serve_frontend.py
+```
 
-1.  **Clone repository:**
-    ```bash
-    git clone https://github.com/QUOCTHINH05/hsk-mastery.git
-    ```
+Mở:
 
-2.  **Di chuyển vào thư mục dự án:**
-    ```bash
-    cd hsk-mastery
-    ```
+- Trang giới thiệu: <http://127.0.0.1:5500/index.html>
+- Trang học: <http://127.0.0.1:5500/app.html>
 
-3.  **Khởi chạy:**
-    *   Mở trực tiếp file `index.html` bằng trình duyệt.
-    *   **Khuyến nghị:** Sử dụng extension **Live Server** trên VS Code để có trải nghiệm tốt nhất về đường dẫn và âm thanh.
+Ở bước này có thể dùng các chức năng học tập thông thường mà chưa cần chạy FastAPI hoặc Ollama. Script phục vụ frontend chỉ cho phép truy cập các trang và tài nguyên giao diện; không phục vụ thư mục backend.
 
----
+Dùng HTTP server thay vì mở HTML bằng `file://` để các ES Module và file CSV được nạp đúng.
 
-## 📊 Nguồn dữ liệu
+### 3. Chuẩn bị Ollama và mô hình
 
-Bộ dữ liệu từ vựng được chuẩn hóa theo khung chương trình HSK quốc tế mới nhất, bao gồm đầy đủ:
-*   Chữ Hán (Giản thể)
-*   Phiên âm (Pinyin)
-*   Từ loại, cách dùng
-*   Nghĩa tiếng Việt chuẩn xác
-*   Nghĩa Tiếng Anh, vừa học tiếng Trung, vừa học tiếng Anh
+Để dùng AI, cài Ollama từ [ollama.com](https://ollama.com/), sau đó tải hai mô hình:
 
----
+```powershell
+ollama pull qwen3:4b-instruct
+ollama pull qwen3-vl:2b-instruct
+ollama list
+```
 
-## 🤝 Đóng góp
+Tên mô hình trong cấu hình backend phải khớp với `ollama list`. Backend không tự tải trọng số.
 
-Chúng tôi luôn hoan nghênh mọi đóng góp (HSK5, HSK6) để hoàn thiện ứng dụng hơn nữa!
+Nếu Ollama đang chạy ở khay hệ thống, thoát phiên đó trước khi khởi động lại trong terminal riêng với cấu hình giới hạn tải:
 
-1.  **Fork** dự án này.
-2.  Tạo một nhánh tính năng mới (`git checkout -b feature/AmazingFeature`).
-3.  Thực hiện **commit** các thay đổi (`git commit -m 'Add some AmazingFeature'`).
-4.  **Push** lên nhánh vừa tạo (`git push origin feature/AmazingFeature`).
-5.  Mở một **Pull Request** để chúng tôi xem xét.
+```powershell
+$env:OLLAMA_HOST = '127.0.0.1:11434'
+$env:OLLAMA_MAX_LOADED_MODELS = '1'
+$env:OLLAMA_NUM_PARALLEL = '1'
+$env:OLLAMA_MAX_QUEUE = '4'
+ollama serve
+```
 
----
+Tốc độ và khả năng chạy phụ thuộc RAM/VRAM, phần cứng và cấu hình mô hình. Lần gọi đầu tiên hoặc khi chuyển giữa Text/Vision có thể mất thêm thời gian để nạp mô hình.
 
+### 4. Cấu hình và chạy backend AI
 
-**👤 Phát triển bởi: Quoc Thinh**
+Tại một terminal khác, từ thư mục gốc dự án:
 
-Nếu ứng dụng này giúp ích cho việc học tiếng Trung của bạn, hãy dành tặng **1 ⭐** cho Repository này trên GitHub nhé!
+```powershell
+.\backend\.venv\Scripts\python.exe backend\run.py
+```
+
+Backend chạy được với giá trị mặc định mà không cần file môi trường. Nếu cần tùy chỉnh, tự tạo `backend/.env` trên máy và khai báo các biến bên dưới; file này không được đưa lên GitHub.
+
+| Cấu hình | Giá trị mặc định / vai trò |
+| --- | --- |
+| `HSK_OLLAMA_BASE_URL` | `http://127.0.0.1:11434` |
+| `HSK_TEXT_MODEL` | `qwen3:4b-instruct`: Tutor, dịch và tạo bài tập |
+| `HSK_VISION_MODEL` | `qwen3-vl:2b-instruct`: OCR |
+| `HSK_ALLOWED_ORIGINS` | Cho phép `http://127.0.0.1:5500` và `http://localhost:5500` |
+| `HSK_API_KEY` | Khóa tùy chọn; mặc định để trống cho sử dụng local |
+| `HSK_QUEUE_CAPACITY` | Số yêu cầu được chờ trong hàng đợi; mặc định 3 |
+
+Xem giá trị mặc định và giới hạn đầu vào tại [backend/app/core/config.py](backend/app/core/config.py). Cấu hình URL backend mặc định của frontend nằm trong [js/config.js](js/config.js), tại `AI_CONFIG`.
+
+- API: <http://127.0.0.1:8000>
+- Swagger: <http://127.0.0.1:8000/docs>
+- Backend health: <http://127.0.0.1:8000/api/health>
+- Trạng thái AI: <http://127.0.0.1:8000/api/ai/health>
+
+Giữ ba tiến trình hoạt động khi dùng AI: **frontend server, FastAPI và Ollama**. Chạy backend bằng `run.py` với một process; khởi động lại sau khi sửa mã backend hoặc `.env`.
+
+### 5. Dùng thử
+
+1. Vào **Góc học tập**, chọn HSK, chiều luyện tập, số từ và kiểu bài rồi bắt đầu.
+2. Mở **Từ điển**, thêm một số từ vào **Collections** để ôn riêng.
+3. Mở **AI Tutor**, kiểm tra kết nối và gửi một câu hỏi ngắn.
+4. Trong **Scan & Translate**, chọn ảnh chữ Trung rõ nét, bấm OCR, rà lại văn bản rồi dịch.
+5. Trong **AI Quiz**, chọn cấp và nguồn từ, tạo đề, nộp bài và ôn lại bằng flashcard.
+
+## API chính
+
+| Phương thức | Endpoint | Chức năng |
+| --- | --- | --- |
+| GET | `/api/health` | Kiểm tra backend đang hoạt động |
+| GET | `/api/ai/health` | Kiểm tra Ollama và khả năng sử dụng mô hình |
+| GET | `/api/ai/status` | Trạng thái hàng đợi và inference |
+| POST | `/api/ai/chat` | Hỏi đáp, nhận kết quả JSON |
+| POST | `/api/ai/chat/stream` | Hỏi đáp dạng SSE streaming |
+| POST | `/api/ai/translate` | Dịch văn bản Trung → Việt |
+| POST | `/api/ai/ocr` | OCR ảnh JPEG/PNG qua multipart `file` |
+| POST | `/api/ai/generate-quiz` | Tạo bài tập có cấu trúc và kiểm tra đáp án |
+
+Xem request/response cụ thể trong Swagger khi backend đang chạy.
+
+## Dữ liệu và lưu trữ
+
+Từ vựng được nạp từ các file trong [data/](data/), gồm chữ Hán, pinyin, từ loại và nghĩa. Giao diện học tập dùng **nghĩa tiếng Việt**. Một số tên file vẫn chứa `HSK1-4` vì cách đặt tên trước đây; phạm vi ứng dụng hiện tại là **HSK 1–5**. Cấp độ và nội dung phản ánh bộ CSV của dự án, không phải cam kết bao phủ đầy đủ một chuẩn HSK mới nhất.
+
+| Loại dữ liệu | Cách lưu hiện tại |
+| --- | --- |
+| Collections, kỷ lục, tùy chọn giao diện và giọng đọc | localStorage trên trình duyệt |
+| Hội thoại Tutor | Mặc định trong phiên; lưu localStorage khi bật “Lưu trên thiết bị này” |
+| Ảnh OCR, văn bản và bản dịch hiện tại | Không được lưu thành lịch sử lâu dài trong ứng dụng |
+| Đề và kết quả AI Quiz | Trong phiên; từ thêm vào Collections được lưu riêng |
+| Tài khoản và đồng bộ giữa thiết bị | Chưa triển khai |
+
+Xóa dữ liệu trình duyệt có thể làm mất dữ liệu cá nhân đã lưu. Các địa chỉ `localhost`, `127.0.0.1` và các cổng khác nhau có vùng lưu trữ riêng.
+
+Các file MP3 dùng để nghe thử. Giọng đọc từ/câu thực tế do Web Speech API và giọng tiếng Trung có trên thiết bị cung cấp, nên có thể khác với mẫu.
+
+## Kiểm tra hoạt động
+
+Sau khi khởi động frontend, FastAPI và Ollama:
+
+1. Mở `/api/health` để kiểm tra backend và `/api/ai/health` để kiểm tra hai mô hình.
+2. Trong Swagger, gửi thử chat, dịch một đoạn tiếng Trung và OCR một ảnh JPEG/PNG.
+3. Trên giao diện, hoàn thành một phiên học ở mỗi chiều Trung–Việt, thử lưu từ vào Collections và tải lại trang.
+4. Tạo đề AI Quiz, nộp bài, xem flashcard và kiểm tra khả năng lưu từ.
+5. Thử đóng/mở sidebar, đổi sáng/tối và tạm dừng/tiếp tục mẫu âm thanh.
+
+Các bộ kiểm thử tự động và script thử tải được giữ riêng trong môi trường phát triển, không nằm trong bản mã nguồn này. Kết quả OCR, dịch và câu ví dụ cần được kiểm tra về chất lượng ngôn ngữ, bên cạnh trạng thái thành công của API.
+
+## Xử lý một số lỗi thường gặp
+
+| Hiện tượng | Cách kiểm tra |
+| --- | --- |
+| Không nạp được giao diện hoặc CSV | Mở bằng địa chỉ HTTP; kiểm tra frontend server và kết nối tới CDN. |
+| AI báo không kết nối được | Kiểm tra FastAPI ở cổng 8000, Ollama ở cổng 11434 và URL trong `AI_CONFIG`. |
+| Backend sống nhưng AI chưa sẵn sàng | Xem `/api/ai/health`; kiểm tra tên mô hình và `ollama list`. |
+| API trả 403 | Kiểm tra origin thực tế trong `HSK_ALLOWED_ORIGINS`; nếu có khóa API, kiểm tra khóa nhập trong phần kết nối AI Tutor. |
+| Đề AI không hợp lệ hoặc không tạo được | Xem thông báo trên giao diện; thử tạo lại đề hoặc chọn ít câu hơn. |
+| Không nghe được tiếng Trung | Kiểm tra âm lượng, quyền phát âm thanh và giọng tiếng Trung của trình duyệt/hệ điều hành. |
+| Giao diện chưa cập nhật | Nhấn **Ctrl + F5**; nếu sửa backend, dừng và chạy lại backend. |
+
+Nếu backend khóa hàng đợi sau một inference bị timeout hoặc mất kết nối không rõ trạng thái, dừng rồi khởi động lại Ollama, sau đó khởi động lại backend.
+
+## Cấu trúc dự án
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| [index.html](index.html) | Landing page |
+| [app.html](app.html) | Giao diện học tập và các màn hình AI |
+| [css/](css/) | Giao diện landing, sidebar, bài học, AI và footer |
+| [js/app.js](js/app.js) | Khởi tạo Vue và kết nối các controller |
+| [js/config.js](js/config.js) | Cấp/chế độ học, giọng đọc và cấu hình frontend AI |
+| [js/api/](js/api/) | HTTP client và xử lý SSE |
+| [js/tutor/](js/tutor/) | Trạng thái Tutor, OCR/dịch và AI Quiz |
+| [js/ui/](js/ui/) | Điều hướng, sidebar, theme và thông báo |
+| [data/](data/) | Dữ liệu từ vựng CSV |
+| [voices/](voices/) | Mẫu giọng đọc và âm thanh |
+| [backend/app/](backend/app/) | API, schema, provider Ollama, xử lý ảnh, bài tập và hàng đợi |
+| [backend/scripts/](backend/scripts/) | Script chạy frontend server cục bộ |
+
+## Phạm vi hiện tại và hướng phát triển
+
+Ứng dụng hiện phù hợp cho việc tự học và thử nghiệm AI trên máy cá nhân. Frontend có thể phục vụ dưới dạng trang tĩnh; các chức năng AI cần backend/Ollama riêng. Bản frontend trên GitHub Pages không tự cung cấp mô hình AI cho người truy cập.
+
+Các hướng phát triển tiếp theo có thể gồm tài khoản, cơ sở dữ liệu, đồng bộ tiến độ, ôn tập ngắt quãng và lộ trình cá nhân hóa. Đây là các hạng mục định hướng, chưa phải tính năng hiện có.
+
+## Đóng góp và liên hệ
+
+Phát triển bởi **Quoc Thinh**. Có thể báo lỗi, đề xuất tính năng hoặc đóng góp chỉnh sửa từ vựng qua [GitHub Issues](https://github.com/QUOCTHINH05/HSK-Mastery/issues) và Pull Request.
+
+Thông tin liên hệ minh họa đang hiển thị trên website:
+
+- Email: [hskmasterysupport@gmail.com](mailto:hskmasterysupport@gmail.com)
+- Facebook và TikTok: liên kết giữ chỗ `#`, chưa có trang chính thức được cấu hình.

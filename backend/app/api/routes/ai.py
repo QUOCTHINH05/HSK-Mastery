@@ -8,6 +8,9 @@ from typing import Annotated
 from fastapi import File, UploadFile
 from starlette.concurrency import run_in_threadpool
 from app.services.images import prepare_image
+from starlette.responses import StreamingResponse
+from starlette.background import BackgroundTask
+from app.services.streaming import ChatStream
 
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
@@ -65,6 +68,18 @@ async def translate(body: TranslateRequest, request: Request):
     service.check_text(body.text)
     result = await queued(request, lambda: service.translate(body))
     return response(request, result, TextData(text=result.generation.text))
+
+
+@router.post("/chat/stream", response_class=StreamingResponse,
+             responses={200: {"content": {"text/event-stream": {"schema": {"type": "string"}}},
+                              "description": "SSE status/delta/done/error; errors after headers use error events."}})
+async def stream_chat(body: ChatRequest, request: Request):
+    request.app.state.tutor.chat_messages(body)  # Validate before starting the stream.
+    stream = ChatStream(request, body)
+    return StreamingResponse(
+        stream.iterate(), media_type="text/event-stream", background=BackgroundTask(stream.close),
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )
 
 
 @router.post("/ocr", response_model=Envelope[OCRData])

@@ -22,7 +22,8 @@ async def ai_health(request: Request):
                       "max_history_messages": 8,
                       "max_upload_bytes": request.app.state.settings.max_upload_bytes,
                       "max_image_pixels": request.app.state.settings.max_image_pixels,
-                      "image_max_side": request.app.state.settings.image_max_side}
+                      "image_max_side": request.app.state.settings.image_max_side,
+                      "max_quiz_questions": 3}
     return JSONResponse(
         status_code=200 if ready else 503,
         content={"request_id": request.state.request_id, "data": data},

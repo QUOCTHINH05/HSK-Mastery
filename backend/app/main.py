@@ -16,6 +16,7 @@ from app.providers.base import AIProvider
 from app.providers.ollama import OllamaProvider
 from app.services.queue import InferenceQueue
 from app.services.tutor import TutorService
+from app.services.quiz import QuizService
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +32,7 @@ def create_app(settings: Settings | None = None, provider: AIProvider | None = N
         app.state.provider = active_provider
         app.state.queue = queue
         app.state.tutor = TutorService(active_provider, settings)
+        app.state.quiz = QuizService(active_provider, settings)
         await queue.start()
         try:
             yield

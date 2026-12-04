@@ -1,19 +1,35 @@
 import asyncio
 from collections.abc import Awaitable, Callable
 from dataclasses import asdict
-from fastapi import APIRouter, Request
-from app.core.errors import APIError
-from app.schemas.ai import ChatRequest, Envelope, GenerationMeta, OCRData, TextData, TranslateRequest
 from typing import Annotated
-from fastapi import File, UploadFile
+
+from fastapi import APIRouter, File, Request, UploadFile
 from starlette.concurrency import run_in_threadpool
-from app.services.images import prepare_image
 from starlette.responses import StreamingResponse
 from starlette.background import BackgroundTask
-from app.services.streaming import ChatStream
 
+from app.core.errors import APIError
+from app.schemas.ai import ChatRequest, Envelope, GenerationMeta, OCRData, TextData, TranslateRequest
+from app.services.images import prepare_image
+from app.services.streaming import ChatStream
+from app.schemas.quiz import QuizData, QuizRequest
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
+
+
+@router.post("/generate-quiz", response_model=Envelope[QuizData])
+async def generate_quiz(body: QuizRequest, request: Request):
+    service = request.app.state.quiz
+    prepared = service.prepare(body)
+    data = None
+
+    async def operation():
+        nonlocal data
+        generation, data = await service.generate(body, prepared)
+        return generation
+
+    result = await queued(request, operation)
+    return response(request, result, data)
 
 
 async def queued(request: Request, operation: Callable[[], Awaitable], *, vision=False):

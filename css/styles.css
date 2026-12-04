@@ -1,5 +1,5 @@
-﻿body {
-    font-family: 'DM Sans', system-ui, sans-serif;
+body {
+    font-family: 'Be Vietnam Pro', system-ui, 'Microsoft YaHei', sans-serif;
     background:
         radial-gradient(1200px 600px at -10% -20%, rgba(147, 197, 253, 0.28), transparent 60%),
         radial-gradient(1000px 480px at 110% 10%, rgba(191, 219, 254, 0.35), transparent 55%),
@@ -7,7 +7,11 @@
 }
 
 .cn-font {
-    font-family: 'Noto Sans SC', sans-serif;
+    font-family: 'Be Vietnam Pro', system-ui, 'Microsoft YaHei', sans-serif;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
 }
 
 .glass {

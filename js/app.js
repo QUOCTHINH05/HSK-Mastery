@@ -1,17 +1,22 @@
-﻿import { createApp, ref, computed, onMounted, watch } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
-import { NB_KEY, quizModes, wordCountOptions, voiceOptions, VOICE_KEY } from './config.js';
+import { createApp, ref, computed, onMounted, watch } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+import { reactive, onBeforeUnmount, nextTick } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+import { NB_KEY, quizModes, wordCountOptions, voiceOptions, VOICE_KEY, AI_CONFIG } from './config.js?v=20261204-3';
+import { createApiClient } from './api/client.js?v=20261204-1';
+import { createTutorController, countCharacters } from './tutor/state.js?v=20261130-2';
+import { createLearningController } from './tutor/learning.js?v=20261204-1';
 import { loadDictionary } from './data-loader.js';
-import { speakChinese, stopSpeaking, playVoiceSample, refreshZhVoices, playEffect } from './speech.js';
+import { speakChinese, stopSpeaking, playVoiceSample, pauseVoiceSample, resumeVoiceSample, stopVoiceSample, refreshZhVoices, playEffect } from './speech.js?v=20261204-4';
 import { loadRecords, getBestRecord as readBestRecord, saveRecordIfBetter as writeRecordIfBetter } from './records.js';
 import { loadCollections, saveCollections, addCollectionWord } from './collections.js';
 import { groupWordsByLevel, getDictionaryPageCount, getDictionaryPage, getDictionaryTabPages, getDictionaryWordCount } from './dictionary.js';
-import { generateQuizOptions, getQuizOptionLabel, getQuizOptionTextClass, isQuizAnswerCorrect, getQuizOptionClass } from './quiz.js';
+import { generateQuizOptions, getQuizOptionLabel, getQuizOptionTextClass, isQuizAnswerCorrect, getQuizOptionClass, getChallengeAnswer, getChallengeRecordMode } from './quiz.js?v=20261204-3';
 import { createTimer, formatTime as formatClock } from './timer.js';
 import { createReaderController } from './reader.js';
 import { showToast } from './ui/toast.js';
 import { createThemeController } from './ui/theme.js';
 import { createNavigationController } from './ui/navigation.js';
-import { createQuizSessionController } from './quiz-session.js';
+import { createSidebarController, navigationGroups } from './ui/sidebar.js?v=20261204-2';
+import { createQuizSessionController } from './quiz-session.js?v=20261204-3';
 
 const HSK_LEVELS = [1, 2, 3, 4, 5];
 const PINYIN_KEY = 'hsk_mastery_show_pinyin_v1';
@@ -27,8 +32,70 @@ createApp({
         const loading = ref(true);
         const loadError = ref('');
         const dictionary = ref([]);
-        const currentView = ref('dashboard');
+        const voicePreview = reactive({ src: '', status: 'idle', error: '' });
+        const previewVoiceLabel = computed(() => voiceOptions.find(voice => voice.file === voicePreview.src)?.label || '');
+        const entryView = window.location.hash.slice(1);
+        const allowedEntryViews = navigationGroups.filter(group => !group.ai || AI_CONFIG.enabled).flatMap(group => group.items.map(item => item.view));
+        const currentView = ref(allowedEntryViews.includes(entryView) ? entryView : 'dashboard');
+        const sidebar = createSidebarController({ reactive, nextTick, window, document });
+        const shell = sidebar.state;
+        const sidebarGroups = navigationGroups.filter(group => !group.ai || AI_CONFIG.enabled);
+        const activeNavView = computed(() => ['quiz', 'challenge'].includes(currentView.value) ? 'dashboard' : currentView.value);
+        const pageInfo = computed(() => {
+            for (const group of sidebarGroups) {
+                const item = group.items.find(item => item.view === currentView.value);
+                if (item) return { ...item, group: group.label };
+            }
+            return { label: 'Phiên luyện tập', description: 'Từng bước ghi nhớ, mỗi ngày tiến bộ', group: 'Học tập' };
+        });
+        const tutor = createTutorController({
+            reactive, storage: localStorage, baseUrl: AI_CONFIG.baseUrl,
+            apiFactory: (options) => createApiClient({ ...options, timeoutMs: AI_CONFIG.timeoutMs }),
+            confirmDelete: (message) => window.confirm(message),
+        });
+        const chat = tutor.state;
+        const learning = createLearningController({
+            reactive,
+            apiFactory: options => createApiClient({ ...options, timeoutMs: AI_CONFIG.timeoutMs }),
+            connection: () => ({ baseUrl: chat.baseUrl, apiKey: chat.apiKey }),
+            addWord: word => addToCollection(word),
+            collectionWords: level => collections.value[level] || [],
+        });
+        const learn = learning.state;
+        const chatSession = computed(() => tutor.session());
+        const chatMessages = computed(() => chatSession.value?.messages || []);
+        const chatStatus = computed(() => chat.pending
+            ? (chat.phase === 'queued' ? 'Đang chờ đến lượt…' : 'Tutor đang trả lời…') : chat.healthLabel);
+        watch(currentView, (view, previous) => {
+            if (previous === 'voice' && view !== 'voice') stopVoiceSample();
+            if (view !== previous) sidebar.navigated();
+            if (['scan', 'ai-quiz'].includes(previous) && view !== previous) learning.leave();
+            if (['scan', 'ai-quiz'].includes(view)) void learning.checkHealth();
+            if (previous === 'tutor' && view !== 'tutor') tutor.stop();
+            if (view === 'tutor') void tutor.checkHealth();
+        }, { immediate: true });
+        watch(() => chat.scrollVersion, async () => {
+            await nextTick();
+            const box = document.getElementById('tutor-messages');
+            if (box && chat.follow) box.scrollTop = box.scrollHeight;
+        });
+        const trackChatScroll = (event) => {
+            const box = event.target;
+            chat.follow = box.scrollHeight - box.scrollTop - box.clientHeight < 64;
+        };
+        const scrollChatDown = () => { chat.follow = true; chat.scrollVersion++; };
+        const copyChatMessage = async (message) => {
+            try {
+                await navigator.clipboard.writeText(message.text);
+                chat.copiedId = message.id;
+                setTimeout(() => { chat.copiedId = ''; }, 1800);
+            } catch { showToast('Chưa sao chép được. Bạn có thể chọn và sao chép văn bản.'); }
+        };
+        onBeforeUnmount(() => { tutor.dispose(); learning.dispose(); sidebar.dispose(); stopVoiceSample(); });
         const quizMode = ref('cn-vi');
+        const entryLevel = Number(new URLSearchParams(window.location.search).get('level'));
+        const studyLevel = ref(HSK_LEVELS.includes(entryLevel) ? entryLevel : 1);
+        const exerciseType = ref('quiz');
         const challengeAnswer = ref('');
         const challengeAnswered = ref(false);
         const challengeWasCorrect = ref(false);
@@ -67,6 +134,9 @@ createApp({
 
         const currentQuestion = computed(() => quizQueue.value[quizIndex.value] || {});
         const modeLabel = computed(() => quizModes.find((x) => x.id === quizMode.value)?.label || '');
+        const challengeExpected = computed(() => getChallengeAnswer(currentQuestion.value, quizMode.value));
+        const challengeRecordMode = computed(() => getChallengeRecordMode(quizMode.value));
+        const selectedRecordMode = computed(() => exerciseType.value === 'challenge' ? challengeRecordMode.value : quizMode.value);
         const selectedVoiceLabel = computed(() => voiceOptions.find((x) => x.id === selectedVoiceId.value)?.label || '');
 
         const wordsByLevel = computed(() => groupWordsByLevel(dictionary.value, HSK_LEVELS));
@@ -109,6 +179,7 @@ createApp({
 
         const toggleTheme = theme.toggle;
         const showView = navigation.showView;
+        const selectSidebarView = view => { showView(view); sidebar.navigated(); };
 
         const selectDictLevel = (level) => {
             dictLevel.value = level;
@@ -213,8 +284,27 @@ createApp({
             exitQuiz,
             startReview,
         } = quizSession;
+        const startStudy = () => {
+            if (!HSK_LEVELS.includes(studyLevel.value) || !wordCountOptions.includes(sessionWordCount.value)
+                || !quizModes.some(mode => mode.id === quizMode.value)) return;
+            if (exerciseType.value === 'challenge') startChallenge(studyLevel.value);
+            else if (exerciseType.value === 'quiz') startLevel(studyLevel.value);
+        };
 
-        const previewVoice = (file) => playVoiceSample(file);
+        const previewVoice = (file) => {
+            voicePreview.error = '';
+            playVoiceSample(file, {
+                onStateChange(status) {
+                    voicePreview.status = status;
+                    voicePreview.src = status === 'idle' ? '' : file;
+                },
+                onError() { voicePreview.error = 'Không phát được giọng đọc. Hãy thử lại hoặc chọn giọng khác.'; },
+            });
+        };
+        const toggleVoicePreview = () => {
+            if (voicePreview.status === 'paused') void resumeVoiceSample();
+            else if (voicePreview.status === 'playing') pauseVoiceSample();
+        };
         const reader = createReaderController({
             readerText,
             readerSpeaking,
@@ -224,6 +314,12 @@ createApp({
             showToast,
         });
         const { speakReader, stopReader } = reader;
+        const scanToReader = () => { readerText.value = learn.text; showView('reader'); };
+        const scanToTutor = () => {
+            if (!learn.text.trim() || chat.pending) return;
+            tutor.useStarter(`Giải thích đoạn tiếng Trung sau bằng tiếng Việt:\n${learn.text}`);
+            showView('tutor');
+        };
 
         const notebookKey = (w, i) => `${w.word}-${w.level}-${i}`;
 
@@ -235,6 +331,12 @@ createApp({
         });
 
         return {
+            voicePreview, previewVoiceLabel, toggleVoicePreview, stopVoiceSample,
+            studyLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
+            sidebar, shell, sidebarGroups, activeNavView, pageInfo, selectSidebarView,
+            learning, learn, scanToReader, scanToTutor,
+            tutor, chat, chatSession, chatMessages, chatStatus, trackChatScroll, scrollChatDown,
+            copyChatMessage, countCharacters, AI_CONFIG,
             loading,
             loadError,
             quizModes,

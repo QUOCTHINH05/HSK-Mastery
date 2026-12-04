@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -8,17 +8,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261204-3">
+    <link rel="stylesheet" href="css/tutor.css?v=20261204-3">
+    <link rel="stylesheet" href="css/learning.css?v=20261204-3">
+    <link rel="stylesheet" href="css/navigation.css?v=20261204-2">
+    <link rel="stylesheet" href="css/study.css?v=20261204-3">
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['DM Sans', 'system-ui', 'sans-serif'],
-                        cn: ['Noto Sans SC', 'sans-serif'],
+                        sans: ['Be Vietnam Pro', 'system-ui', 'Microsoft YaHei', 'sans-serif'],
+                        cn: ['Be Vietnam Pro', 'system-ui', 'Microsoft YaHei', 'sans-serif'],
                     },
                 },
             },
@@ -27,144 +31,247 @@
 </head>
 
 <body class="min-h-screen text-slate-800 antialiased bg-slate-50">
-    <div id="app" class="min-h-screen flex flex-col">
-        <header class="hero-gradient text-white shadow-lg">
-            <div class="max-w-6xl mx-auto px-4 py-6 md:py-8">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
-                        <h1 class="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-3">
-                            <span
-                                class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur">
-                                <i class="fa-solid fa-dragon text-xl"></i>
-                            </span>
-                            HSK Mastery
-                        </h1>
-                        <p class="text-sky-100/90 mt-2 text-sm md:text-base max-w-xl">Học & ôn từ vựng tiếng Trung —
-                            trắc nghiệm, từ điển, phát âm, collections.</p>
-                    </div>
-                    <nav class="flex flex-wrap gap-2 items-center">
-                        <a href="index.html"
-                            class="inline-flex items-center px-3 py-2 rounded-xl text-sm font-semibold text-white/90 hover:bg-white/15 transition-colors nav-tab"
-                            title="Trang giới thiệu"><i class="fa-solid fa-house sm:mr-2"></i><span
-                                class="hidden sm:inline">Trang chủ</span></a>
-                        <button type="button" @click="showView('dashboard')"
-                            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all nav-tab"
-                            :class="currentView === 'dashboard' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
-                                class="fa-solid fa-layer-group mr-2"></i>Học</button>
-                        <button type="button" @click="showView('dictionary')"
-                            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all nav-tab"
-                            :class="currentView === 'dictionary' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
-                                class="fa-solid fa-book mr-2"></i>Từ điển</button>
-                        <button type="button" @click="showView('reader')"
-                            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all nav-tab"
-                            :class="currentView === 'reader' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
-                                class="fa-solid fa-align-left mr-2"></i>Đọc văn bản</button>
-                        <button type="button" @click="showView('voice')"
-                            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all nav-tab"
-                            :class="currentView === 'voice' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
-                                class="fa-solid fa-microphone mr-2"></i>Giọng đọc</button>
-                        <button type="button" @click="showView('records')"
-                            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all nav-tab"
-                            :class="currentView === 'records' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
-                                class="fa-solid fa-trophy mr-2"></i>Kỷ lục</button>
-                        <button type="button" @click="showView('notebook')"
-                            class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all relative nav-tab"
-                            :class="currentView === 'notebook' ? 'bg-white text-blue-800 shadow-md' : 'bg-white/15 hover:bg-white/25 text-white'"><i
-                                class="fa-solid fa-bookmark mr-2"></i>Collections
-                            <span v-if="notebookTotal"
-                                class="ml-1 inline-flex min-w-[1.25rem] h-5 px-1 items-center justify-center rounded-full bg-rose-500 text-[11px] text-white font-bold">{{
-                                notebookTotal }}</span>
-                        </button>
-                        <button type="button" @click="toggleTheme" aria-label="Bật/Tắt Dark Mode"
-                            class="h-10 w-10 inline-flex items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/10 transition-colors nav-tab"
-                            title="Dark mode">
-                            <i :class="isDarkMode ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
-                        </button>
-                    </nav>
-                </div>
+    <div id="app" v-cloak>
+    <div class="app-shell" :class="{ 'sidebar-open': shell.open }">
+        <a href="#workspace-content" class="skip-navigation">Đến nội dung chính</a>
+        <transition name="sidebar-backdrop">
+            <button v-if="shell.mobile && shell.open" type="button" class="sidebar-backdrop" tabindex="-1" aria-label="Đóng menu điều hướng" @click="sidebar.close()"></button>
+        </transition>
+        <aside id="app-sidebar" class="app-sidebar" :inert="!shell.open" :aria-hidden="!shell.open ? 'true' : undefined"
+            :role="shell.mobile && shell.open ? 'dialog' : undefined" :aria-modal="shell.mobile && shell.open ? 'true' : undefined" aria-label="Menu HSK Mastery">
+            <div class="sidebar-brand">
+                <span class="sidebar-brand-icon" aria-hidden="true"><i class="fa-solid fa-dragon"></i></span>
+                <div><strong>HSK Mastery<span style="color:var(--nav-accent)">.</span></strong><small>Tiếng Trung mỗi ngày</small></div>
+                <button id="sidebar-close" class="nav-icon-button sidebar-close" type="button" @click="sidebar.close()" aria-label="Đóng sidebar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
+            <nav class="sidebar-nav" aria-label="Tính năng">
+                <section v-for="group in sidebarGroups" :key="group.label" class="sidebar-group" :aria-label="group.label">
+                    <h2 class="sidebar-group-title">{{ group.label }}</h2>
+                    <button v-for="item in group.items" :key="item.view" type="button" class="sidebar-item"
+                        :class="{ 'is-active': activeNavView === item.view }" :aria-current="activeNavView === item.view ? 'page' : undefined"
+                        @click="selectSidebarView(item.view)">
+                        <i :class="item.icon" aria-hidden="true"></i><span>{{ item.label }}</span>
+                        <span v-if="item.view === 'notebook' && notebookTotal" class="sidebar-count" :aria-label="notebookTotal + ' từ đã lưu'">{{ notebookTotal }}</span>
+                        <span v-else-if="activeNavView === item.view" class="sidebar-active-dot" aria-hidden="true"></span>
+                    </button>
+                </section>
+            </nav>
+            <div class="sidebar-bottom">
+                <button type="button" class="sidebar-theme" @click="toggleTheme" :aria-pressed="isDarkMode" aria-label="Bật/Tắt Dark Mode">
+                    <i :class="isDarkMode ? 'fa-regular fa-moon' : 'fa-regular fa-sun'" aria-hidden="true"></i>
+                    <span>{{ isDarkMode ? 'Giao diện tối' : 'Giao diện sáng' }}</span><span class="sidebar-theme-switch" aria-hidden="true"></span>
+                </button>
+                <a href="index.html" class="sidebar-item sidebar-home"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Trang giới thiệu</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+        </aside>
+
+        <div class="app-workspace" :inert="shell.mobile && shell.open">
+        <header class="workspace-topbar">
+            <button id="sidebar-toggle" class="nav-icon-button" type="button" @click="sidebar.toggle()"
+                :aria-expanded="shell.open" aria-controls="app-sidebar" :aria-label="shell.open ? 'Thu gọn menu' : 'Mở menu'" :title="shell.open ? 'Thu gọn menu' : 'Mở menu'">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <div class="workspace-title"><div class="workspace-breadcrumb"><span>HSK Mastery</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span>{{ pageInfo.group }}</span></div>
+                <h1>{{ pageInfo.label }}</h1><p>{{ pageInfo.description }}</p></div>
+            <span class="workspace-level"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>HSK 1–5</span>
         </header>
 
-        <div class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 md:py-10">
-            <div v-if="loadError" class="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-rose-800">
+        <div id="workspace-content" tabindex="-1" class="workspace-content flex-1 max-w-6xl w-full mx-auto px-4">
+            <div v-if="loadError && !['tutor', 'scan', 'ai-quiz'].includes(currentView)" class="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-rose-800">
                 <p class="font-semibold mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Không tải được dữ
                     liệu CSV</p>
                 <p class="text-sm text-rose-700/90 mb-4">{{ loadError }}</p>
                 <p class="text-sm text-slate-600">Mở trang qua máy chủ cục bộ để trình duyệt cho phép tải file CSV.</p>
             </div>
 
-            <div v-else-if="loading" class="flex flex-col items-center justify-center py-24 text-slate-500">
+            <div v-else-if="loading && !['tutor', 'scan', 'ai-quiz'].includes(currentView)" class="flex flex-col items-center justify-center py-24 text-slate-500">
                 <div class="h-12 w-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
                 <p class="font-medium">Đang tải từ vựng từ CSV…</p>
             </div>
 
-            <main v-else-if="currentView === 'dashboard'" class="space-y-8 fade-in">
-                <section class="glass rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm">
-                    <h2 class="text-lg font-bold text-slate-900 mb-1">Chế độ trắc nghiệm</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-                        <button v-for="m in quizModes" :key="m.id" type="button" @click="quizMode = m.id"
-                            class="flex items-start gap-3 p-4 rounded-2xl border-2 text-left transition-all quiz-mode"
-                            :class="quizMode === m.id ? 'border-blue-500 bg-blue-50/80 shadow-sm' : 'border-slate-100 bg-white hover:border-slate-200'">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg"
-                                :class="quizMode === m.id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'"><i
-                                    :class="m.icon"></i></span>
-                            <span><span class="block font-semibold text-slate-900">{{ m.label }}</span><span
-                                    class="text-xs text-slate-500">{{ m.hint }}</span></span>
+            <main v-else-if="currentView === 'dashboard'" class="study-dashboard fade-in">
+                <section class="study-panel" aria-labelledby="study-title">
+                    <div class="study-heading"><span class="study-heading-icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>
+                        <div><h2 id="study-title">Bắt đầu buổi học</h2><p>Chọn cách học phù hợp, rồi bắt đầu luyện tập.</p></div></div>
+                    <form @submit.prevent="startStudy()">
+                        <div class="study-fields">
+                            <label for="study-level"><span>Cấp độ HSK</span><select id="study-level" v-model.number="studyLevel"><option v-for="level in HSK_LEVELS" :key="level" :value="level">HSK {{ level }}</option></select></label>
+                            <label for="study-direction"><span>Chiều luyện tập</span><select id="study-direction" v-model="quizMode"><option v-for="mode in quizModes" :key="mode.id" :value="mode.id">{{ mode.label }}</option></select></label>
+                            <label for="study-count"><span>Số từ</span><select id="study-count" v-model.number="sessionWordCount"><option v-for="count in wordCountOptions" :key="count" :value="count">{{ count }} từ</option></select></label>
+                            <label for="study-type"><span>Kiểu bài</span><select id="study-type" v-model="exerciseType"><option value="quiz">Trắc nghiệm</option><option value="challenge">Thử thách</option></select></label>
+                        </div>
+                        <p class="study-hint" id="study-hint"><i :class="exerciseType === 'quiz' ? 'fa-regular fa-circle-check' : 'fa-regular fa-keyboard'" aria-hidden="true"></i>
+                            {{ exerciseType === 'quiz' ? 'Chọn một trong các đáp án cho mỗi từ.' : quizMode === 'cn-vi' ? 'Tự nhập một nghĩa tiếng Việt có trong từ điển, có dấu.' : 'Tự nhập chữ Hán theo nghĩa tiếng Việt được gợi ý.' }}</p>
+                        <div class="study-start-row"><div><p class="study-summary">HSK {{ studyLevel }}<span>·</span>{{ modeLabel }}<span>·</span>{{ sessionWordCount }} từ<span>·</span>{{ exerciseType === 'quiz' ? 'Trắc nghiệm' : 'Thử thách' }}</p>
+                            <p class="study-available">{{ getWordCount(studyLevel) }} từ có sẵn trong cấp độ này.</p></div>
+                            <button type="submit" class="study-start-button" :disabled="getWordCount(studyLevel) < (exerciseType === 'quiz' ? 4 : 1)" aria-describedby="study-hint">Bắt đầu học<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+
+            <main v-else-if="currentView === 'tutor'" class="tutor-shell fade-in" aria-labelledby="tutor-title">
+                <div class="tutor-heading">
+                    <div><p class="tutor-eyebrow">GÓC LUYỆN TIẾNG TRUNG</p><h2 id="tutor-title">AI Chinese Tutor</h2>
+                        <p>Hỏi một chút, hiểu thêm một điều. Cùng luyện tiếng Trung mỗi ngày.</p></div>
+                    <div class="tutor-connection"><span class="tutor-status" :class="chat.pending ? 'busy' : chat.health" role="status">{{ chatStatus }}</span>
+                        <button type="button" class="tutor-icon-button" @click="tutor.checkHealth()" :disabled="chat.healthChecking" aria-label="Kiểm tra kết nối Tutor" title="Kiểm tra kết nối"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button></div>
+                </div>
+                <div class="tutor-layout">
+                    <aside class="tutor-sidebar" aria-label="Lịch sử hội thoại">
+                        <button class="tutor-button primary" type="button" @click="tutor.newSession()" :disabled="chat.pending"><i class="fa-solid fa-plus" aria-hidden="true"></i> Hội thoại mới</button>
+                        <p class="tutor-small-label">HỘI THOẠI CỦA BẠN</p>
+                        <ul class="tutor-session-list">
+                            <li v-for="item in chat.sessions" :key="item.id" :class="{ selected: item.id === chat.selectedId }">
+                                <button type="button" class="tutor-session" @click="tutor.selectSession(item.id)" :disabled="chat.pending" :aria-current="item.id === chat.selectedId ? 'true' : undefined">
+                                    <span>{{ item.title }}</span><small>HSK {{ item.level }} · {{ Math.floor(item.messages.length / 2) }} lượt</small></button>
+                                <button class="tutor-delete" type="button" @click="tutor.deleteSession(item.id)" :disabled="chat.pending" :aria-label="'Xóa hội thoại: ' + item.title" title="Xóa hội thoại"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
+                            </li>
+                        </ul>
+                        <div class="tutor-storage">
+                            <label><input type="checkbox" :checked="chat.remember" @change="tutor.setRemember($event.target.checked)"> Lưu trên thiết bị này</label>
+                            <p>{{ chat.remember ? 'Tắt tùy chọn để xóa bản lịch sử đã lưu trên thiết bị.' : 'Hội thoại chỉ giữ trong phiên hiện tại. Tải lại trang sẽ mất.' }}</p>
+                            <p>Tối đa 10 hội thoại, 20 lượt mỗi hội thoại. Các lượt cũ nhất sẽ được bỏ khi vượt giới hạn.</p>
+                            <p v-if="chat.storageWarning" class="tutor-warning" role="status">{{ chat.storageWarning }}</p>
+                        </div>
+                    </aside>
+                    <section class="tutor-chat" aria-label="Trò chuyện với Tutor">
+                        <div class="tutor-toolbar">
+                            <label>Trình độ <select v-model.number="chatSession.level" @change="tutor.save()" :disabled="chat.pending"><option v-for="level in HSK_LEVELS" :key="level" :value="level">HSK {{ level }}</option></select></label>
+                            <label>Cách học <select v-model="chatSession.mode" @change="tutor.save()" :disabled="chat.pending"><option value="tutor">Hỏi & giải thích</option><option value="conversation">Luyện hội thoại</option><option value="hint">Gợi ý từng bước</option></select></label>
+                            <span class="tutor-toolbar-note">Giải thích bằng tiếng Việt</span>
+                        </div>
+                        <div id="tutor-messages" class="tutor-messages" @scroll="trackChatScroll" tabindex="0" aria-label="Nội dung hội thoại" :aria-busy="chat.pending">
+                            <div v-if="!chatMessages.length" class="tutor-welcome">
+                                <span class="tutor-welcome-icon" aria-hidden="true">学</span><h3>Hôm nay bạn muốn luyện gì?</h3>
+                                <p>Một câu hỏi nhỏ cũng là khởi đầu tốt. Chọn gợi ý hoặc viết câu hỏi của bạn.</p>
+                                <div class="tutor-starters">
+                                    <button type="button" @click="tutor.useStarter('Giải thích sự khác nhau giữa 不 và 没, kèm ví dụ ngắn.')"><strong>Hiểu cách dùng từ</strong><span>不 và 没 khác nhau thế nào?</span></button>
+                                    <button type="button" @click="tutor.useStarter('Hãy cùng mình luyện hội thoại gọi đồ uống, bắt đầu bằng một câu hỏi ngắn.', 'conversation')"><strong>Luyện hội thoại</strong><span>Gọi một món đồ uống bằng tiếng Trung</span></button>
+                                    <button type="button" @click="tutor.useStarter('Gợi ý cách sắp xếp các từ: 我 / 中文 / 学习 / 每天. Chưa cho đáp án ngay nhé.', 'hint')"><strong>Cùng giải bài tập</strong><span>Nhận gợi ý rồi tự tìm câu trả lời</span></button>
+                                </div>
+                            </div>
+                            <article v-for="message in chatMessages" :key="message.id" class="tutor-message" :class="message.role">
+                                <div class="tutor-message-avatar" aria-hidden="true"><i :class="message.role === 'user' ? 'fa-regular fa-user' : 'fa-solid fa-graduation-cap'"></i></div>
+                                <div class="tutor-message-body"><div class="tutor-message-author">{{ message.role === 'user' ? 'Bạn' : 'HSK Tutor' }}<span v-if="message.status === 'streaming'" class="tutor-live-label">Đang trả lời</span></div>
+                                    <p v-if="message.text" class="tutor-message-text">{{ message.text }}</p>
+                                    <p v-else-if="message.status === 'streaming'" class="tutor-placeholder">{{ chat.phase === 'queued' ? 'Đang chờ đến lượt…' : 'Tutor đang soạn câu trả lời…' }}</p>
+                                    <p v-if="message.status === 'interrupted'" class="tutor-warning">{{ message.text ? 'Câu trả lời chưa hoàn tất.' : 'Đã dừng câu trả lời.' }}</p>
+                                    <p v-if="message.truncated" class="tutor-warning">Câu trả lời đã chạm giới hạn độ dài. Bạn có thể hỏi tiếp một phần cụ thể.</p>
+                                    <button v-if="message.role === 'assistant' && message.text && message.status !== 'streaming'" type="button" class="tutor-copy" @click="copyChatMessage(message)">{{ chat.copiedId === message.id ? 'Đã sao chép' : 'Sao chép' }}</button>
+                                </div>
+                            </article>
+                        </div>
+                        <button v-if="!chat.follow && chatMessages.length" type="button" class="tutor-scroll-down" @click="scrollChatDown">Xuống tin nhắn mới ↓</button>
+                        <div class="tutor-composer">
+                            <div v-if="chat.error" class="tutor-error" role="alert"><p>{{ chat.error }}</p><small v-if="chat.requestId">Mã hỗ trợ: {{ chat.requestId }}</small></div>
+                            <div v-if="!chat.pending && chatMessages.at(-1)?.status === 'interrupted'" class="tutor-retry"><button type="button" @click="tutor.retry()" class="tutor-button">Thử lại câu hỏi cuối</button></div>
+                            <p v-if="chat.contextNotice" class="tutor-context-note">{{ chat.contextNotice }}</p>
+                            <form @submit.prevent="tutor.send()">
+                                <label class="sr-only" for="tutor-input">Câu hỏi của bạn</label>
+                                <textarea id="tutor-input" v-model="chat.draft" rows="3" :disabled="chat.pending" :aria-invalid="countCharacters(chat.draft.trim()) > chat.maxChars" aria-describedby="tutor-input-help" @keydown.enter="tutor.handleEnter($event)" placeholder="Hỏi về một từ, một câu hoặc cùng luyện hội thoại…"></textarea>
+                                <div class="tutor-compose-actions"><small id="tutor-input-help">Enter để gửi · Shift + Enter xuống dòng <span>{{ countCharacters(chat.draft) }}/{{ chat.maxChars }}</span></small>
+                                    <button v-if="chat.pending" type="button" class="tutor-button" @click="tutor.stop()"><i class="fa-solid fa-stop" aria-hidden="true"></i> Dừng</button>
+                                    <button v-else type="submit" class="tutor-button primary" :disabled="!chat.draft.trim() || countCharacters(chat.draft.trim()) > chat.maxChars">Gửi câu hỏi <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button></div>
+                            </form>
+                            <p class="tutor-disclaimer">Tutor có thể nhầm. Hãy đối chiếu những điểm quan trọng với bài học của bạn.</p>
+                        </div>
+                    </section>
+                </div>
+                <details class="tutor-settings"><summary>Kết nối Tutor</summary><p>Dùng backend đang chạy của bạn. API key chỉ giữ trong phiên này.</p>
+                    <form @submit.prevent="tutor.applyConnection()"><fieldset :disabled="chat.pending"><label>Địa chỉ backend<input type="url" v-model="chat.connectionUrl" required placeholder="http://127.0.0.1:8000"></label>
+                        <label>API key (nếu có)<input type="password" v-model="chat.connectionKey" autocomplete="off" placeholder="Để trống nếu backend không yêu cầu"></label>
+                        <button class="tutor-button" type="submit" :disabled="chat.healthChecking">Kết nối & kiểm tra</button></fieldset></form>
+                </details>
+            </main>
+
+            <main v-else-if="currentView === 'scan' || currentView === 'ai-quiz'" class="learning-shell fade-in" aria-labelledby="learning-title">
+                <header class="learning-header">
+                    <div><h2 id="learning-title">{{ currentView === 'scan' ? 'Scan & Translate' : 'AI Quiz' }}</h2>
+                        <p>{{ currentView === 'scan' ? 'Từ trang sách đến bài học: chụp, kiểm tra rồi dịch.' : 'Luyện từ vựng và câu ví dụ theo cấp độ của bạn.' }}</p></div>
+                    <button type="button" class="learning-button" @click="learning.checkHealth()" :disabled="learn.checking">Kiểm tra kết nối</button>
+                </header>
+                <p class="learning-help" role="status">{{ learn.healthLabel }} · <button class="learning-link" type="button" @click="showView('tutor')">Cài đặt kết nối trong AI Tutor</button></p>
+                <div v-if="learn.error" class="learning-error" role="alert">{{ learn.error }}<small v-if="learn.requestId">Mã hỗ trợ: {{ learn.requestId }}</small></div>
+                <div v-if="learn.pending" class="learning-status" role="status" aria-live="polite">
+                    {{ learn.pending === 'ocr' ? 'Đang chờ OCR bằng Vision model…' : learn.pending === 'translate' ? 'Đang dịch văn bản…' : 'Đang tạo và kiểm tra đề…' }}
+                    <button type="button" class="learning-button" @click="learning.stop()">Hủy</button>
+                </div>
+                <p v-if="learn.notice" class="learning-status" role="status">{{ learn.notice }}</p>
+                <template v-if="currentView === 'scan'">
+                    <div class="learning-grid">
+                        <section class="learning-panel" aria-labelledby="scan-upload-title">
+                            <h3 id="scan-upload-title">1. Chọn hoặc chụp ảnh</h3>
+                            <p class="learning-help">JPEG/PNG, tối đa {{ Math.floor(learn.maxUploadBytes / 1024 / 1024) }} MB. Chụp thẳng, đủ sáng và chia trang dài thành đoạn ngắn.</p>
+                            <label class="learning-upload">Tải ảnh từ thiết bị<input type="file" accept="image/jpeg,image/png" @change="learning.onFile($event)" :disabled="!!learn.pending"></label>
+                            <label class="learning-upload">Chụp ảnh bằng camera<input type="file" accept="image/jpeg,image/png" capture="environment" @change="learning.onFile($event)" :disabled="!!learn.pending"></label>
+                            <p class="learning-help">Camera phụ thuộc thiết bị; máy tính có thể mở bộ chọn file. Với HEIC, hãy xuất JPEG/PNG trước.</p>
+                            <img v-if="learn.preview" :src="learn.preview" class="learning-preview" alt="Ảnh đã chọn để nhận dạng chữ">
+                            <p v-if="learn.file" class="learning-help">{{ learn.file.name }} · {{ Math.ceil(learn.file.size / 1024) }} KB</p>
+                            <p v-if="learn.imageInfo" class="learning-help">Ảnh xử lý: {{ learn.imageInfo.processed_width }} × {{ learn.imageInfo.processed_height }} px{{ learn.imageInfo.resized ? ' (đã thu nhỏ)' : '' }}.</p>
+                            <div class="learning-actions"><button type="button" class="learning-button primary" @click="learning.ocr()" :disabled="!learn.file || !!learn.pending">Nhận dạng chữ (OCR)</button>
+                                <button type="button" class="learning-button" @click="learning.clearImage()" :disabled="!learn.file || !!learn.pending">Xóa ảnh</button></div>
+                            <p class="learning-help">Ảnh chỉ gửi đến backend khi bấm OCR và không lưu vào lịch sử. Không nhận diện được chữ vẫn có thể nhập văn bản bên cạnh.</p>
+                        </section>
+                        <section class="learning-panel" aria-labelledby="scan-review-title">
+                            <h3 id="scan-review-title">2. Kiểm tra và sửa văn bản</h3>
+                            <label for="scan-text">Văn bản tiếng Trung</label>
+                            <textarea id="scan-text" :value="learn.text" @input="learning.editText($event.target.value)" :disabled="!!learn.pending" placeholder="Kết quả OCR hiện ở đây. Bạn cũng có thể nhập hoặc dán văn bản." :aria-invalid="countCharacters(learn.text.trim()) > learn.maxChars" aria-describedby="scan-limit"></textarea>
+                            <p id="scan-limit" class="learning-help">{{ countCharacters(learn.text.trim()) }}/{{ learn.maxChars }} ký tự cho mỗi lần dịch. Kiểm tra các ký tự [???] và chỗ thiếu trước khi tiếp tục.</p>
+                            <div class="learning-actions"><button type="button" class="learning-button primary" @click="learning.translate()" :disabled="!!learn.pending || !learn.text.trim() || countCharacters(learn.text.trim()) > learn.maxChars">Xác nhận & dịch sang Việt</button></div>
+                            <div class="learning-actions"><button type="button" class="learning-button" @click="scanToReader()" :disabled="!!learn.pending || !learn.text.trim()">Nghe văn bản</button>
+                                <button type="button" class="learning-button" @click="scanToTutor()" :disabled="!!learn.pending || !learn.text.trim() || countCharacters(learn.text) + 60 > chat.maxChars">Hỏi Tutor về đoạn này</button></div>
+                        </section>
+                    </div>
+                    <section class="learning-panel" aria-labelledby="scan-translation-title"><h3 id="scan-translation-title">3. Bản dịch tiếng Việt</h3>
+                        <p class="learning-result" aria-live="polite">{{ learn.translation || 'Bản dịch xuất hiện sau khi bạn kiểm tra văn bản và bấm dịch. Sửa văn bản sẽ xóa bản dịch cũ.' }}</p>
+                        <p class="learning-help">OCR và bản dịch có thể sai; hãy đối chiếu tên riêng, số và nội dung quan trọng với ảnh.</p>
+                    </section>
+                </template>
+                <template v-else>
+                    <section class="learning-panel" aria-labelledby="quiz-settings-title">
+                        <h3 id="quiz-settings-title">Tạo bài luyện tập</h3>
+                        <form @submit.prevent="learning.generate()"><fieldset :disabled="!!learn.pending">
+                            <div class="learning-controls">
+                                <label>Cấp độ<select v-model.number="learn.level"><option v-for="level in HSK_LEVELS" :value="level" :key="level">HSK {{ level }}</option></select></label>
+                                <label>Loại bài<select v-model="learn.kind"><option value="meaning">Chọn từ theo nghĩa</option><option value="fill_blank">Điền từ vào câu</option></select></label>
+                                <label>Số câu<select v-model.number="learn.count"><option v-for="n in [1,2,3]" :value="n" :key="n">{{ n }} câu</option></select></label>
+                                <label>Nguồn từ<select v-model="learn.source"><option value="level">Từ vựng cấp đã chọn</option><option value="collection">Collections cấp đã chọn</option></select></label>
+                            </div><button type="submit" class="learning-button primary">{{ learn.quiz ? 'Tạo đề mới' : 'Tạo đề bằng AI' }}</button>
+                        </fieldset></form>
+                        <p class="learning-help">Mỗi đề 1–3 câu để phù hợp model local. Với Collections, dùng tối đa 12 từ đầu tiên; từ phải thuộc CSV của cấp đã chọn.</p>
+                    </section>
+                    <section v-if="learn.quiz" class="learning-panel" aria-labelledby="quiz-questions-title">
+                        <h3 id="quiz-questions-title">Đề HSK {{ learn.quiz.hsk_level }} · {{ learn.quiz.kind === 'meaning' ? 'Chọn từ theo nghĩa' : 'Điền từ vào câu' }}</h3>
+                        <p class="learning-help">{{ learn.quiz.review_notice }}</p>
+                        <p v-if="learn.submitted" class="learning-status" role="status">Kết quả: {{ learning.score() }}/{{ learn.quiz.questions.length }} câu đúng.</p>
+                        <fieldset v-for="(question, index) in learn.quiz.questions" :key="question.id" class="learning-question" :disabled="learn.submitted || !!learn.pending">
+                            <legend>{{ index + 1 }}. {{ question.prompt }}</legend>
+                            <div class="learning-options" role="group" :aria-label="'Đáp án câu ' + (index + 1)">
+                                <button v-for="(option, optionIndex) in question.options" :key="optionIndex" type="button" class="learning-button learning-option"
+                                    :aria-pressed="learn.answers[question.id] === optionIndex"
+                                    :class="{ selected: learn.answers[question.id] === optionIndex, correct: learn.submitted && question.answer_index === optionIndex, wrong: learn.submitted && learn.answers[question.id] === optionIndex && optionIndex !== question.answer_index }"
+                                    @click="learning.answer(question.id, optionIndex)">{{ 'ABCD'[optionIndex] }}. {{ option }}</button>
+                            </div>
+                            <div v-if="learn.submitted" class="learning-feedback"><p><strong>{{ learn.answers[question.id] === question.answer_index ? 'Đúng' : 'Chưa đúng' }} · Đáp án {{ 'ABCD'[question.answer_index] }}: {{ question.vocabulary.word }} ({{ question.vocabulary.pinyin }})</strong></p>
+                                <p>{{ question.sentence }}</p><p>{{ question.sentence_translation }}</p><p>{{ question.explanation }}</p></div>
+                        </fieldset>
+                        <div class="learning-actions"><button v-if="!learn.submitted" type="button" class="learning-button primary" @click="learning.submit()" :disabled="!learning.allAnswered() || !!learn.pending">Nộp bài</button>
+                            <button v-else type="button" class="learning-button" @click="learning.resetAnswers()" :disabled="!!learn.pending">Làm lại đề này</button></div>
+                    </section>
+                    <section v-if="learn.submitted && learning.card()" class="learning-panel" aria-labelledby="ai-flashcard-title">
+                        <h3 id="ai-flashcard-title">Flashcard · {{ learn.cardIndex + 1 }}/{{ learn.quiz.questions.length }}</h3>
+                        <button type="button" class="learning-button learning-card" @click="learn.cardFlipped = !learn.cardFlipped" :aria-pressed="learn.cardFlipped" aria-label="Lật flashcard">
+                            <span v-if="!learn.cardFlipped">{{ learning.card().word }}<small>Bấm để xem pinyin và nghĩa</small></span>
+                            <span v-else>{{ learning.card().pinyin }}<small>{{ learning.card().meaning }}</small></span>
                         </button>
-                    </div>
-                </section>
-
-                <section class="glass rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm">
-                    <h2 class="text-lg font-bold text-slate-900 mb-1">Số từ trong 1 phiên học</h2>
-                    <div class="flex flex-wrap gap-2 mt-4">
-                        <button v-for="n in wordCountOptions" :key="n" type="button" @click="sessionWordCount = n"
-                            class="min-w-[4.5rem] px-5 py-3 rounded-2xl border-2 font-bold text-lg transition-all count-option"
-                            :class="sessionWordCount === n ? 'border-blue-500 bg-blue-50 text-blue-800 shadow-sm' : 'border-slate-100 bg-white text-slate-600 hover:border-slate-200'">{{
-                            n }}</button>
-                    </div>
-                </section>
-
-                <section class="glass rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm">
-                    <div class="flex items-center justify-between gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900 mb-1">Chế độ Thử thách</h2>
-                            <p class="text-sm text-slate-500">Điền chữ Hán theo nghĩa tiếng Việt. Sử dụng cùng các mốc
-                                10, 20, 50, 100.</p>
-                        </div>
-                        <span
-                            class="inline-flex rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-semibold">Mới</span>
-                    </div>
-                    <p class="text-sm text-slate-500 mt-4">Chọn cấp độ HSK bên dưới và nhấn nút <strong>Thử
-                            thách</strong> để bắt đầu.</p>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-bold text-slate-900 mb-4">Chọn cấp độ HSK</h2>
-                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-                        <div v-for="lvl in [1,2,3,4,5]" :key="lvl"
-                            class="card-hover group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 text-left shadow-sm hover:border-blue-300">
-                            <div
-                                class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-blue-50 opacity-80 group-hover:bg-blue-100 transition-colors">
-                            </div>
-                            <div class="relative">
-                                <div class="text-xs font-bold uppercase tracking-wider text-blue-600/80 mb-1">HSK</div>
-                                <div class="text-4xl font-black text-slate-900">{{ lvl }}</div>
-                                <div class="mt-4 flex items-center text-sm text-slate-500"><span>{{ getWordCount(lvl) }}
-                                        từ</span><i
-                                        class="fa-solid fa-arrow-right ml-auto text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                                </div>
-                                <div class="mt-6 flex flex-wrap gap-2">
-                                    <button type="button" @click.stop="startLevel(lvl)"
-                                        class="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100">Trắc
-                                        nghiệm</button>
-                                    <button type="button" @click.stop="startChallenge(lvl)"
-                                        class="flex-1 rounded-2xl border border-blue-500 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-100">Thử
-                                        thách</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                        <div class="learning-actions"><button type="button" class="learning-button" @click="learning.moveCard(-1)">Thẻ trước</button>
+                            <button type="button" class="learning-button" @click="speak(learning.card().word)">Nghe từ</button>
+                            <button type="button" class="learning-button primary" @click="learning.saveCard()">Thêm Collections</button>
+                            <button type="button" class="learning-button" @click="learning.moveCard(1)">Thẻ sau</button></div>
+                        <p class="learning-help">Chỉ từ được thêm vào Collections mới lưu trên thiết bị. Đề và kết quả hiện tại mất khi tải lại trang.</p>
+                    </section>
+                </template>
             </main>
 
             <main v-else-if="currentView === 'voice'" class="fade-in space-y-5">
@@ -177,6 +284,19 @@
                             <h2 class="text-2xl font-bold text-slate-900">Giọng đọc tiếng Trung</h2>
                             <p class="text-sm text-slate-500 mt-1">Chọn giọng dùng khi nghe từ vựng và đọc văn bản.</p>
                         </div>
+                    </div>
+                    <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <p class="text-sm text-slate-600" role="status" aria-live="polite">{{ voicePreview.status === 'playing' ? 'Đang nghe: ' + previewVoiceLabel : voicePreview.status === 'paused' ? 'Đã tạm dừng: ' + previewVoiceLabel : voicePreview.status === 'loading' ? 'Đang tải giọng đọc: ' + previewVoiceLabel : 'Chọn biểu tượng tai nghe để nghe thử một giọng.' }}</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" @click="toggleVoicePreview" :disabled="!['playing', 'paused'].includes(voicePreview.status)"
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
+                                    <i :class="voicePreview.status === 'paused' ? 'fa-solid fa-play' : 'fa-solid fa-pause'" aria-hidden="true"></i>{{ voicePreview.status === 'paused' ? 'Tiếp tục' : 'Tạm dừng' }}</button>
+                                <button type="button" @click="stopVoiceSample()" :disabled="voicePreview.status === 'idle'"
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"><i class="fa-solid fa-stop" aria-hidden="true"></i>Dừng</button>
+                            </div>
+                        </div>
+                        <p v-if="voicePreview.error" class="mt-2 text-sm text-rose-600" role="alert">{{ voicePreview.error }}</p>
                     </div>
                     <div class="space-y-3 mt-6">
                         <label v-for="v in voiceOptions" :key="v.id"
@@ -209,6 +329,10 @@
                             <p class="text-sm text-slate-500 mt-1">Kỷ lục tốt nhất theo chế độ, số từ và cấp HSK.</p>
                         </div>
                     </div>
+                    <div class="mt-5 grid sm:grid-cols-2 gap-3">
+                        <label class="text-sm text-slate-600">Chiều luyện tập<select v-model="quizMode" class="block w-full mt-2 rounded-xl border border-slate-200 bg-white p-3"><option v-for="mode in quizModes" :key="mode.id" :value="mode.id">{{ mode.label }}</option></select></label>
+                        <label class="text-sm text-slate-600">Kiểu bài<select v-model="exerciseType" class="block w-full mt-2 rounded-xl border border-slate-200 bg-white p-3"><option value="quiz">Trắc nghiệm</option><option value="challenge">Thử thách</option></select></label>
+                    </div>
                     <div class="mt-6 overflow-x-auto">
                         <table class="w-full text-sm">
                             <thead>
@@ -224,11 +348,11 @@
                             <tbody>
                                 <tr v-for="n in wordCountOptions" :key="`rec-${n}`" class="border-t border-slate-100">
                                     <td class="px-3 py-2 font-medium">{{ n }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 1), n) }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 2), n) }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 3), n) }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 4), n) }}</td>
-                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(quizMode, n, 5), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(selectedRecordMode, n, 1), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(selectedRecordMode, n, 2), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(selectedRecordMode, n, 3), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(selectedRecordMode, n, 4), n) }}</td>
+                                    <td class="px-3 py-2">{{ recordLabel(getBestRecord(selectedRecordMode, n, 5), n) }}</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -275,8 +399,7 @@
                                     <th class="px-3 py-3">Hán tự</th>
                                     <th class="px-3 py-3">Pinyin</th>
                                     <th class="px-3 py-3">Từ loại</th>
-                                    <th class="px-3 py-3">Nghĩa Việt</th>
-                                    <th class="px-3 py-3">Nghĩa Anh</th>
+                                    <th class="px-3 py-3">Nghĩa từ</th>
                                     <th class="px-3 py-3 text-center">Nghe</th>
                                     <th class="px-3 py-3 text-center">Collections</th>
                                 </tr>
@@ -289,7 +412,6 @@
                                     <td class="px-3 py-3 text-slate-700">{{ w.pinyin }}</td>
                                     <td class="px-3 py-3 text-slate-600">{{ w.partOfSpeech || '—' }}</td>
                                     <td class="px-3 py-3 text-slate-700">{{ w.meaning }}</td>
-                                    <td class="px-3 py-3 text-slate-600">{{ w.english }}</td>
                                     <td class="px-3 py-3 text-center"><button @click="speak(w.word)"
                                             class="p-2 rounded-lg hover:bg-blue-100 text-blue-700"><i
                                                 class="fa-solid fa-volume-high"></i></button></td>
@@ -367,7 +489,7 @@
                             <button type="button" @click="speak(currentQuestion.word)"
                                 class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors shadow-inner"
                                 title="Nghe phát âm"><i class="fa-solid fa-volume-high text-xl"></i></button>
-                            <template v-if="quizMode === 'cn-vi' || quizMode === 'cn-en'">
+                            <template v-if="quizMode === 'cn-vi'">
                                 <p class="cn-font text-5xl md:text-6xl font-bold text-slate-900 mb-3 leading-tight">{{
                                     currentQuestion.word }}</p>
                                 <!-- Hiển thị pinyin có điều kiện -->
@@ -378,12 +500,6 @@
                                 <p
                                     class="text-2xl md:text-3xl font-semibold text-slate-900 leading-snug max-w-xl mx-auto">
                                     {{ currentQuestion.meaning }}</p>
-                                <p class="text-sm text-slate-400 mt-3">Chọn đáp án đúng bằng chữ Hán</p>
-                            </template>
-                            <template v-else>
-                                <p
-                                    class="text-2xl md:text-3xl font-semibold text-slate-900 leading-snug max-w-xl mx-auto">
-                                    {{ currentQuestion.english }}</p>
                                 <p class="text-sm text-slate-400 mt-3">Chọn đáp án đúng bằng chữ Hán</p>
                             </template>
                         </div>
@@ -425,19 +541,19 @@
                                 class="fa-solid fa-arrow-left mr-2"></i>Thoát</button>
                         <div class="text-center flex-1 min-w-0">
                             <div class="text-[10px] font-bold uppercase tracking-widest text-blue-600">HSK {{
-                                currentLevel }} · Thử thách</div>
+                                currentLevel }} · Thử thách · {{ modeLabel }}</div>
                             <div class="text-sm text-slate-500 truncate">Phiên {{ quizQueue.length }} từ · Câu {{
                                 quizIndex + 1 }} / {{ quizQueue.length }}</div>
                             <div class="text-xs text-slate-400 mt-1 flex items-center justify-center gap-4">
                                 <div class="flex items-center gap-2"><i class="fa-regular fa-clock"></i>
                                     <span class="font-medium">{{ formatTime(timerSeconds) }}</span>
                                 </div>
-                                <div v-if="getBestRecord('challenge', quizQueue.length, currentLevel)"
+                                <div v-if="getBestRecord(challengeRecordMode, quizQueue.length, currentLevel)"
                                     class="flex items-center gap-2">
                                     <i class="fa-solid fa-trophy text-amber-500"></i>
-                                    <span class="text-xs">Kỷ lục: {{ getBestRecord('challenge', quizQueue.length,
+                                    <span class="text-xs">Kỷ lục: {{ getBestRecord(challengeRecordMode, quizQueue.length,
                                         currentLevel).correct }}/{{ quizQueue.length }} · {{
-                                        formatTime(getBestRecord('challenge', quizQueue.length, currentLevel).time)
+                                        formatTime(getBestRecord(challengeRecordMode, quizQueue.length, currentLevel).time)
                                         }}</span>
                                 </div>
                             </div>
@@ -450,27 +566,25 @@
                     </div>
                     <div class="p-6 md:p-10">
                         <div class="text-center mb-10">
-                            <p class="text-2xl md:text-3xl font-semibold text-slate-900 leading-snug max-w-xl mx-auto">
-                                {{ currentQuestion.meaning }}</p>
-                            <p class="text-sm text-slate-400 mt-3">Điền chữ Hán tương ứng với nghĩa tiếng Việt.</p>
+                            <p class="text-2xl md:text-3xl font-semibold text-slate-900 leading-snug max-w-xl mx-auto" :class="{ 'cn-font text-5xl': quizMode === 'cn-vi' }">{{ quizMode === 'cn-vi' ? currentQuestion.word : currentQuestion.meaning }}</p>
+                            <p id="challenge-answer-hint" class="text-sm text-slate-500 mt-3">{{ quizMode === 'cn-vi' ? 'Nhập một nghĩa tiếng Việt có trong từ điển, có dấu.' : 'Nhập chữ Hán tương ứng với nghĩa tiếng Việt.' }}</p>
                         </div>
                         <form @submit.prevent="submitChallenge" class="space-y-4">
-                            <input v-model="challengeAnswer" type="text" autocomplete="off"
+                            <label for="challenge-answer" class="sr-only">{{ quizMode === 'cn-vi' ? 'Đáp án tiếng Việt' : 'Đáp án chữ Hán' }}</label>
+                            <input id="challenge-answer" v-model="challengeAnswer" type="text" autocomplete="off" :disabled="challengeAnswered" aria-describedby="challenge-answer-hint"
+                                @keydown.enter="($event.isComposing || $event.keyCode === 229) && $event.preventDefault()"
                                 class="w-full rounded-3xl border border-slate-200 bg-white px-5 py-4 text-xl font-medium text-slate-900 shadow-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-200"
-                                placeholder="Nhập chữ Hán ở đây..." />
+                                :placeholder="quizMode === 'cn-vi' ? 'Nhập nghĩa tiếng Việt…' : 'Nhập chữ Hán…'" />
                             <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                                 <button type="submit" :disabled="challengeAnswered || !challengeAnswer.trim()"
                                     class="min-w-[10rem] rounded-2xl bg-blue-600 text-white px-6 py-3 font-semibold shadow-lg hover:bg-blue-700 disabled:opacity-50">Nộp</button>
-                                <div class="text-sm text-slate-600 mt-2 sm:mt-0">
-                                    <p v-if="challengeAnswered && challengeWasCorrect"
-                                        class="text-emerald-600 font-medium"><i class="fa-solid fa-check mr-2"></i>Chính
-                                        xác!</p>
-                                    <p v-else-if="challengeAnswered" class="text-rose-600 font-medium"><i
-                                            class="fa-solid fa-xmark mr-2"></i>Sai. Đáp án đúng: <span
-                                            class="cn-font font-semibold">{{ currentQuestion.word }}</span></p>
+                                <div class="text-sm text-slate-600 mt-2 sm:mt-0" aria-live="polite">
+                                    <p v-if="challengeAnswered && challengeWasCorrect" class="text-emerald-600 font-medium"><i class="fa-solid fa-check mr-2" aria-hidden="true"></i>Chính xác!</p>
+                                    <p v-else-if="challengeAnswered" class="text-rose-600 font-medium"><i class="fa-solid fa-xmark mr-2" aria-hidden="true"></i>Chưa đúng. Đáp án: <span class="font-semibold">{{ challengeExpected }}</span></p>
                                 </div>
                             </div>
                         </form>
+
                         <div v-if="challengeAnswered" class="mt-6 flex justify-end">
                             <button type="button" @click="nextQuestion"
                                 class="rounded-2xl bg-slate-100 text-slate-700 px-6 py-3 font-semibold hover:bg-slate-200">{{
@@ -522,7 +636,6 @@
                                                 }}</span><span class="text-xs text-slate-500">{{ w.partOfSpeech || '—'
                                                 }}</span></div>
                                         <p class="text-slate-600 text-sm">{{ w.meaning }}</p>
-                                        <p class="text-slate-400 text-xs">{{ w.english }}</p>
                                     </div>
                                     <div class="flex items-center gap-2 shrink-0">
                                         <button type="button" @click="speak(w.word)"
@@ -540,61 +653,15 @@
             </main>
         </div>
 
-        <footer class="app-footer border-t border-slate-200/80">
-            <div class="max-w-6xl mx-auto w-full px-4 py-8 md:py-10">
-                <div class="grid gap-8 md:grid-cols-[1.5fr_1fr_1fr]">
-                    <div>
-                        <div class="flex items-center gap-3">
-                            <span
-                                class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-600/20">
-                                <i class="fa-solid fa-dragon"></i>
-                            </span>
-                            <div>
-                                <p class="font-bold text-slate-900">HSK Mastery</p>
-                                <p class="text-xs text-slate-500">Học từ vựng tiếng Trung có hệ thống</p>
-                            </div>
-                        </div>
-                        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-500">
-                            Ôn tập HSK 1–5 qua trắc nghiệm, từ điển, phát âm và Collections — ngay trên trình duyệt.
-                        </p>
-                    </div>
 
-                    <div>
-                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Truy cập nhanh</h2>
-                        <div class="mt-3 flex flex-col items-start gap-2 text-sm">
-                            <button type="button" @click="showView('dashboard')" class="app-footer-link">Học</button>
-                            <button type="button" @click="showView('dictionary')" class="app-footer-link">Từ
-                                điển</button>
-                            <button type="button" @click="showView('notebook')"
-                                class="app-footer-link">Collections</button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Công cụ</h2>
-                        <div class="mt-3 flex flex-col items-start gap-2 text-sm">
-                            <button type="button" @click="showView('reader')" class="app-footer-link">Đọc văn
-                                bản</button>
-                            <button type="button" @click="showView('voice')" class="app-footer-link">Giọng đọc</button>
-                            <button type="button" @click="showView('records')" class="app-footer-link">Kỷ lục cá
-                                nhân</button>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="mt-8 flex flex-col gap-2 border-t border-slate-200/80 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-                    <p>© 2026 HSK Mastery. Học đều, tiến bộ từng ngày.</p>
-                    <p class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i>Dữ liệu
-                        được lưu trên thiết bị của bạn</p>
-                </div>
-            </div>
-        </footer>
+        </div>
 
         <div id="toast"
             class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-2 px-6 py-3 rounded-full bg-slate-900 text-white text-sm font-medium shadow-2xl opacity-0 transition-all duration-300 pointer-events-none z-50 max-w-[90vw] text-center">
         </div>
     </div>
 
+    </div>
     <script>
         (() => {
             const KEY = 'hsk_mastery_theme_v1';
@@ -604,7 +671,7 @@
             document.documentElement.classList.toggle('dark', isDark);
         })();
     </script>
-    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/app.js?v=20261204-5"></script>
 </body>
 
 </html>

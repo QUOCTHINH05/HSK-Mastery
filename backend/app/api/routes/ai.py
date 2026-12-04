@@ -53,3 +53,11 @@ async def chat(body: ChatRequest, request: Request):
     service.check_text(body.message + "".join(item.content for item in body.history))
     result = await queued(request, lambda: service.chat(body))
     return response(request, result, TextData(text=result.generation.text))
+
+
+@router.post("/translate", response_model=Envelope[TextData])
+async def translate(body: TranslateRequest, request: Request):
+    service = request.app.state.tutor
+    service.check_text(body.text)
+    result = await queued(request, lambda: service.translate(body))
+    return response(request, result, TextData(text=result.generation.text))

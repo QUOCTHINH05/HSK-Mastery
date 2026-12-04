@@ -25,6 +25,7 @@ export const voiceOptions = [
     { id: 'jing4', label: 'Jing4', file: 'voices/Jing4.mp3' },
     { id: 'ming2', label: 'Ming2', file: 'voices/Ming2.mp3' },
     { id: 'ming3', label: 'Ming3', file: 'voices/Ming3.mp3' },
+    { id: 'music', label: 'Chill Music', file: 'voices/music.mp3'}
 ];
 
 export const VOICE_KEY = 'hsk_mastery_voice_v1';

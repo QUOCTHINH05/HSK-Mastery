@@ -105,31 +105,72 @@ export function stopSpeaking() {
 
 /** @type {HTMLAudioElement | null} */
 let sampleAudio = null;
+let sampleOptions = null;
 
 /**
  * Phát file mẫu MP3 (nghe thử giọng). Đường dẫn tương đối trang.
  * @param {string} src
  */
-export function playVoiceSample(src) {
+export function playVoiceSample(src, opts = {}) {
     stopSpeaking();
+    stopVoiceSample();
     try {
-        if (sampleAudio) {
-            sampleAudio.pause();
-            sampleAudio = null;
-        }
         const a = new Audio(src);
         sampleAudio = a;
-        a.play().catch(() => {});
+        sampleOptions = opts;
+        const active = () => sampleAudio === a;
+        a.addEventListener('playing', () => { if (active()) opts.onStateChange?.('playing'); });
+        a.addEventListener('pause', () => { if (active() && !a.ended) opts.onStateChange?.('paused'); });
+        a.addEventListener('ended', () => { if (active()) stopVoiceSample(); });
+        a.addEventListener('error', () => {
+            if (!active()) return;
+            stopVoiceSample();
+            opts.onError?.();
+        });
+        opts.onStateChange?.('loading');
+        a.play().catch(() => {
+            if (!active()) return;
+            stopVoiceSample();
+            opts.onError?.();
+        });
     } catch {
-        /* ignore */
+        stopVoiceSample();
+        opts.onError?.();
+    }
+}
+
+export function pauseVoiceSample() {
+    if (!sampleAudio || sampleAudio.ended) return;
+    sampleAudio.pause();
+    sampleOptions?.onStateChange?.('paused');
+}
+
+export async function resumeVoiceSample() {
+    const a = sampleAudio;
+    const opts = sampleOptions;
+    if (!a || a.ended) return;
+    opts?.onStateChange?.('loading');
+    try {
+        // Reuse the same audio element so currentTime is preserved.
+        await a.play();
+    } catch {
+        if (sampleAudio !== a) return;
+        stopVoiceSample();
+        opts?.onError?.();
     }
 }
 
 export function stopVoiceSample() {
-    if (sampleAudio) {
-        sampleAudio.pause();
-        sampleAudio = null;
-    }
+    const a = sampleAudio;
+    const opts = sampleOptions;
+    // Clear ownership first so delayed events from an old sample are ignored.
+    sampleAudio = null;
+    sampleOptions = null;
+    if (!a) return;
+    a.pause();
+    a.removeAttribute('src');
+    a.load();
+    opts?.onStateChange?.('idle');
 }
 
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {

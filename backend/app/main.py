@@ -8,13 +8,14 @@ from fastapi.openapi.utils import get_openapi
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from app.api.routes import health
+from app.api.routes import ai, health
 from app.core.config import Settings
 from app.core.errors import APIError
 from app.core.middleware import RequestBoundaryMiddleware
 from app.providers.base import AIProvider
 from app.providers.ollama import OllamaProvider
 from app.services.queue import InferenceQueue
+from app.services.tutor import TutorService
 
 logger = logging.getLogger(__name__)
 
@@ -29,6 +30,7 @@ def create_app(settings: Settings | None = None, provider: AIProvider | None = N
         app.state.settings = settings
         app.state.provider = active_provider
         app.state.queue = queue
+        app.state.tutor = TutorService(active_provider, settings)
         await queue.start()
         try:
             yield
@@ -74,6 +76,7 @@ def create_app(settings: Settings | None = None, provider: AIProvider | None = N
         )
 
     app.include_router(health.router)
+    app.include_router(ai.router)
     app.add_middleware(
         CORSMiddleware, allow_origins=settings.allowed_origins,
         allow_credentials=False, allow_methods=["GET", "POST", "OPTIONS"],

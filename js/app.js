@@ -1,4 +1,4 @@
-import { createApp, ref, computed, onMounted, watch } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+﻿import { createApp, ref, computed, onMounted, watch } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
 import { reactive, onBeforeUnmount, nextTick } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
 import { NB_KEY, quizModes, wordCountOptions, voiceOptions, VOICE_KEY, AI_CONFIG } from './config.js?v=20261204-3';
 import { createApiClient } from './api/client.js?v=20261204-1';
@@ -179,6 +179,11 @@ createApp({
 
         const toggleTheme = theme.toggle;
         const showView = navigation.showView;
+        const openFooterView = async view => {
+            showView(view);
+            await nextTick();
+            window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        };
         const selectSidebarView = view => { showView(view); sidebar.navigated(); };
 
         const selectDictLevel = (level) => {
@@ -331,6 +336,7 @@ createApp({
         });
 
         return {
+            openFooterView,
             voicePreview, previewVoiceLabel, toggleVoicePreview, stopVoiceSample,
             studyLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
             sidebar, shell, sidebarGroups, activeNavView, pageInfo, selectSidebarView,

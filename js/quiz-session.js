@@ -1,4 +1,4 @@
-import { createQuizQueue } from './quiz.js';
+import { createQuizQueue, isChallengeAnswerCorrect, getChallengeRecordMode } from './quiz.js?v=20261204-3';
 
 export function createQuizSessionController({
     wordsByLevel,
@@ -104,14 +104,13 @@ export function createQuizSessionController({
 
     const submitChallenge = () => {
         if (challengeAnswered.value) return;
-        const answer = String(challengeAnswer.value || '').trim().replace(/\s+/g, '');
+        const answer = String(challengeAnswer.value || '').trim();
         if (!answer) {
-            showToast('Nhập chữ Hán tương ứng trước khi nộp.');
+            showToast('Nhập đáp án trước khi nộp.');
             return;
         }
         challengeAnswered.value = true;
-        const expected = String(currentQuestion.value.word || '').trim();
-        const correct = answer === expected;
+        const correct = isChallengeAnswerCorrect(answer, currentQuestion.value, quizMode.value);
         challengeWasCorrect.value = correct;
         if (correct) {
             playEffect('right');
@@ -144,7 +143,7 @@ export function createQuizSessionController({
         const total = quizQueue.value.length;
         const correct = sessionCorrectCount.value;
         const timeSec = timerSeconds.value;
-        const modeKey = currentView.value === 'challenge' ? 'challenge' : quizMode.value;
+        const modeKey = currentView.value === 'challenge' ? getChallengeRecordMode(quizMode.value) : quizMode.value;
         const isNew = saveRecordIfBetter(modeKey, total, currentLevel.value, correct, timeSec);
         showToast(`Hoàn thành — ${correct}/${total} · ${formatTime(timeSec)}${isNew ? ' — Kỷ lục mới!' : ''}`);
         showView('dashboard');

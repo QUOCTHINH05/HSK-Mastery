@@ -10,7 +10,7 @@ export function generateQuizOptions(dictionary, correct, level, quizMode) {
 
     for (const word of shuffled) {
         if (wrong.length >= 3) break;
-        const key = `${word.word}|${quizMode.includes('en') ? word.english : word.meaning}`;
+        const key = `${word.word}|${word.meaning}`;
         if (used.has(key)) continue;
         used.add(key);
         wrong.push(word);
@@ -22,17 +22,39 @@ export function generateQuizOptions(dictionary, correct, level, quizMode) {
 export function getQuizOptionLabel(option, quizMode) {
     if (quizMode === 'cn-vi') return option.meaning;
     if (quizMode === 'vi-cn') return option.word;
-    if (quizMode === 'cn-en') return option.english;
     return option.word;
 }
 
 export function getQuizOptionTextClass(quizMode) {
-    if (quizMode === 'vi-cn' || quizMode === 'en-cn') return 'cn-font text-xl md:text-2xl';
+    if (quizMode === 'vi-cn') return 'cn-font text-xl md:text-2xl';
     return 'text-base md:text-lg';
 }
 
 export function isQuizAnswerCorrect(option, question) {
     return option.word === question.word;
+}
+
+export function getChallengeAnswer(question, mode) {
+    return mode === 'cn-vi' ? question.meaning : question.word;
+}
+
+export function getChallengeRecordMode(mode) {
+    // Preserve existing Vietnamese -> Chinese challenge records.
+    return mode === 'cn-vi' ? 'challenge-cn-vi' : 'challenge';
+}
+
+export function isChallengeAnswerCorrect(answer, question, mode) {
+    if (!String(answer || '').trim() || !String(getChallengeAnswer(question, mode) || '').trim()) return false;
+    const normalize = text => String(text || '').normalize('NFC').trim().toLocaleLowerCase('vi')
+        .replace(/\s+/g, ' ').replace(/[.!?。！？]+$/u, '').trim();
+    if (mode !== 'cn-vi') {
+        return String(answer || '').normalize('NFC').replace(/\s+/g, '')
+            === String(question.word || '').normalize('NFC').replace(/\s+/g, '');
+    }
+    const meaning = String(question.meaning || '');
+    // Accept an individual dictionary meaning; accents remain significant.
+    const alternatives = [meaning, ...meaning.split(/[,;；/\n]+/)];
+    return alternatives.some(text => normalize(text) && normalize(text) === normalize(answer));
 }
 
 export function getQuizOptionClass(option, question, answered, selectedOption) {

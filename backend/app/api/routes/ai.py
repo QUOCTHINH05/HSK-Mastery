@@ -4,6 +4,10 @@ from dataclasses import asdict
 from fastapi import APIRouter, Request
 from app.core.errors import APIError
 from app.schemas.ai import ChatRequest, Envelope, GenerationMeta, OCRData, TextData, TranslateRequest
+from typing import Annotated
+from fastapi import File, UploadFile
+from starlette.concurrency import run_in_threadpool
+from app.services.images import prepare_image
 
 
 router = APIRouter(prefix="/api/ai", tags=["AI"])
@@ -61,3 +65,21 @@ async def translate(body: TranslateRequest, request: Request):
     service.check_text(body.text)
     result = await queued(request, lambda: service.translate(body))
     return response(request, result, TextData(text=result.generation.text))
+
+
+@router.post("/ocr", response_model=Envelope[OCRData])
+async def ocr(request: Request, file: Annotated[UploadFile, File(description="One JPEG/PNG image")]):
+    settings = request.app.state.settings
+    form = await request.form()
+    if set(form.keys()) != {"file"} or len(form.getlist("file")) != 1:
+        raise APIError(422, "INVALID_UPLOAD_FIELDS", "Chỉ gửi một trường file, chứa một ảnh.")
+    # Reject before image decoding when the inference circuit is blocked.
+    if not request.app.state.queue.accepting:
+        raise APIError(503, "QUEUE_UNAVAILABLE", "Hàng đợi AI chưa sẵn sàng.")
+    try:
+        raw = await file.read(settings.max_upload_bytes + 1)
+        image = await run_in_threadpool(prepare_image, raw, file.content_type or "", settings)
+    finally:
+        await file.close()
+    result = await queued(request, lambda: request.app.state.tutor.ocr(image), vision=True)
+    return response(request, result, OCRData(text=result.generation.text, **image.metadata()))

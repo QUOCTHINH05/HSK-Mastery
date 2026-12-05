@@ -17,10 +17,9 @@ export function parseRows(data, fileKind) {
         const py = norm(row['PINYIN'] || row['Pinyin']);
         const partOfSpeech = norm(row['TỪ LOẠI'] || row['Từ loại'] || row['PART OF SPEECH']);
         const vi = norm(row['NGHĨA'] || row['NGHĨA TIẾNG VIỆT'] || row['Nghĩa (tiếng việt)']);
-        const en = norm(row['ENGLISH'] || row['NGHĨA TIẾNG ANH'] || row['English']);
         const stt = parseInt(row['STT'], 10);
         if (!han || !py) continue;
-        if (!vi && !en) continue;
+        if (!vi) continue;
         let level = fileKind.level;
         if (fileKind.split === 'hsk12') {
             if (!Number.isFinite(stt)) continue;
@@ -29,7 +28,7 @@ export function parseRows(data, fileKind) {
         const dedupeKey = `${level}|${han}`;
         if (seen.has(dedupeKey)) continue;
         seen.add(dedupeKey);
-        out.push({ word: han, pinyin: py, partOfSpeech, meaning: vi || en, english: en || vi, level, stt });
+        out.push({ word: han, pinyin: py, partOfSpeech, meaning: vi, level, stt });
     }
     return out;
 }

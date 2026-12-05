@@ -1,10 +1,10 @@
 import { fetchCsv, parseRows } from './csv.js';
 
 const DICTIONARY_FILES = [
-    { name: 'data/Từ vựng HSK1-4 - HSK1+2.csv', split: 'hsk12', level: 1 },
-    { name: 'data/Từ vựng HSK1-4 - HSK3.csv', level: 3 },
-    { name: 'data/Từ vựng HSK1-4 - HSK4.csv', level: 4 },
-    { name: 'data/Từ vựng HSK1-4 - HSK5.csv', level: 5 },
+    { name: 'data/hsk12.csv', split: 'hsk12', level: 1 },
+    { name: 'data/hsk3.csv', level: 3 },
+    { name: 'data/hsk4.csv', level: 4 },
+    { name: 'data/hsk5.csv', level: 5 },
 ];
 
 export async function loadDictionary() {

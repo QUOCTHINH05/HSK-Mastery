@@ -8,7 +8,7 @@ import { loadDictionary } from './data-loader.js';
 import { speakChinese, stopSpeaking, playVoiceSample, pauseVoiceSample, resumeVoiceSample, stopVoiceSample, refreshZhVoices, playEffect } from './speech.js?v=20261204-4';
 import { loadRecords, getBestRecord as readBestRecord, saveRecordIfBetter as writeRecordIfBetter } from './records.js';
 import { loadCollections, saveCollections, addCollectionWord } from './collections.js';
-import { groupWordsByLevel, getDictionaryPageCount, getDictionaryPage, getDictionaryTabPages, getDictionaryWordCount } from './dictionary.js';
+import { DICT_PAGE_SIZE, groupWordsByLevel, getDictionaryPageCount, getDictionaryPage, getDictionaryTabPages, getDictionaryWordCount, buildDictionarySearchIndex, searchDictionary } from './dictionary.js?v=20261205-1';
 import { generateQuizOptions, getQuizOptionLabel, getQuizOptionTextClass, isQuizAnswerCorrect, getQuizOptionClass, getChallengeAnswer, getChallengeRecordMode } from './quiz.js?v=20261204-3';
 import { createTimer, formatTime as formatClock } from './timer.js';
 import { createReaderController } from './reader.js';
@@ -121,6 +121,9 @@ createApp({
 
         const dictLevel = ref(1);
         const dictPage = ref(1);
+        const dictQuery = ref('');
+        const dictSearchLimit = ref(8);
+        const dictActiveResult = ref(null);
 
         const validVoiceIds = new Set(voiceOptions.map((v) => v.id));
         const savedVoice = localStorage.getItem(VOICE_KEY);
@@ -147,6 +150,36 @@ createApp({
         const dictPageCount = computed(() => getDictionaryPageCount(dictWords.value));
         const dictVisibleWords = computed(() => getDictionaryPage(dictWords.value, dictPage.value));
         const dictTabPages = computed(() => getDictionaryTabPages(dictPageCount.value));
+        const dictPageStart = computed(() => dictWords.value.length ? (dictPage.value - 1) * DICT_PAGE_SIZE + 1 : 0);
+        const dictPageEnd = computed(() => Math.min(dictPage.value * DICT_PAGE_SIZE, dictWords.value.length));
+        const dictSearchIndex = computed(() => buildDictionarySearchIndex(dictionary.value));
+        const dictSearchResults = computed(() => searchDictionary(dictSearchIndex.value, dictQuery.value));
+        const dictSearchPreview = computed(() => dictSearchResults.value.slice(0, dictSearchLimit.value));
+        const dictMatchKeys = computed(() => new Set(dictSearchResults.value.map(result => result.key)));
+        const isDictionaryMatch = word => dictMatchKeys.value.has(`${word.level}|${word.word}`);
+        const isDictionaryActive = word => dictActiveResult.value?.key === `${word.level}|${word.word}`;
+
+        const revealDictionaryResult = async (result, scroll = false) => {
+            if (!result) return;
+            dictActiveResult.value = result;
+            dictLevel.value = result.level;
+            dictPage.value = result.page;
+            if (scroll) {
+                await nextTick();
+                document.getElementById(`dict-word-${result.level}-${result.position}`)?.scrollIntoView({
+                    block: 'center', inline: 'nearest',
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                });
+            }
+        };
+        const jumpDictionaryResult = () => revealDictionaryResult(dictActiveResult.value, true);
+        const clearDictionarySearch = () => { dictQuery.value = ''; };
+        watch(dictSearchResults, results => {
+            dictSearchLimit.value = 8;
+            dictActiveResult.value = results[0] || null;
+            // Keep input focus and viewport stable while typing, including Chinese IME input.
+            if (results.length) void revealDictionaryResult(results[0]);
+        }, { flush: 'sync' });
 
         onMounted(async () => {
             try {
@@ -193,8 +226,9 @@ createApp({
         };
 
         const selectDictPage = (page) => {
-            if (page < 1 || page > dictPageCount.value) return;
-            dictPage.value = page;
+            const target = Number(page);
+            if (!Number.isInteger(target) || target < 1 || target > dictPageCount.value) return;
+            dictPage.value = target;
         };
 
         const optionLabel = (opt) => getQuizOptionLabel(opt, quizMode.value);
@@ -336,6 +370,9 @@ createApp({
         });
 
         return {
+            DICT_PAGE_SIZE, dictQuery, dictSearchLimit, dictActiveResult, dictSearchResults, dictSearchPreview,
+            dictPageStart, dictPageEnd, isDictionaryMatch, isDictionaryActive,
+            revealDictionaryResult, jumpDictionaryResult, clearDictionarySearch,
             openFooterView,
             voicePreview, previewVoiceLabel, toggleVoicePreview, stopVoiceSample,
             studyLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,

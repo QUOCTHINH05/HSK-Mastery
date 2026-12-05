@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/navigation.css?v=20261204-2">
     <link rel="stylesheet" href="css/study.css?v=20261204-3">
     <link rel="stylesheet" href="css/footer.css?v=20261204-5">
+    <link rel="stylesheet" href="css/dictionary.css?v=20261205-1">
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
     <script>
         tailwind.config = {
@@ -361,39 +362,59 @@
                 </section>
             </main>
 
-            <main v-else-if="currentView === 'dictionary'" class="fade-in space-y-5">
-                <section class="glass rounded-3xl border border-slate-200/80 p-6 shadow-sm">
-                    <div class="flex flex-wrap gap-2 items-center justify-between">
-                        <h2 class="text-2xl font-bold text-slate-900">Từ điển HSK</h2>
-                        <div class="flex flex-wrap gap-2">
-                            <button v-for="lvl in [1,2,3,4,5]" :key="`dict-level-${lvl}`" @click="selectDictLevel(lvl)"
-                                class="px-4 py-2 rounded-xl text-sm font-bold border-2 transition-all"
-                                :class="dictLevel === lvl ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-600'">HSK
-                                {{ lvl }} ({{ getWordCount(lvl) }})</button>
+            <main v-else-if="currentView === 'dictionary'" class="dictionary-view fade-in space-y-5">
+                <section class="dictionary-toolbar" aria-labelledby="dictionary-title">
+                    <div class="dictionary-heading">
+                        <div><h2 id="dictionary-title">Từ điển HSK</h2><p>Tra từ, nghe phát âm và lưu những điều cần nhớ.</p></div>
+                        <div class="dictionary-levels" role="group" aria-label="Cấp độ từ điển">
+                            <button v-for="lvl in HSK_LEVELS" :key="`dict-level-${lvl}`" type="button"
+                                @click="selectDictLevel(lvl)" :class="{ 'is-active': dictLevel === lvl }"
+                                :aria-pressed="dictLevel === lvl">HSK {{ lvl }} <span>{{ getWordCount(lvl) }} từ</span></button>
                         </div>
                     </div>
-                    <div class="mt-4 flex flex-wrap gap-2">
-                        <div v-for="page in dictTabPages" :key="`dict-page-${page}`"
-                            class="flex items-center rounded-lg border transition-all"
-                            :class="dictPage === page ? 'border-blue-500 bg-blue-500 text-white' : 'border-slate-200 bg-white text-slate-600'">
-                            <button type="button" @click="selectDictPage(page)"
-                                class="px-3 py-1.5 text-sm font-semibold">
-                                Tab {{ page }} <span class="text-xs opacity-80">({{ (page - 1) * 100 + 1 }}-{{
-                                    Math.min(page *
-                                    100, getWordCount(dictLevel)) }})</span>
-                            </button>
-                            <button type="button" @click="selectDictPage(page); startDictionaryReview()"
-                                class="px-2.5 py-2 border-l border-current/20 hover:bg-black/10 transition-colors"
-                                :aria-label="`Ôn tập tab ${page}`" :title="`Ôn tập tab ${page}`">
-                                <i class="fa-solid fa-play text-xs"></i>
-                            </button>
+                    <form class="dictionary-search" role="search" @submit.prevent="jumpDictionaryResult()">
+                        <label for="dictionary-query">Tìm từ tiếng Trung hoặc tiếng Việt</label>
+                        <div class="dictionary-search-field">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input id="dictionary-query" v-model="dictQuery" type="search" maxlength="120"
+                                autocomplete="off" spellcheck="false" placeholder="Ví dụ: 学习, học tập, dien thoai…"
+                                aria-describedby="dictionary-search-help" @keydown.esc="clearDictionarySearch()">
+                            <button v-if="dictQuery" type="button" class="dictionary-clear" @click="clearDictionarySearch()" aria-label="Xóa tìm kiếm"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                         </div>
-                    </div>
+                        <p id="dictionary-search-help" class="dictionary-search-help">Tìm trên cả HSK 1–5, có hoặc không dấu. Tự mở cấp và tab của kết quả phù hợp nhất.</p>
+                    </form>
+                    <template v-if="dictQuery.trim()">
+                        <div class="dictionary-search-status">
+                            <p role="status" aria-live="polite">{{ dictSearchResults.length ? `Tìm thấy ${dictSearchResults.length} từ phù hợp.` : 'Không tìm thấy từ phù hợp. Thử từ khóa khác nhé.' }}<span v-if="dictActiveResult"> Đã chọn {{ dictActiveResult.word }} · HSK {{ dictActiveResult.level }} · Tab {{ dictActiveResult.page }}.</span></p>
+                            <button v-if="dictActiveResult" type="button" class="dictionary-text-button" @click="jumpDictionaryResult()">Đến từ trong bảng <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+                        </div>
+                        <ul v-if="dictSearchResults.length" class="dictionary-results" aria-label="Kết quả tìm kiếm từ vựng">
+                            <li v-for="result in dictSearchPreview" :key="result.key">
+                                <button type="button" class="dictionary-result" :class="{ 'is-active': dictActiveResult?.key === result.key }"
+                                    :aria-pressed="dictActiveResult?.key === result.key" @click="revealDictionaryResult(result, true)">
+                                    <span class="dictionary-result-copy"><strong>{{ result.word }} <small>{{ result.pinyin }}</small></strong><small>{{ result.meaning }}</small></span>
+                                    <span class="dictionary-result-location">HSK {{ result.level }} · Tab {{ result.page }}<br>Từ #{{ result.position }}</span>
+                                </button>
+                            </li>
+                        </ul>
+                        <button v-if="dictSearchResults.length > dictSearchLimit" type="button" class="dictionary-text-button dictionary-more" @click="dictSearchLimit += 8">Xem thêm kết quả ({{ dictSearchPreview.length }}/{{ dictSearchResults.length }})</button>
+                    </template>
+                    <nav class="dictionary-pagination" aria-label="Chọn tab từ điển">
+                        <div class="dictionary-page-controls">
+                            <label for="dictionary-page">Tab</label>
+                            <button type="button" class="dictionary-page-arrow" @click="selectDictPage(dictPage - 1)" :disabled="dictPage <= 1" aria-label="Tab trước"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                            <select id="dictionary-page" :value="dictPage" @change="selectDictPage($event.target.value)">
+                                <option v-for="page in dictTabPages" :key="page" :value="page">{{ page }}/{{ dictPageCount }} · Từ {{ (page - 1) * DICT_PAGE_SIZE + 1 }}–{{ Math.min(page * DICT_PAGE_SIZE, getWordCount(dictLevel)) }}</option>
+                            </select>
+                            <button type="button" class="dictionary-page-arrow" @click="selectDictPage(dictPage + 1)" :disabled="dictPage >= dictPageCount" aria-label="Tab tiếp theo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="dictionary-page-meta"><span>{{ dictPageStart }}–{{ dictPageEnd }} / {{ getWordCount(dictLevel) }} từ</span><button type="button" class="dictionary-review" @click="startDictionaryReview()" :disabled="!dictVisibleWords.length"><i class="fa-solid fa-play" aria-hidden="true"></i>Ôn tab này</button></div>
+                    </nav>
                 </section>
 
                 <section class="glass rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="overflow-x-auto">
-                        <table class="w-full min-w-[960px]">
+                        <table class="dictionary-table w-full min-w-[960px]">
                             <thead class="bg-slate-50 border-b border-slate-200">
                                 <tr class="text-left text-sm text-slate-700">
                                     <th class="px-3 py-3">#</th>
@@ -407,8 +428,10 @@
                             </thead>
                             <tbody>
                                 <tr v-for="(w, idx) in dictVisibleWords" :key="`dict-${w.level}-${w.word}-${idx}`"
+                                    :id="`dict-word-${w.level}-${(dictPage - 1) * DICT_PAGE_SIZE + idx + 1}`"
+                                    :class="{ 'dict-match': isDictionaryMatch(w), 'dict-active': isDictionaryActive(w) }"
                                     class="border-b border-slate-100 hover:bg-blue-50/40 text-sm">
-                                    <td class="px-3 py-3 text-slate-500">{{ (dictPage - 1) * 100 + idx + 1 }}</td>
+                                    <td class="px-3 py-3 text-slate-500">{{ (dictPage - 1) * DICT_PAGE_SIZE + idx + 1 }}</td>
                                     <td class="px-3 py-3 cn-font text-xl font-bold text-slate-900">{{ w.word }}</td>
                                     <td class="px-3 py-3 text-slate-700">{{ w.pinyin }}</td>
                                     <td class="px-3 py-3 text-slate-600">{{ w.partOfSpeech || '—' }}</td>
@@ -693,7 +716,7 @@
             document.documentElement.classList.toggle('dark', isDark);
         })();
     </script>
-    <script type="module" src="js/app.js?v=20261204-5"></script>
+    <script type="module" src="js/app.js?v=20261205-1"></script>
 </body>
 
 </html>

@@ -12,7 +12,7 @@ Frontend chạy trực tiếp trên trình duyệt, không cần bước build. 
 | --- | --- |
 | **Landing page** | Giới thiệu ứng dụng, tính năng và chọn nhanh cấp HSK 1–5 để bắt đầu học. |
 | **Góc học tập** | Chọn cấp HSK, chiều **Trung → Việt / Việt → Trung**, số từ **10 / 20 / 50 / 100** và kiểu bài **trắc nghiệm / thử thách nhập đáp án**. |
-| **Từ điển HSK** | Xem từ theo cấp và trang, gồm chữ Hán, pinyin, từ loại, nghĩa tiếng Việt và nút nghe phát âm. |
+| **Từ điển HSK** | Tra chữ Trung hoặc nghĩa Việt (có/không dấu) trên HSK 1–5; tự mở đúng cấp/tab và làm nổi bật kết quả. Bộ chọn tab gọn, có nút trước/sau và ôn tab hiện tại. |
 | **Collections** | Lưu từ cần ôn theo cấp HSK và luyện tập lại từ danh sách cá nhân. |
 | **Đọc văn bản** | Nhập đoạn tiếng Trung để nghe đọc; có thể dừng phát. |
 | **Giọng đọc** | Chọn cấu hình giọng đọc, nghe mẫu MP3, tạm dừng, tiếp tục hoặc dừng mẫu đang phát. |

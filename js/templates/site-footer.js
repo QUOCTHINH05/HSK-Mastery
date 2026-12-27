@@ -6,7 +6,7 @@ const footerLinks = [
     { view: 'tutor', label: 'AI Tutor', ai: true },
     { view: 'scan', label: 'Scan &amp; Translate', ai: true },
     { view: 'ai-quiz', label: 'AI Quiz', ai: true },
-    { view: 'voice', label: 'Giọng đọc' },
+    { view: 'readings', label: 'Bài đọc' },
 ];
 
 export function siteFooterTemplate({ studyPage = false } = {}) {

@@ -1,8 +1,8 @@
 import foundationTemplate from './templates/landing/foundation.js';
-import featuresTemplate from './templates/landing/features.js';
+import featuresTemplate from './templates/landing/features.js?v=20261227-2';
 import levelsTemplate from './templates/landing/levels.js';
 import { stepsTemplate, studyCallToActionTemplate } from './templates/landing/getting-started.js';
-import { siteFooterTemplate } from './templates/site-footer.js';
+import { siteFooterTemplate } from './templates/site-footer.js?v=20261227-2';
 
 const features = document.getElementById('features');
 const steps = document.getElementById('how');

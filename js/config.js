@@ -12,19 +12,11 @@ export const quizModes = [
 /** Số từ trong một phiên ôn */
 export const wordCountOptions = [10, 20, 50, 100];
 
-/** @typedef {{ id: string, label: string, file: string }} VoiceOption */
-
-/** Giọng đọc: file MP3 trong `voices/` để nghe thử; đọc từ/câu dùng TTS trình duyệt theo preset tương ứng. */
-/** @type {VoiceOption[]} */
+// Web Speech presets for vocabulary and pasted text. Recordings live in readings.json.
 export const voiceOptions = [
-    { id: '12_02', label: 'Bài khóa 12 số 2', file: 'assets/audio/voices/12_02.mp3' },
-    { id: 'jing', label: 'Jing', file: 'voices/JingVoice1.mp3' },
-    { id: 'jing2', label: 'Jing2', file: 'voices/Jing2.mp3' },
-    { id: 'jing3', label: 'Jing3', file: 'voices/Jing3.mp3' },
-    { id: 'jing4', label: 'Jing4', file: 'voices/Jing4.mp3' },
-    { id: 'ming2', label: 'Ming2', file: 'voices/Ming2.mp3' },
-    { id: 'ming3', label: 'Ming3', file: 'voices/Ming3.mp3' },
-    { id: 'music', label: 'Chill Music', file: 'voices/music.mp3'}
+    { id: 'daoMing', label: 'Tiêu chuẩn' },
+    { id: 'guoChao', label: 'Chậm' },
+    { id: 'jing', label: 'Trầm' },
 ];
 
 export const VOICE_KEY = 'hsk_mastery_voice_v1';

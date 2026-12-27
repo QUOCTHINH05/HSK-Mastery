@@ -1,12 +1,11 @@
-import { siteFooterTemplate } from './site-footer.js';
+import { siteFooterTemplate } from './site-footer.js?v=20261227-2';
 import sidebarTemplate from './study/sidebar.js';
 import dashboardTemplate from './study/dashboard.js';
 import tutorTemplate from './study/tutor.js';
 import learningTemplate from './study/learning.js';
-import voiceTemplate from './study/voice.js';
 import recordsTemplate from './study/records.js';
 import dictionaryTemplate from './study/dictionary.js';
-import readerTemplate from './study/reader.js';
+import readerTemplate from './study/reader.js?v=20261227-2';
 import quizTemplate from './study/quiz.js';
 import challengeTemplate from './study/challenge.js';
 import collectionsTemplate from './study/collections.js';
@@ -27,7 +26,8 @@ export default `
         </header>
 
         <div id="workspace-content" tabindex="-1" class="workspace-content flex-1 max-w-6xl w-full mx-auto px-4">
-            <div v-if="loadError && !['tutor', 'scan', 'ai-quiz'].includes(currentView)" class="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-rose-800">
+            <reading-library v-if="currentView === 'readings'"></reading-library>
+            <div v-else-if="loadError && !['tutor', 'scan', 'ai-quiz'].includes(currentView)" class="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-rose-800">
                 <p class="font-semibold mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Không tải được dữ
                     liệu CSV</p>
                 <p class="text-sm text-rose-700/90 mb-4">{{ loadError }}</p>
@@ -41,7 +41,6 @@ export default `
             <template v-else-if="currentView === 'dashboard'">${dashboardTemplate}</template>
             <template v-else-if="currentView === 'tutor'">${tutorTemplate}</template>
             <template v-else-if="currentView === 'scan' || currentView === 'ai-quiz'">${learningTemplate}</template>
-            <template v-else-if="currentView === 'voice'">${voiceTemplate}</template>
             <template v-else-if="currentView === 'records'">${recordsTemplate}</template>
             <template v-else-if="currentView === 'dictionary'">${dictionaryTemplate}</template>
             <template v-else-if="currentView === 'reader'">${readerTemplate}</template>

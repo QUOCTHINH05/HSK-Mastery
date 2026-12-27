@@ -289,28 +289,18 @@ html.dark .quiz-mode.border-blue-500 {
 
 /* Landing page */
 
-/* Sync Số từ và Giọng đọc styles with quiz-mode in dark theme */
-html.dark .count-option,
-html.dark .voice-option {
+html.dark .count-option {
     background: rgba(255,255,255,0.03) !important;
     border-color: rgba(148,163,184,0.08) !important;
     color: #e6eefc !important;
 }
 /* Active/selected variants (Tailwind applies border-blue-500 or bg-blue-50) */
 html.dark .count-option.border-blue-500,
-html.dark .count-option.bg-blue-50,
-html.dark .voice-option.border-blue-500,
-html.dark .voice-option.bg-blue-50 {
+html.dark .count-option.bg-blue-50 {
     background: linear-gradient(180deg, rgba(14,50,87,0.92), rgba(23,78,140,0.92)) !important;
     color: #e8f6ff !important;
     border-color: rgba(99,102,241,0.24) !important;
     box-shadow: 0 10px 28px -14px rgba(37,99,235,0.45) !important;
-}
-
-/* Adjust text inside voice-option to keep readable contrast */
-html.dark .voice-option .font-semibold,
-html.dark .voice-option .text-slate-900 {
-    color: #e6eefc !important;
 }
 
 /* Refine nav-tab contrast on blue header in dark mode */

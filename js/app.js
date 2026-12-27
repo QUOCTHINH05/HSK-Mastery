@@ -1,11 +1,11 @@
 ﻿import { createApp, ref, computed, onMounted, watch } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
 import { reactive, onBeforeUnmount, nextTick } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
-import { NB_KEY, quizModes, wordCountOptions, voiceOptions, VOICE_KEY, AI_CONFIG } from './config.js?v=20261204-3';
+import { NB_KEY, quizModes, wordCountOptions, voiceOptions, VOICE_KEY, AI_CONFIG } from './config.js?v=20261227-2';
 import { createApiClient } from './api/client.js?v=20261204-1';
 import { createTutorController, countCharacters } from './tutor/state.js?v=20261130-2';
 import { createLearningController } from './tutor/learning.js?v=20261204-1';
-import { loadDictionary } from './data-loader.js';
-import { speakChinese, stopSpeaking, playVoiceSample, pauseVoiceSample, resumeVoiceSample, stopVoiceSample, refreshZhVoices, playEffect } from './speech.js?v=20261204-4';
+import { loadDictionary } from './data-loader.js?v=20261227-1';
+import { speakChinese, stopSpeaking, refreshZhVoices, playEffect } from './speech.js?v=20261227-2';
 import { loadRecords, getBestRecord as readBestRecord, saveRecordIfBetter as writeRecordIfBetter } from './records.js';
 import { loadCollections, saveCollections, addCollectionWord } from './collections.js';
 import { DICT_PAGE_SIZE, groupWordsByLevel, getDictionaryPageCount, getDictionaryPage, getDictionaryTabPages, getDictionaryWordCount, buildDictionarySearchIndex, searchDictionary } from './dictionary.js?v=20261205-1';
@@ -14,9 +14,12 @@ import { createTimer, formatTime as formatClock } from './timer.js';
 import { createReaderController } from './reader.js';
 import { showToast } from './ui/toast.js';
 import { createThemeController } from './ui/theme.js';
+import { mountPalettePicker } from './ui/palette.js';
 import { createNavigationController } from './ui/navigation.js';
-import { createSidebarController, navigationGroups } from './ui/sidebar.js?v=20261204-2';
+import { createSidebarController, navigationGroups } from './ui/sidebar.js?v=20261227-2';
 import { createQuizSessionController } from './quiz-session.js?v=20261204-3';
+import studyPageTemplate from './templates/study-page.js?v=20261227-3';
+import ReadingLibrary from './readings/library.js?v=20261227-2';
 
 const HSK_LEVELS = [1, 2, 3, 4, 5];
 const PINYIN_KEY = 'hsk_mastery_show_pinyin_v1';
@@ -28,13 +31,13 @@ function toggleShowPinyin() {
 }
 
 createApp({
+    template: studyPageTemplate,
+    components: { ReadingLibrary },
     setup() {
         const loading = ref(true);
         const loadError = ref('');
         const dictionary = ref([]);
-        const voicePreview = reactive({ src: '', status: 'idle', error: '' });
-        const previewVoiceLabel = computed(() => voiceOptions.find(voice => voice.file === voicePreview.src)?.label || '');
-        const entryView = window.location.hash.slice(1);
+        const entryView = window.location.hash === '#voice' ? 'readings' : window.location.hash.slice(1);
         const allowedEntryViews = navigationGroups.filter(group => !group.ai || AI_CONFIG.enabled).flatMap(group => group.items.map(item => item.view));
         const currentView = ref(allowedEntryViews.includes(entryView) ? entryView : 'dashboard');
         const sidebar = createSidebarController({ reactive, nextTick, window, document });
@@ -67,7 +70,7 @@ createApp({
         const chatStatus = computed(() => chat.pending
             ? (chat.phase === 'queued' ? 'Đang chờ đến lượt…' : 'Tutor đang trả lời…') : chat.healthLabel);
         watch(currentView, (view, previous) => {
-            if (previous === 'voice' && view !== 'voice') stopVoiceSample();
+            if (view === 'readings') stopSpeaking();
             if (view !== previous) sidebar.navigated();
             if (['scan', 'ai-quiz'].includes(previous) && view !== previous) learning.leave();
             if (['scan', 'ai-quiz'].includes(view)) void learning.checkHealth();
@@ -91,7 +94,7 @@ createApp({
                 setTimeout(() => { chat.copiedId = ''; }, 1800);
             } catch { showToast('Chưa sao chép được. Bạn có thể chọn và sao chép văn bản.'); }
         };
-        onBeforeUnmount(() => { tutor.dispose(); learning.dispose(); sidebar.dispose(); stopVoiceSample(); });
+        onBeforeUnmount(() => { tutor.dispose(); learning.dispose(); sidebar.dispose(); stopSpeaking(); });
         const quizMode = ref('cn-vi');
         const entryLevel = Number(new URLSearchParams(window.location.search).get('level'));
         const studyLevel = ref(HSK_LEVELS.includes(entryLevel) ? entryLevel : 1);
@@ -140,7 +143,6 @@ createApp({
         const challengeExpected = computed(() => getChallengeAnswer(currentQuestion.value, quizMode.value));
         const challengeRecordMode = computed(() => getChallengeRecordMode(quizMode.value));
         const selectedRecordMode = computed(() => exerciseType.value === 'challenge' ? challengeRecordMode.value : quizMode.value);
-        const selectedVoiceLabel = computed(() => voiceOptions.find((x) => x.id === selectedVoiceId.value)?.label || '');
 
         const wordsByLevel = computed(() => groupWordsByLevel(dictionary.value, HSK_LEVELS));
 
@@ -182,6 +184,7 @@ createApp({
         }, { flush: 'sync' });
 
         onMounted(async () => {
+            mountPalettePicker();
             try {
                 dictionary.value = await loadDictionary();
             } catch (e) {
@@ -217,7 +220,11 @@ createApp({
             await nextTick();
             window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         };
-        const selectSidebarView = view => { showView(view); sidebar.navigated(); };
+        const selectSidebarView = view => {
+            showView(view);
+            sidebar.navigated();
+            if (view === 'readings') window.scrollTo(0, 0);
+        };
 
         const selectDictLevel = (level) => {
             dictLevel.value = level;
@@ -330,20 +337,6 @@ createApp({
             else if (exerciseType.value === 'quiz') startLevel(studyLevel.value);
         };
 
-        const previewVoice = (file) => {
-            voicePreview.error = '';
-            playVoiceSample(file, {
-                onStateChange(status) {
-                    voicePreview.status = status;
-                    voicePreview.src = status === 'idle' ? '' : file;
-                },
-                onError() { voicePreview.error = 'Không phát được giọng đọc. Hãy thử lại hoặc chọn giọng khác.'; },
-            });
-        };
-        const toggleVoicePreview = () => {
-            if (voicePreview.status === 'paused') void resumeVoiceSample();
-            else if (voicePreview.status === 'playing') pauseVoiceSample();
-        };
         const reader = createReaderController({
             readerText,
             readerSpeaking,
@@ -374,7 +367,6 @@ createApp({
             dictPageStart, dictPageEnd, isDictionaryMatch, isDictionaryActive,
             revealDictionaryResult, jumpDictionaryResult, clearDictionarySearch,
             openFooterView,
-            voicePreview, previewVoiceLabel, toggleVoicePreview, stopVoiceSample,
             studyLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
             sidebar, shell, sidebarGroups, activeNavView, pageInfo, selectSidebarView,
             learning, learn, scanToReader, scanToTutor,
@@ -386,7 +378,6 @@ createApp({
             wordCountOptions,
             voiceOptions,
             selectedVoiceId,
-            selectedVoiceLabel,
             sessionWordCount,
             quizMode,
             modeLabel,
@@ -431,7 +422,6 @@ createApp({
             clearCollection,
             clearAllCollections,
             speak,
-            previewVoice,
             speakReader,
             stopReader,
             toggleTheme,

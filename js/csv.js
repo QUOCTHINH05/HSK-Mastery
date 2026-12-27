@@ -7,28 +7,28 @@ export function norm(s) {
 
 /**
  * @param {Record<string, string>[]} data
- * @param {{ name: string, level: number, split?: string }} fileKind
  */
-export function parseRows(data, fileKind) {
+export function parseRows(data) {
     const seen = new Set();
     const out = [];
     for (const row of data) {
-        const han = norm(row['HÁN TỰ'] || row['Hán tự']);
-        const py = norm(row['PINYIN'] || row['Pinyin']);
-        const partOfSpeech = norm(row['TỪ LOẠI'] || row['Từ loại'] || row['PART OF SPEECH']);
-        const vi = norm(row['NGHĨA'] || row['NGHĨA TIẾNG VIỆT'] || row['Nghĩa (tiếng việt)']);
-        const stt = parseInt(row['STT'], 10);
-        if (!han || !py) continue;
-        if (!vi) continue;
-        let level = fileKind.level;
-        if (fileKind.split === 'hsk12') {
-            if (!Number.isFinite(stt)) continue;
-            level = stt <= 150 ? 1 : 2;
-        }
-        const dedupeKey = `${level}|${han}`;
+        const id = Number(row.id);
+        const level = Number(row.level);
+        const word = norm(row.hanzi);
+        const pinyin = norm(row.pinyin);
+        const meaning = norm(row.meaning_vi);
+        if (!Number.isSafeInteger(id) || id < 1 || !word || !pinyin || !meaning) continue;
+        if (!Number.isInteger(level) || level < 1 || level > 5) continue;
+
+        // Keep the first entry per level and hanzi for study, as before.
+        const dedupeKey = `${level}|${word}`;
         if (seen.has(dedupeKey)) continue;
         seen.add(dedupeKey);
-        out.push({ word: han, pinyin: py, partOfSpeech, meaning: vi, level, stt });
+        out.push({
+            id, word, pinyin, meaning, level,
+            partOfSpeech: norm(row.part_of_speech),
+            sinoVietnamese: norm(row.sino_vietnamese),
+        });
     }
     return out;
 }

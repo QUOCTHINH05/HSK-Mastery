@@ -11,7 +11,7 @@ export const navigationGroups = [
     ] },
     { label: 'Công cụ', items: [
         { view: 'reader', label: 'Đọc văn bản', icon: 'fa-solid fa-align-left', description: 'Lắng nghe và luyện đọc tiếng Trung' },
-        { view: 'voice', label: 'Giọng đọc', icon: 'fa-solid fa-microphone-lines', description: 'Chọn giọng đọc phù hợp với bạn' },
+        { view: 'readings', label: 'Bài đọc', icon: 'fa-solid fa-book', description: 'Luyện nghe và đọc hiểu theo chủ đề' },
         { view: 'records', label: 'Kỷ lục', icon: 'fa-solid fa-chart-simple', description: 'Nhìn lại những kết quả tốt nhất' },
     ] },
 ];

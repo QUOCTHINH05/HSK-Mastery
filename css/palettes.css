@@ -1,0 +1,123 @@
+/* The preview dots use the same three colors as the page. */
+:where(:root:not(.dark), .palette-panel button) {
+    --base: #0b3048;
+    --paper: #f2f0e9;
+    --highlight: #b9f12f;
+}
+[data-palette="1"] {
+    --base: #8db9f0;
+    --paper: #e9e8f8;
+    --highlight: #f5b69e;
+}
+[data-palette="3"] {
+    --base: #0b2642;
+    --paper: #fdfaff;
+    --highlight: #d3f402;
+}
+[data-palette="4"] {
+    --base: #0a070a;
+    --paper: #fdfbfd;
+    --highlight: #154bce;
+}
+
+/* Keep the color used for text independent of the bright button fill. */
+:root:not(.dark) {
+    --ink: var(--base);
+    --link: var(--ink);
+    --on-highlight: var(--ink);
+    --mark: var(--ink);
+    --on-mark: var(--highlight);
+    --surface: #fff;
+    --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
+    --line: color-mix(in srgb, var(--ink) 16%, var(--paper));
+    --tint: color-mix(in srgb, var(--link) 5%, var(--paper));
+    --soft: color-mix(in srgb, var(--link) 7%, white);
+    --selected: color-mix(in srgb, var(--highlight) 32%, white);
+    --highlight-hover: color-mix(in srgb, var(--highlight) 90%, black);
+    --shadow: color-mix(in srgb, var(--ink) 17%, transparent);
+}
+:root:not(.dark)[data-palette="1"] {
+    --ink: #193555;
+    --link: #26588c;
+    --muted: color-mix(in srgb, var(--ink) 78%, var(--paper));
+    --mark: var(--base);
+    --on-mark: var(--ink);
+    --tint: color-mix(in srgb, var(--base) 30%, var(--paper));
+    --soft: color-mix(in srgb, var(--base) 30%, white);
+    --selected: var(--soft);
+}
+:root:not(.dark)[data-palette="4"] {
+    --on-highlight: white;
+    --link: var(--highlight);
+    --mark: var(--highlight);
+    --on-mark: white;
+    --selected: color-mix(in srgb, var(--highlight) 12%, white);
+}
+
+.palette-picker {
+    position: relative;
+    flex: none;
+    color: var(--ink);
+    line-height: 1.5;
+}
+html.dark .palette-picker, .palette-picker:empty { display: none }
+.palette-picker summary, .palette-panel button {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 9px;
+    color: inherit;
+    background: transparent;
+}
+.palette-picker summary {
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 0 11px;
+    list-style: none;
+    font-size: 10px;
+}
+.palette-picker summary::-webkit-details-marker { display: none }
+.palette-swatch { display: flex; padding-left: 4px }
+.palette-swatch i {
+    width: 15px;
+    height: 15px;
+    margin-left: -4px;
+    border-radius: 50%;
+    border: 1px solid #14243930;
+    background: var(--base);
+}
+.palette-swatch i:nth-child(2) { background: var(--paper) }
+.palette-swatch i:last-child { background: var(--highlight) }
+.palette-panel {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(270px, 100vw - 32px);
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 15px 40px -8px var(--shadow);
+}
+.palette-panel strong { display: block; padding: 7px 10px 10px; font-size: 14px }
+.palette-panel button {
+    width: 100%;
+    padding: 12px 10px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+}
+.palette-panel .fa-check { margin-left: auto; visibility: hidden }
+.palette-panel [aria-pressed="true"] .fa-check { visibility: visible }
+.palette-picker summary:hover, .palette-panel button:hover { background: var(--soft) }
+.palette-panel button[aria-pressed="true"] { background: var(--selected); font-weight: 600 }
+.palette-picker :is(button, summary):focus-visible { outline: 2px solid var(--link); outline-offset: 1px }
+@media (max-width: 760px) {
+    .palette-picker summary { height: 34px; padding: 0 8px }
+    .palette-picker .fa-chevron-down { display: none }
+    .lp-header .palette-picker { position: static }
+}

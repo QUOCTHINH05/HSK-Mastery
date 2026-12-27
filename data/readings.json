@@ -1,0 +1,349 @@
+[
+    {
+        "id": "11_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "The habit of reading",
+        "topicVi": "Thói quen đọc sách",
+        "audio": "assets/audio/voices/11_01.mp3",
+        "content": {
+            "cn": "根据调查，阅读能力好的人不但容易找到工作，而且工资也比较高。怎么才能有效提高自己的阅读能力呢？做读书笔记就是其中一种好方法。读书笔记有很多种，最简单的就是把自己喜欢或者觉得有用的词语和句子记下来。另外，在看一篇文章或一本书之后，还可以把它的主要内容和自己的想法写下来。然而，你不能完全相信书本上的内容，要有自己的看法和判断。坚持做读书笔记对提高阅读能力有很大帮助。",
+            "pinyin": "Gēnjù diàochá, yuèdú nénglì hǎo de rén búdàn róngyì zhǎodào gōngzuò, érqiě gōngzī yě bǐjiào gāo. Zěnme cái néng yǒuxiào tígāo zìjǐ de yuèdú nénglì ne? Zuò dúshū bǐjì jiùshì qízhōng yì zhǒng hǎo fāngfǎ. Dúshū bǐjì yǒu hěn duō zhǒng, zuì jiǎndān de jiùshì bǎ zìjǐ xǐhuan huòzhě juéde yǒuyòng de cíyǔ hé jùzi jì xiàlai. Lìngwài, zài kàn yì piān wénzhāng huò yì běn shū zhīhòu, hái kěyǐ bǎ tā de zhǔyào nèiróng hé zìjǐ de xiǎngfǎ xiě xiàlai. Rán'ér, nǐ bù néng wánquán xiāngxìn shūběn shang de nèiróng, yào yǒu zìjǐ de kànfǎ hé pànduàn. Jiānchí zuò dúshū bǐjì duì tígāo yuèdú nénglì yǒu hěn dà bāngzhù.",
+            "vi": "Theo kết quả khảo sát, những người có khả năng đọc hiểu tốt không chỉ dễ tìm được việc làm mà còn có mức lương tương đối cao. Làm thế nào để nâng cao khả năng đọc hiểu của mình một cách hiệu quả? Ghi chép khi đọc sách là một trong những cách hay. Có nhiều cách ghi chép khi đọc sách, đơn giản nhất là ghi lại những từ ngữ và câu văn mình thích hoặc thấy hữu ích. Ngoài ra, sau khi đọc một bài viết hay một cuốn sách, bạn còn có thể ghi lại nội dung chính và suy nghĩ của mình. Tuy nhiên, bạn không nên tin hoàn toàn vào những gì viết trong sách mà cần có cách nhìn và nhận định riêng. Duy trì thói quen ghi chép khi đọc sách sẽ giúp bạn cải thiện đáng kể khả năng đọc hiểu."
+        }
+    },
+    {
+        "id": "11_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Read book well, read good book",
+        "topicVi": "Đọc sách có ích, chọn sách hay và yêu đọc sách",
+        "audio": "assets/audio/voices/11_02.mp3",
+        "content": {
+            "cn": "读书好，读好书，好读书。虽然这句话只用了三个相同的汉字，但是不同的顺序就表示了不同的意思。首先，读书好说的是读书有很多好处。其次，每个人的时间都是有限的，不可能把世界上每一本书都读完，所以要读好的书。最后，好读书就是要养成阅读的习惯，使读书真正成为自己的兴趣爱好。阅读有许多好处，它能丰富你的知识，让你找到解决问题的办法。同时，它还会丰富你的情感，使你的生活更精彩。所以，让阅读成为你的习惯吧。",
+            "pinyin": "Dúshū hǎo, dú hǎo shū, hào dúshū. Suīrán zhè jù huà zhǐ yòngle sān ge xiāngtóng de Hànzì, dànshì bùtóng de shùnxù jiù biǎoshìle bùtóng de yìsi. Shǒuxiān, “dúshū hǎo” shuō de shì dúshū yǒu hěn duō hǎochu. Qícì, měi ge rén de shíjiān dōu shì yǒuxiàn de, bù kěnéng bǎ shìjiè shang měi yì běn shū dōu dúwán, suǒyǐ yào dú hǎo de shū. Zuìhòu, “hào dúshū” jiùshì yào yǎngchéng yuèdú de xíguàn, shǐ dúshū zhēnzhèng chéngwéi zìjǐ de xìngqù àihào. Yuèdú yǒu xǔduō hǎochu, tā néng fēngfù nǐ de zhīshi, ràng nǐ zhǎodào jiějué wèntí de bànfǎ. Tóngshí, tā hái huì fēngfù nǐ de qínggǎn, shǐ nǐ de shēnghuó gèng jīngcǎi. Suǒyǐ, ràng yuèdú chéngwéi nǐ de xíguàn ba.",
+            "vi": "“Đọc sách có ích, đọc sách hay, ham đọc sách.” Câu này chỉ dùng đi dùng lại ba chữ Hán, nhưng mỗi cách sắp xếp lại diễn đạt một ý khác nhau. Trước hết, “đọc sách có ích” nói đến nhiều lợi ích mà việc đọc sách mang lại. Thứ hai, thời gian của mỗi người đều có hạn, chẳng ai có thể đọc hết mọi cuốn sách trên đời, nên ta cần chọn sách hay mà đọc. Cuối cùng, “ham đọc sách” nghĩa là rèn thói quen đọc để việc đọc sách thực sự trở thành sở thích của mình. Đọc sách có nhiều lợi ích, vừa giúp bạn mở mang kiến thức vừa giúp bạn tìm ra cách giải quyết vấn đề. Việc đọc còn làm phong phú đời sống tình cảm và khiến cuộc sống của bạn thêm thú vị. Vì vậy, hãy biến việc đọc sách thành thói quen của mình nhé!"
+        }
+    },
+    {
+        "id": "12_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "The art of using language",
+        "topicVi": "Nghệ thuật dùng lời nói",
+        "join": {"vi":[4,5,6]},
+        "audio": "assets/audio/voices/12_01.mp3",
+        "content": {
+            "cn": "人人都会使用语言，但是怎么用语言把话说好却是一门艺术。看一个人怎么说话，往往可以比较准确地判断出他是一个什么样的人。有的人心里怎么想，嘴上就怎么说，即使是别人的缺点，他也会直接说出来，这样的人虽然很诚实，但是可能会引起别人的误会；有的人虽然也看到了别人的缺点，但却不会直接指出来，而是通过别的方法来提醒，让他认识到自己的缺点，这样的人会让人觉得更友好。",
+            "pinyin": "Rénrén dōu huì shǐyòng yǔyán, dànshì zěnme yòng yǔyán bǎ huà shuōhǎo què shì yì mén yìshù. Kàn yí ge rén zěnme shuōhuà, wǎngwǎng kěyǐ bǐjiào zhǔnquè de pànduàn chū tā shì yí ge shénme yàng de rén. Yǒu de rén xīnli zěnme xiǎng, zuǐ shang jiù zěnme shuō, jíshǐ shì biérén de quēdiǎn, tā yě huì zhíjiē shuō chūlai, zhèyàng de rén suīrán hěn chéngshí, dànshì kěnéng huì yǐnqǐ biérén de wùhuì — yǒu de rén suīrán yě kàndàole biérén de quēdiǎn, dàn què bú huì zhíjiē zhǐ chūlai, érshì tōngguò bié de fāngfǎ lái tíxǐng, ràng tā rènshi dào zìjǐ de quēdiǎn, zhèyàng de rén huì ràng rén juéde gèng yǒuhǎo.",
+            "vi": "Ai cũng biết dùng ngôn ngữ, nhưng dùng lời sao cho khéo lại là cả một nghệ thuật. Qua cách một người nói chuyện, ta thường có thể nhận xét khá chính xác họ là người thế nào. Có người nghĩ sao nói vậy, ngay cả khuyết điểm của người khác cũng nói thẳng ra. Những người như thế tuy rất thật thà nhưng có thể khiến người khác hiểu lầm. Có người cũng thấy khuyết điểm của người khác nhưng lại chọn cách nhắc khéo để người ấy tự nhận ra thiếu sót của mình. Cách cư xử ấy khiến họ có vẻ thân thiện hơn."
+        }
+    },
+    {
+        "id": "12_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "The method of doing things",
+        "topicVi": "Phương pháp làm việc hiệu quả",
+        "audio": "assets/audio/voices/12_02.mp3",
+        "content": {
+            "cn": "无论做什么事情，都要注意方法，学习尤其是这样。使用正确的方法，我们做起事来能 “事半功倍”，也就是说，能节约时间，用较少的力气，取得更好的效果。相反，如果方法不对，可能花五倍甚至十倍的时间都不能完成任务，结果变成了 “事倍功半”。有一点需要提醒大家，别人的方法也许很有效，但是并不一定适合自己。因此，我们应该在听取别人意见的同时，仔细考虑一下，再根据不同的情况选择不同的方法，这样才能达到最好的效果。",
+            "pinyin": "Wúlùn zuò shénme shìqing, dōu yào zhùyì fāngfǎ, xuéxí yóuqí shì zhèyàng. Shǐyòng zhèngquè de fāngfǎ, wǒmen zuò qǐ shì lai néng “shì bàn gōng bèi”, yě jiùshì shuō, néng jiéyuē shíjiān, yòng jiào shǎo de lìqi, qǔdé gèng hǎo de xiàoguǒ. Xiāngfǎn, rúguǒ fāngfǎ bú duì, kěnéng huā wǔ bèi shènzhì shí bèi de shíjiān dōu bù néng wánchéng rènwù, jiéguǒ biànchéngle “shì bèi gōng bàn”. Yǒu yìdiǎn xūyào tíxǐng dàjiā, biérén de fāngfǎ yěxǔ hěn yǒuxiào, dànshì bìng bù yídìng shìhé zìjǐ. Yīncǐ, wǒmen yīnggāi zài tīngqǔ biérén yìjiàn de tóngshí, zǐxì kǎolǜ yíxià, zài gēnjù bùtóng de qíngkuàng xuǎnzé bùtóng de fāngfǎ, zhèyàng cái néng dádào zuì hǎo de xiàoguǒ.",
+            "vi": "Làm việc gì cũng cần chú ý đến phương pháp, nhất là trong học tập. Có phương pháp đúng, ta có thể “bỏ nửa công, được gấp đôi kết quả”, nghĩa là vừa tiết kiệm thời gian, vừa tốn ít sức mà vẫn đạt hiệu quả cao hơn. Ngược lại, nếu làm sai cách, có khi mất gấp năm, thậm chí gấp mười lần thời gian mà vẫn chưa xong việc, thành ra “tốn gấp đôi công mà kết quả chỉ được một nửa”. Có một điều cần lưu ý là phương pháp của người khác có thể rất hiệu quả nhưng chưa chắc đã phù hợp với mình. Vì vậy, khi lắng nghe ý kiến của người khác, ta cũng nên suy xét kỹ rồi tùy từng hoàn cảnh mà chọn cách làm phù hợp, có như vậy mới đạt hiệu quả tốt nhất."
+        }
+    },
+    {
+        "id": "13_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "The history of chopsticks",
+        "topicVi": "Lịch sử đôi đũa",
+        "audio": "assets/audio/voices/13_01.mp3",
+        "content": {
+            "cn": "筷子在中国大约已经有3000多年的历史了。对外国人来说，使用筷子吃饭并不容易，所以，国外的一些中国餐厅在放筷子的纸袋上会提供使用筷子的详细说明。不过，如果你以为每个中国人都会正确使用筷子，那就错了。有人在互联网上专门进行过调查，结果发现每六个中国人中就有一个使用筷子的方法是错误的。如果你想正确使用筷子，那就好好练习吧。",
+            "pinyin": "Kuàizi zài Zhōngguó dàyuē yǐjīng yǒu sānqiān duō nián de lìshǐ le. Duì wàiguórén lái shuō, shǐyòng kuàizi chīfàn bìng bù róngyì, suǒyǐ, guówài de yìxiē Zhōngguó cāntīng zài fàng kuàizi de zhǐdài shang huì tígōng shǐyòng kuàizi de xiángxì shuōmíng. Búguò, rúguǒ nǐ yǐwéi měi ge Zhōngguórén dōu huì zhèngquè shǐyòng kuàizi, nà jiù cuò le. Yǒu rén zài hùliánwǎng shang zhuānmén jìnxíngguo diàochá, jiéguǒ fāxiàn měi liù ge Zhōngguórén zhōng jiù yǒu yí ge shǐyòng kuàizi de fāngfǎ shì cuòwù de. Rúguǒ nǐ xiǎng zhèngquè shǐyòng kuàizi, nà jiù hǎohǎo liànxí ba.",
+            "vi": "Ở Trung Quốc, đũa đã có lịch sử ước chừng hơn 3.000 năm. Với người nước ngoài, ăn bằng đũa không hề dễ, nên một số nhà hàng Trung Hoa ở nước ngoài có in hướng dẫn chi tiết cách dùng đũa ngay trên bao giấy đựng đũa. Tuy nhiên, nếu bạn nghĩ rằng người Trung Quốc nào cũng biết dùng đũa đúng cách thì bạn nhầm rồi. Một cuộc khảo sát trên mạng về cách dùng đũa cho thấy cứ sáu người Trung Quốc thì có một người dùng đũa sai cách. Nếu muốn dùng đũa cho đúng, bạn hãy chăm chỉ luyện tập nhé!"
+        }
+    },
+    {
+        "id": "13_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Chinese tea's history",
+        "topicVi": "Lịch sử trà Trung Quốc",
+        "join": {"cn":[5]},
+        "audio": "assets/audio/voices/13_02.mp3",
+        "content": {
+            "cn": "茶在中国有几千年的历史，是中国最常见的饮料。最早的时候，茶只是被当作一种药，而不是饮料。后来，随着人们对茶的认识的加深，慢慢开始把它当作解渴的饮料，这才慢慢有了中国的茶文化。在中国，喝茶是一种十分普遍的生活习惯。对很多中国人来说，喝茶已经成为他们生活中不可缺少的一部分。但是有的饮料虽然名字叫“茶”，却并不是真正的茶。比如广东省的人爱喝的“凉茶”，它的味道稍微有点儿苦，其实是一种用中药做成的饮料。",
+            "pinyin": "Chá zài Zhōngguó yǒu jǐ qiān nián de lìshǐ, shì Zhōngguó zuì chángjiàn de yǐnliào. Zuì zǎo de shíhou, chá zhǐshì bèi dàngzuò yì zhǒng yào, ér bú shì yǐnliào. Hòulái, suízhe rénmen duì chá de rènshi de jiāshēn, mànmàn kāishǐ bǎ tā dàngzuò jiěkě de yǐnliào, zhè cái mànmàn yǒule Zhōngguó de chá wénhuà. Zài Zhōngguó, hē chá shì yì zhǒng shífēn pǔbiàn de shēnghuó xíguàn. Duì hěn duō Zhōngguórén lái shuō, hē chá yǐjīng chéngwéi tāmen shēnghuó zhōng bùkě quēshǎo de yí bùfen. Dànshì yǒu de yǐnliào suīrán míngzi jiào “chá”, què bìng bú shì zhēnzhèng de chá. Bǐrú Guǎngdōng Shěng de rén ài hē de “liángchá”, tā de wèidao shāowēi yǒudiǎnr kǔ, qíshí shì yì zhǒng yòng zhōngyào zuòchéng de yǐnliào.",
+            "vi": "Trà đã có lịch sử hàng nghìn năm ở Trung Quốc và là thức uống phổ biến nhất ở nước này. Ban đầu, trà chỉ được xem là một vị thuốc chứ chưa được coi là thức uống. Về sau, khi hiểu biết về trà ngày càng sâu sắc, người ta dần dùng trà để giải khát, từ đó văn hóa trà của Trung Quốc mới dần hình thành. Ở Trung Quốc, uống trà là một thói quen rất phổ biến và với nhiều người Trung Quốc, đó đã là một phần không thể thiếu trong cuộc sống hằng ngày. Tuy nhiên, có những thức uống tuy mang tên “trà” nhưng thực ra lại không phải là trà. Chẳng hạn, “lương trà” mà người dân tỉnh Quảng Đông thích uống có vị hơi đắng, thực chất là một loại đồ uống nấu từ các vị thuốc Bắc."
+        }
+    },
+    {
+        "id": "14_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "The nilon bag's using",
+        "topicVi": "Việc sử dụng túi ni lông",
+        "audio": "assets/audio/voices/14_01.mp3",
+        "content": {
+            "cn": "塑料带给人们的生活带来方便，受到人们的普遍欢迎，可是，它的大量使用也带来了严重的环境污染问题。于是，一些国家规定，超市、商场不能为顾客提供免费塑料袋，并且鼓励大家购买可以多次使用的购物袋。我们每个人都有责任保护环境。因此，请大家节约使用塑料袋，或者购物时自备购物袋，甚至拒绝使用塑料袋。虽然这是一件很小的事，但这样做可以减少塑料袋的使用数量，对环境保护有很大的作用。",
+            "pinyin": "Sùliàodài gěi rénmen de shēnghuó dàilái fāngbiàn, shòudào rénmen de pǔbiàn huānyíng, kěshì, tā de dàliàng shǐyòng yě dàiláile yánzhòng de huánjìng wūrǎn wèntí. Yúshì, yìxiē guójiā guīdìng, chāoshì, shāngchǎng bù néng wèi gùkè tígōng miǎnfèi sùliàodài, bìngqiě gǔlì dàjiā gòumǎi kěyǐ duō cì shǐyòng de gòuwùdài. Wǒmen měi ge rén dōu yǒu zérèn bǎohù huánjìng. Yīncǐ, qǐng dàjiā jiéyuē shǐyòng sùliàodài, huòzhě gòuwù shí zìbèi gòuwùdài, shènzhì jùjué shǐyòng sùliàodài. Suīrán zhè shì yí jiàn hěn xiǎo de shì, dàn zhèyàng zuò kěyǐ jiǎnshǎo sùliàodài de shǐyòng shùliàng, duì huánjìng bǎohù yǒu hěn dà de zuòyòng.",
+            "vi": "Túi ni lông được nhiều người ưa chuộng vì tiện dùng trong sinh hoạt, nhưng việc sử dụng quá nhiều túi ni lông cũng gây ô nhiễm môi trường nghiêm trọng. Vì thế, một số nước quy định các siêu thị và trung tâm thương mại không được phát túi ni lông miễn phí cho khách, đồng thời khuyến khích mọi người mua loại túi đi chợ có thể dùng nhiều lần. Mỗi chúng ta đều có trách nhiệm bảo vệ môi trường. Vì vậy, mong mọi người dùng túi ni lông tiết kiệm, tự mang túi khi đi mua sắm hoặc thậm chí từ chối dùng túi ni lông. Tuy chỉ là một việc rất nhỏ, cách làm này giúp giảm số lượng túi ni lông được sử dụng, qua đó góp phần đáng kể vào việc bảo vệ môi trường."
+        }
+    },
+    {
+        "id": "14_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Protect the Earth from simple things",
+        "topicVi": "Bảo vệ Trái Đất từ những việc nhỏ",
+        "join": {"vi":[4,5]},
+        "audio": "assets/audio/voices/14_02.mp3",
+        "content": {
+            "cn": "保护地球环境，并不是一件离我们很远、很难做到的事情。实际上，我们只需注意一下身边的小事就可以。例如，夏天把空调的温度开得高一些，出门时记得关空调和电脑，这样可以节约用电；少开车，多骑车或者乘坐地铁和公共汽车，这样能降低空气污染；还有养成把垃圾丢进垃圾桶的习惯什么的。这些都是我们每个人都能够做到的小事，但却有实实在在的效果。地球是我们共同的家，只有大家共同努力，减少污染、保护环境，才能使我们的家变得更美丽。",
+            "pinyin": "Bǎohù dìqiú huánjìng, bìng bú shì yí jiàn lí wǒmen hěn yuǎn, hěn nán zuòdào de shìqing. Shíjì shang, wǒmen zhǐ xū zhùyì yíxià shēnbiān de xiǎoshì jiù kěyǐ. Lìrú, xiàtiān bǎ kōngtiáo de wēndù kāi de gāo yìxiē, chūmén shí jìde guān kōngtiáo hé diànnǎo, zhèyàng kěyǐ jiéyuē yòngdiàn — shǎo kāichē, duō qí chē huòzhě chéngzuò dìtiě hé gōnggòng qìchē, zhèyàng néng jiàngdī kōngqì wūrǎn — hái yǒu yǎngchéng bǎ lājī diūjìn lājītǒng de xíguàn shénme de. Zhèxiē dōu shì wǒmen měi ge rén dōu nénggòu zuòdào de xiǎoshì, dàn què yǒu shíshízàizài de xiàoguǒ. Dìqiú shì wǒmen gòngtóng de jiā, zhǐyǒu dàjiā gòngtóng nǔlì, jiǎnshǎo wūrǎn, bǎohù huánjìng, cái néng shǐ wǒmen de jiā biàn de gèng měilì.",
+            "vi": "Bảo vệ môi trường Trái Đất không phải là chuyện gì xa vời hay quá khó thực hiện. Thật ra, chúng ta chỉ cần để ý một chút đến những việc nhỏ quanh mình là được. Chẳng hạn, vào mùa hè, hãy đặt nhiệt độ điều hòa cao hơn một chút và nhớ tắt điều hòa, máy tính khi ra khỏi nhà để tiết kiệm điện. Bớt đi ô tô, đi xe đạp nhiều hơn hoặc đi tàu điện ngầm, xe buýt sẽ giúp giảm ô nhiễm không khí. Ta cũng nên tập thói quen bỏ rác vào thùng. Đó đều là những việc nhỏ mà ai trong chúng ta cũng có thể làm được, nhưng lại mang đến hiệu quả rõ rệt. Trái Đất là ngôi nhà chung của chúng ta, và chỉ khi mọi người cùng chung sức giảm ô nhiễm, bảo vệ môi trường thì ngôi nhà ấy mới trở nên tươi đẹp hơn."
+        }
+    },
+    {
+        "id": "15_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Teaching kid's methods",
+        "topicVi": "Phương pháp dạy con",
+        "join": {"vi":[5]},
+        "audio": "assets/audio/voices/15_01.mp3",
+        "content": {
+            "cn": "有的孩子在得不到自己想要的东西的时候，会通过哭、扔东西或者故意敲打来引起父母的注意。在这种情况下，建议父母先不要生气，应该停下手中的事情，陪孩子整理整理东西，和他们聊聊天儿，弄清楚他们的问题。父母的关心，可以让孩子心情愉快起来。教育孩子应该选择合适的教育方法，最好不要为了解决问题而骗孩子，这是因为儿童缺少判断能力，看到父母骗人，他们也会学着说假话。",
+            "pinyin": "Yǒu de háizi zài dé bu dào zìjǐ xiǎng yào de dōngxi de shíhou, huì tōngguò kū, rēng dōngxi huòzhě gùyì qiāodǎ lái yǐnqǐ fùmǔ de zhùyì. Zài zhè zhǒng qíngkuàng xià, jiànyì fùmǔ xiān bú yào shēngqì, yīnggāi tíngxià shǒu zhōng de shìqing, péi háizi zhěnglǐ zhěnglǐ dōngxi, hé tāmen liáoliao tiānr, nòng qīngchu tāmen de wèntí. Fùmǔ de guānxīn, kěyǐ ràng háizi xīnqíng yúkuài qǐlai. Jiàoyù háizi yīnggāi xuǎnzé héshì de jiàoyù fāngfǎ, zuì hǎo bú yào wèile jiějué wèntí ér piàn háizi, zhè shì yīnwèi értóng quēshǎo pànduàn nénglì, kàndào fùmǔ piàn rén, tāmen yě huì xuézhe shuō jiǎhuà.",
+            "vi": "Khi không có được thứ mình muốn, một số trẻ sẽ khóc, ném đồ hoặc cố tình đập vào đồ vật để thu hút sự chú ý của cha mẹ. Lúc ấy, cha mẹ đừng vội nổi giận mà nên tạm gác việc đang làm, cùng con sắp xếp lại đồ đạc và trò chuyện để hiểu xem con đang gặp vấn đề gì. Sự quan tâm của cha mẹ có thể giúp trẻ vui vẻ trở lại. Khi dạy con, cha mẹ nên chọn phương pháp phù hợp, tốt nhất là đừng lừa con để giải quyết vấn đề trước mắt. Đó là vì khả năng phán đoán của trẻ còn hạn chế, thấy cha mẹ lừa người khác thì trẻ cũng sẽ bắt chước nói dối."
+        }
+    },
+    {
+        "id": "15_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "How to raise young students properly",
+        "topicVi": "Dạy trẻ tiểu học đúng cách",
+        "join": {"vi":[6]},
+        "audio": "assets/audio/voices/15_02.mp3",
+        "content": {
+            "cn": "七岁左右的儿童普遍好动，坐不住，所以老师在教这个年龄段的孩子时，一定要想办法引起他们的兴趣。只有让他们觉得你教的内容有趣，他们才会愿意努力学习。当孩子不明白时，应该多鼓励他，不要用“懒”“笨”“粗心”这种词批评他，这样对他们的正常发展不好。而且，对不同性格的孩子要使用不同的教育方法。如果孩子比较骄傲，应该让他明白还有很多知识需要学习；要是孩子性格有些害羞，就要经常鼓励他说出自己的看法，这样才能让每一个孩子都健康地发展。",
+            "pinyin": "Qī suì zuǒyòu de értóng pǔbiàn hàodòng, zuò bu zhù, suǒyǐ lǎoshī zài jiāo zhè ge niánlíngduàn de háizi shí, yídìng yào xiǎng bànfǎ yǐnqǐ tāmen de xìngqù. Zhǐyǒu ràng tāmen juéde nǐ jiāo de nèiróng yǒuqù, tāmen cái huì yuànyì nǔlì xuéxí. Dāng háizi bù míngbai shí, yīnggāi duō gǔlì tā, bú yào yòng “lǎn”, “bèn”, “cūxīn” zhè zhǒng cí pīpíng tā, zhèyàng duì tāmen de zhèngcháng fāzhǎn bù hǎo. Érqiě, duì bùtóng xìnggé de háizi yào shǐyòng bùtóng de jiàoyù fāngfǎ. Rúguǒ háizi bǐjiào jiāo'ào, yīnggāi ràng tā míngbai hái yǒu hěn duō zhīshi xūyào xuéxí — yàoshi háizi xìnggé yǒuxiē hàixiū, jiù yào jīngcháng gǔlì tā shuōchū zìjǐ de kànfǎ, zhèyàng cái néng ràng měi yí ge háizi dōu jiànkāng de fāzhǎn.",
+            "vi": "Trẻ khoảng bảy tuổi thường hiếu động, khó ngồi yên, nên khi dạy trẻ ở độ tuổi này, thầy cô nhất định phải tìm cách khơi gợi hứng thú của các em. Chỉ khi thấy những điều thầy cô dạy thú vị, các em mới sẵn lòng cố gắng học tập. Khi trẻ chưa hiểu bài, hãy động viên trẻ nhiều hơn, đừng chê trẻ “lười”, “ngốc” hay “cẩu thả”, vì như thế sẽ ảnh hưởng xấu đến sự phát triển bình thường của trẻ. Hơn nữa, trẻ có tính cách khác nhau thì cần có cách dạy khác nhau. Nếu trẻ có phần kiêu ngạo, hãy giúp trẻ hiểu rằng mình vẫn còn nhiều điều phải học. Nếu trẻ hơi nhút nhát, hãy thường xuyên khuyến khích trẻ nói lên suy nghĩ của mình, có như vậy mỗi em mới có thể phát triển lành mạnh."
+        }
+    },
+    {
+        "id": "16_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Doing it right now!",
+        "topicVi": "Hãy bắt đầu ngay hôm nay!",
+        "audio": "assets/audio/voices/16_01.mp3",
+        "content": {
+            "cn": "有些同学经常把“明天”和“将来”挂在嘴边，常说作业明天再完成，下次考试一定好好儿复习，等等。这种态度会浪费时间，不但会让你到最后什么事情都做不成，而且还得不到别人的同情。所以不要把什么事情都推到“明天”，一切从现在做起。就拿学汉语来说吧，首先要注意课前预习，找出第二天要学习的重点；其次，上课时要认真听，不能马虎；最后，课后要记得复习。只要这样，汉语就能越学越好，越说越自信。",
+            "pinyin": "Yǒuxiē tóngxué jīngcháng bǎ “míngtiān” hé “jiānglái” guà zài zuǐbiān, cháng shuō zuòyè míngtiān zài wánchéng, xià cì kǎoshì yídìng hǎohǎor fùxí, děngděng. Zhè zhǒng tàidù huì làngfèi shíjiān, búdàn huì ràng nǐ dào zuìhòu shénme shìqing dōu zuò bu chéng, érqiě hái dé bu dào biérén de tóngqíng. Suǒyǐ bú yào bǎ shénme shìqing dōu tuīdào “míngtiān”, yíqiè cóng xiànzài zuòqǐ. Jiù ná xué Hànyǔ lái shuō ba, shǒuxiān yào zhùyì kè qián yùxí, zhǎochū dì-èr tiān yào xuéxí de zhòngdiǎn — qícì, shàngkè shí yào rènzhēn tīng, bù néng mǎhu — zuìhòu, kè hòu yào jìde fùxí. Zhǐyào zhèyàng, Hànyǔ jiù néng yuè xué yuè hǎo, yuè shuō yuè zìxìn.",
+            "vi": "Có những bạn học sinh lúc nào cũng nói “ngày mai”, “sau này”, nào là bài tập để mai làm nốt, nào là lần thi tới nhất định sẽ ôn bài thật kỹ, vân vân. Thái độ ấy khiến bạn lãng phí thời gian, để rồi cuối cùng chẳng làm nên việc gì mà cũng chẳng được ai thông cảm. Vì vậy, đừng việc gì cũng để đến “ngày mai”, hãy bắt tay vào làm ngay từ bây giờ. Chẳng hạn, khi học tiếng Trung, trước hết bạn cần xem trước bài để xác định những điểm chính sẽ học vào ngày hôm sau, tiếp đó là chăm chú nghe giảng trên lớp, không được lơ là, và cuối cùng là nhớ ôn bài sau giờ học. Chỉ cần làm như vậy, bạn sẽ học tiếng Trung ngày càng tốt và càng nói càng tự tin."
+        }
+    },
+    {
+        "id": "16_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Don't be arrogant",
+        "topicVi": "Đừng tự mãn",
+        "audio": "assets/audio/voices/16_02.mp3",
+        "content": {
+            "cn": "当你认为自己在哪方面很优秀时，千万要冷静，不要骄傲。因为这个世界很大，“天外有天，人外有人”，很可能有人在这方面比你更厉害。你现在是第一，并不表示你永远都是第一。就像比赛一样，没有人会永远输，也没有人会一直赢。我们知道的越多，就会发现自己不懂的也越多。我们应该重视平时的积累，多向周围的人学习。如果你敢诚实地说出自己对哪方面不了解，并不说明自己比别人差，相反，这样做更能得到别人的尊重。",
+            "pinyin": "Dāng nǐ rènwéi zìjǐ zài nǎ fāngmiàn hěn yōuxiù shí, qiānwàn yào lěngjìng, bú yào jiāo'ào. Yīnwèi zhè ge shìjiè hěn dà, “tiān wài yǒu tiān, rén wài yǒu rén”, hěn kěnéng yǒu rén zài zhè fāngmiàn bǐ nǐ gèng lìhai. Nǐ xiànzài shì dì-yī, bìng bù biǎoshì nǐ yǒngyuǎn dōu shì dì-yī. Jiù xiàng bǐsài yíyàng, méiyǒu rén huì yǒngyuǎn shū, yě méiyǒu rén huì yìzhí yíng. Wǒmen zhīdào de yuè duō, jiù huì fāxiàn zìjǐ bù dǒng de yě yuè duō. Wǒmen yīnggāi zhòngshì píngshí de jīlěi, duō xiàng zhōuwéi de rén xuéxí. Rúguǒ nǐ gǎn chéngshí de shuōchū zìjǐ duì nǎ fāngmiàn bù liǎojiě, bìng bù shuōmíng zìjǐ bǐ biérén chà, xiāngfǎn, zhèyàng zuò gèng néng dédào biérén de zūnzhòng.",
+            "vi": "Khi thấy mình rất giỏi về một mặt nào đó, bạn nhất định phải giữ bình tĩnh, đừng kiêu ngạo. Thế giới này rộng lớn lắm, như người ta thường nói, “ngoài trời còn có trời, người giỏi còn có người giỏi hơn”, nên rất có thể ai đó còn giỏi hơn bạn về mặt ấy. Bây giờ bạn đứng đầu không có nghĩa là bạn sẽ mãi đứng đầu. Cũng như trong thi đấu, chẳng ai thua mãi mà cũng chẳng ai thắng mãi. Càng biết nhiều, ta càng nhận ra mình còn nhiều điều chưa hiểu. Chúng ta nên coi trọng việc tích lũy kiến thức hằng ngày và học hỏi nhiều hơn từ những người xung quanh. Dám thành thật nói ra điều mình chưa hiểu không có nghĩa là bạn kém hơn người khác, trái lại, điều đó còn khiến mọi người thêm tôn trọng bạn."
+        }
+    },
+    {
+        "id": "17_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "The compete in plants",
+        "topicVi": "Sự cạnh tranh giữa các loài thực vật",
+        "audio": "assets/audio/voices/17_01.mp3",
+        "content": {
+            "cn": "不仅社会上的人与人之间有竞争，森林里的各种植物之间也有竞争，这一点儿也不奇怪。植物会为了阳光、空气和水而竞争。一些高大的植物往往能获得更多的阳光、空气和水，而剩下的一些比较低矮的植物就只能长在这些高大植物的下面。由于气候条件不同，世界各地植物叶子的样子也很不相同。在暖和、水分比较多的地方，叶子往往长得又大又厚；在阳光特别厉害、水分少的地方，叶子就会长得又细又长。",
+            "pinyin": "Bùjǐn shèhuì shang de rén yǔ rén zhījiān yǒu jìngzhēng, sēnlín li de gè zhǒng zhíwù zhījiān yě yǒu jìngzhēng, zhè yìdiǎnr yě bù qíguài. Zhíwù huì wèile yángguāng, kōngqì hé shuǐ ér jìngzhēng. Yìxiē gāodà de zhíwù wǎngwǎng néng huòdé gèng duō de yángguāng, kōngqì hé shuǐ, ér shèngxià de yìxiē bǐjiào dī'ǎi de zhíwù jiù zhǐ néng zhǎng zài zhèxiē gāodà zhíwù de xiàmiàn. Yóuyú qìhòu tiáojiàn bùtóng, shìjiè gèdì zhíwù yèzi de yàngzi yě hěn bù xiāngtóng. Zài nuǎnhuo, shuǐfèn bǐjiào duō de dìfang, yèzi wǎngwǎng zhǎng de yòu dà yòu hòu — zài yángguāng tèbié lìhai, shuǐfèn shǎo de dìfang, yèzi jiù huì zhǎng de yòu xì yòu cháng.",
+            "vi": "Không chỉ con người trong xã hội mới cạnh tranh với nhau, các loài cây trong rừng cũng vậy, và điều này chẳng có gì lạ. Cây cối cạnh tranh với nhau để giành ánh nắng, không khí và nước. Những cây cao lớn thường nhận được nhiều ánh nắng, không khí và nước hơn, còn những cây thấp bé hơn chỉ có thể mọc bên dưới chúng. Do điều kiện khí hậu khác nhau nên hình dáng lá cây ở các nơi trên thế giới cũng rất khác nhau. Ở những nơi ấm áp, dồi dào nước, lá cây thường mọc vừa to vừa dày, còn ở những nơi nắng gắt, ít nước, lá lại mọc vừa thon vừa dài."
+        }
+    },
+    {
+        "id": "17_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Our ocean's lives",
+        "topicVi": "Sự sống dưới lòng đại dương",
+        "audio": "assets/audio/voices/17_02.mp3",
+        "content": {
+            "cn": "地球上大约71%的地方是蓝色的海洋，在美丽的海底世界里，生活着各种各样的植物和动物。我们小时候都听过美人鱼的故事，其实真正的海底世界比故事里写的更美。科学研究发现，海洋底部看上去非常安静，然而却不是一点儿声音也没有，海底的动物们一直在“说话”，只不过人的耳朵是听不到的。另外，就算在几公里深的海底也仍然能看到东西，许多鱼会发出各种颜色的亮光，像一个个排列起来的灯，美极了，就像在梦里一样。",
+            "pinyin": "Dìqiú shang dàyuē bǎifēnzhī qīshíyī de dìfang shì lánsè de hǎiyáng, zài měilì de hǎidǐ shìjiè li, shēnghuózhe gè zhǒng gè yàng de zhíwù hé dòngwù. Wǒmen xiǎo shíhou dōu tīngguo měirényú de gùshi, qíshí zhēnzhèng de hǎidǐ shìjiè bǐ gùshi li xiě de gèng měi. Kēxué yánjiū fāxiàn, hǎiyáng dǐbù kàn shàngqu fēicháng ānjìng, rán'ér què bú shì yìdiǎnr shēngyīn yě méiyǒu, hǎidǐ de dòngwùmen yìzhí zài “shuōhuà”, zhǐbúguò rén de ěrduo shì tīng bu dào de. Lìngwài, jiùsuàn zài jǐ gōnglǐ shēn de hǎidǐ yě réngrán néng kàndào dōngxi, xǔduō yú huì fāchū gè zhǒng yánsè de liàngguāng, xiàng yí ge ge páiliè qǐlai de dēng, měi jí le, jiù xiàng zài mèng li yíyàng.",
+            "vi": "Biển xanh bao phủ khoảng 71% bề mặt Trái Đất, và thế giới tuyệt đẹp dưới đáy biển là nơi sinh sống của đủ loài thực vật và động vật. Hồi nhỏ, ai trong chúng ta cũng từng nghe chuyện nàng tiên cá, nhưng thế giới dưới đáy biển ngoài đời thực còn đẹp hơn cả trong truyện. Các nhà khoa học phát hiện ra rằng đáy đại dương trông rất yên tĩnh nhưng không hề im ắng, bởi các loài động vật ở đó vẫn luôn “trò chuyện”, chỉ là tai người không nghe thấy mà thôi. Ngoài ra, ngay cả dưới đáy biển sâu vài kilômét, ta vẫn có thể nhìn thấy mọi vật nhờ nhiều loài cá phát ra ánh sáng đủ màu, tựa những ngọn đèn xếp thành hàng, đẹp như trong mơ."
+        }
+    },
+    {
+        "id": "18_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Phones are convenient",
+        "topicVi": "Những tiện ích của điện thoại",
+        "audio": "assets/audio/voices/18_01.mp3",
+        "content": {
+            "cn": "现在手机不但价格降低了，而且作用也越来越大，打电话、发短信已经成了人们普遍使用的联系方法。除此之外，你还可以用它来听音乐、看电影、阅读、玩儿游戏、付款购物等，这大大方便了人们的生活。举一个例子，迷路时，只要用手机地图查一下地址，马上就能知道怎么去那个地点。现在的手机更像是一部可以拿在手中的电脑，现代人的生活已经越来越离不开手机了。",
+            "pinyin": "Xiànzài shǒujī búdàn jiàgé jiàngdī le, érqiě zuòyòng yě yuè lái yuè dà, dǎ diànhuà, fā duǎnxìn yǐjīng chéngle rénmen pǔbiàn shǐyòng de liánxì fāngfǎ. Chú cǐ zhīwài, nǐ hái kěyǐ yòng tā lái tīng yīnyuè, kàn diànyǐng, yuèdú, wánr yóuxì, fùkuǎn gòuwù děng, zhè dàdà fāngbiànle rénmen de shēnghuó. Jǔ yí ge lìzi, mílù shí, zhǐyào yòng shǒujī dìtú chá yíxià dìzhǐ, mǎshàng jiù néng zhīdào zěnme qù nà ge dìdiǎn. Xiànzài de shǒujī gèng xiàng shì yí bù kěyǐ ná zài shǒu zhōng de diànnǎo, xiàndàirén de shēnghuó yǐjīng yuè lái yuè lí bu kāi shǒujī le.",
+            "vi": "Ngày nay, điện thoại di động vừa rẻ hơn vừa có nhiều công dụng hơn, còn gọi điện và nhắn tin đã trở thành những cách liên lạc phổ biến. Ngoài ra, bạn còn có thể dùng điện thoại để nghe nhạc, xem phim, đọc sách, chơi trò chơi, thanh toán khi mua sắm và làm nhiều việc khác, nhờ đó cuộc sống thuận tiện hơn hẳn. Chẳng hạn, khi bị lạc đường, bạn chỉ cần tra địa chỉ trên bản đồ điện thoại là biết ngay cách đi đến nơi mình cần. Điện thoại ngày nay càng giống một chiếc máy tính có thể cầm gọn trong tay, và con người hiện đại ngày càng khó sống thiếu điện thoại."
+        }
+    },
+    {
+        "id": "18_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "The progress of science technology",
+        "topicVi": "Sự tiến bộ của khoa học và công nghệ",
+        "audio": "assets/audio/voices/18_02.mp3",
+        "content": {
+            "cn": "21世纪，我们的生活发生了巨大变化。几千公里以外的国家，以前坐船需要几个月，现在乘坐飞机不过十几个小时。原来寄信需要好几天，现在连邮局都不用去，只要在家里上网发个电子邮件，用不了一分钟，远处的朋友就能收到，比写信封用的时间都短。以前外地的新闻要几天后才能知道，现在只要打开网站，任何信息都可以在第一时间获得。现代科学技术的发展让世界变得越来越小，所以现在人们都把地球叫作“地球村”。",
+            "pinyin": "Èrshíyī shìjì, wǒmen de shēnghuó fāshēngle jùdà biànhuà. Jǐ qiān gōnglǐ yǐwài de guójiā, yǐqián zuò chuán xūyào jǐ ge yuè, xiànzài chéngzuò fēijī búguò shí jǐ ge xiǎoshí. Yuánlái jì xìn xūyào hǎo jǐ tiān, xiànzài lián yóujú dōu bú yòng qù, zhǐyào zài jiāli shàngwǎng fā ge diànzǐ yóujiàn, yòng bu liǎo yì fēnzhōng, yuǎnchù de péngyou jiù néng shōudào, bǐ xiě xìnfēng yòng de shíjiān dōu duǎn. Yǐqián wàidì de xīnwén yào jǐ tiān hòu cái néng zhīdào, xiànzài zhǐyào dǎkāi wǎngzhàn, rènhé xìnxī dōu kěyǐ zài dì-yī shíjiān huòdé. Xiàndài kēxué jìshù de fāzhǎn ràng shìjiè biàn de yuè lái yuè xiǎo, suǒyǐ xiànzài rénmen dōu bǎ dìqiú jiàozuò “dìqiúcūn”.",
+            "vi": "Bước sang thế kỷ 21, cuộc sống của chúng ta đã thay đổi rất nhiều. Trước đây, muốn đến một nước cách xa vài nghìn kilômét, ta phải đi tàu biển mất mấy tháng, còn nay đi máy bay chỉ mất hơn mười tiếng. Trước kia gửi thư phải mất mấy ngày, còn giờ ta thậm chí chẳng cần đến bưu điện, chỉ cần ở nhà lên mạng gửi thư điện tử là chưa đầy một phút sau bạn bè ở xa đã nhận được, nhanh hơn cả thời gian ghi địa chỉ lên phong bì. Trước đây, phải vài ngày sau ta mới biết tin tức ở nơi khác, còn bây giờ chỉ cần mở trang web là có thể nắm bắt ngay mọi thông tin. Sự phát triển của khoa học kỹ thuật hiện đại khiến thế giới ngày càng thu nhỏ lại, nên ngày nay người ta gọi Trái Đất là “ngôi làng toàn cầu”."
+        }
+    },
+    {
+        "id": "19_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Mark's story",
+        "topicVi": "Câu chuyện của Mark",
+        "join": {"vi":[2]},
+        "audio": "assets/audio/voices/19_01.mp3",
+        "content": {
+            "cn": "马克去年租的房子离马路很近，对面有大大小小的商店，周围环境非常吵。所以，房子还没到期，马克就开始着急换房子了。有一天，他在小区门口看到一个租房的广告。广告上说房子交通方便，周围很安静，厨房很大。总的来说，这套房子他很满意，于是他就记下了房东的手机号码。可回家后打电话，电话总是占线。第二天，他路过小区门口时，又仔细看了一下广告，原来在记号码的时候写错了一个数字。",
+            "pinyin": "Mǎkè qùnián zū de fángzi lí mǎlù hěn jìn, duìmiàn yǒu dàdàxiǎoxiǎo de shāngdiàn, zhōuwéi huánjìng fēicháng chǎo. Suǒyǐ, fángzi hái méi dàoqī, Mǎkè jiù kāishǐ zháojí huàn fángzi le. Yǒu yì tiān, tā zài xiǎoqū ménkǒu kàndào yí ge zū fáng de guǎnggào. Guǎnggào shang shuō fángzi jiāotōng fāngbiàn, zhōuwéi hěn ānjìng, chúfáng hěn dà. Zǒng de lái shuō, zhè tào fángzi tā hěn mǎnyì, yúshì tā jiù jìxiàle fángdōng de shǒujī hàomǎ. Kě huí jiā hòu dǎ diànhuà, diànhuà zǒngshì zhànxiàn. Dì-èr tiān, tā lùguò xiǎoqū ménkǒu shí, yòu zǐxì kànle yíxià guǎnggào, yuánlái zài jì hàomǎ de shíhou xiěcuòle yí ge shùzì.",
+            "vi": "Căn nhà Mark thuê năm ngoái nằm rất gần đường lớn. Đối diện nhà là đủ các cửa hàng lớn nhỏ nên xung quanh rất ồn ào. Vì thế, chưa hết hạn thuê mà Mark đã nóng lòng muốn chuyển nhà. Một hôm, anh thấy một mẩu tin cho thuê nhà ngay ở cổng khu dân cư. Theo lời quảng cáo, căn nhà ở vị trí thuận tiện đi lại, xung quanh rất yên tĩnh, bếp lại rộng. Nhìn chung, Mark rất ưng căn nhà này nên ghi lại số điện thoại di động của chủ nhà. Thế nhưng về đến nhà, anh gọi mãi mà máy cứ báo bận. Hôm sau, khi đi ngang qua cổng khu dân cư, anh xem kỹ lại mẩu tin, hóa ra lúc ghi số điện thoại anh đã chép nhầm một chữ số."
+        }
+    },
+    {
+        "id": "19_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "KongFu and PingPang in China",
+        "topicVi": "Kung fu và bóng bàn ở Trung Quốc",
+        "audio": "assets/audio/voices/19_02.mp3",
+        "content": {
+            "cn": "很多外国人认为所有中国人都会功夫和乒乓球，其实只是喜爱这两种运动的中国人比较多。中国人特别喜欢打乒乓球，在中国你会发现到处都有乒乓球桌。像乒乓球、羽毛球、跑步等运动对条件要求不高，所以它们都成为人们运动不错的选择。人们常说“生命在于运动”，所以很多人一到周末就会到体育馆打几场球。“乒乓球”这个名字也很有意思，“乒”和“乓”就是打球时发出的声音。在看乒乓球比赛时，尤其是在运动员发球的时候，观众要安静，禁止大声讲话或者离开座位随便走动。",
+            "pinyin": "Hěn duō wàiguórén rènwéi suǒyǒu Zhōngguórén dōu huì gōngfu hé pīngpāngqiú, qíshí zhǐshì xǐ'ài zhè liǎng zhǒng yùndòng de Zhōngguórén bǐjiào duō. Zhōngguórén tèbié xǐhuan dǎ pīngpāngqiú, zài Zhōngguó nǐ huì fāxiàn dàochù dōu yǒu pīngpāngqiúzhuō. Xiàng pīngpāngqiú, yǔmáoqiú, pǎobù děng yùndòng duì tiáojiàn yāoqiú bù gāo, suǒyǐ tāmen dōu chéngwéi rénmen yùndòng búcuò de xuǎnzé. Rénmen cháng shuō “shēngmìng zàiyú yùndòng”, suǒyǐ hěn duō rén yí dào zhōumò jiù huì dào tǐyùguǎn dǎ jǐ chǎng qiú. “Pīngpāngqiú” zhè ge míngzi yě hěn yǒu yìsi, “pīng” hé “pāng” jiùshì dǎ qiú shí fāchū de shēngyīn. Zài kàn pīngpāngqiú bǐsài shí, yóuqí shì zài yùndòngyuán fā qiú de shíhou, guānzhòng yào ānjìng, jìnzhǐ dàshēng jiǎnghuà huòzhě líkāi zuòwèi suíbiàn zǒudòng.",
+            "vi": "Nhiều người nước ngoài cho rằng người Trung Quốc nào cũng biết kung fu và biết chơi bóng bàn, nhưng thật ra chỉ là có khá nhiều người Trung Quốc yêu thích hai môn này. Người Trung Quốc đặc biệt thích chơi bóng bàn, đến Trung Quốc bạn sẽ thấy đâu đâu cũng có bàn để chơi. Những môn như bóng bàn, cầu lông hay chạy bộ không đòi hỏi nhiều về điều kiện tập luyện nên đều là những lựa chọn phù hợp để rèn luyện sức khỏe. Người ta thường nói “sống là phải vận động”, vì thế cứ đến cuối tuần là nhiều người lại tới nhà thi đấu chơi vài trận bóng. Tên gọi “pīngpāngqiú” của môn bóng bàn cũng rất thú vị, vì “pīng” và “pāng” chính là những âm thanh phát ra khi đánh bóng. Khi xem thi đấu bóng bàn, nhất là lúc vận động viên giao bóng, khán giả phải giữ yên lặng, không được nói to hoặc tùy tiện rời chỗ đi lại."
+        }
+    },
+    {
+        "id": "20_01",
+        "type": "lesson",
+        "level": 4,
+        "topic": "The geographical distance",
+        "topicVi": "Khoảng cách địa lý giữa hai miền Nam Bắc",
+        "audio": "assets/audio/voices/20_01.mp3",
+        "content": {
+            "cn": "中国南北距离约5500公里，因此南北气候有很大区别。每年三四月份的时候，如果从北方坐火车到南方去旅游，一路上你会发现，不同的地方有不同的风景：窗外的树一棵一棵地变绿，北方也许还下着雪，南方却已经到处都是绿色了。南方菜很有特点，特别是汤，味道鲜美，很多北方人都喜欢喝。另外，南方和北方的语言也有很大不同。比如你跟上海人对话时，会发现上海话听起来就像外语一样。虽然上海人也会讲普通话，可是仔细听，还是有上海味儿。",
+            "pinyin": "Zhōngguó nánběi jùlí yuē wǔqiān wǔbǎi gōnglǐ, yīncǐ nánběi qìhòu yǒu hěn dà qūbié. Měi nián sān sì yuèfèn de shíhou, rúguǒ cóng běifāng zuò huǒchē dào nánfāng qù lǚyóu, yílù shang nǐ huì fāxiàn, bùtóng de dìfang yǒu bùtóng de fēngjǐng — chuāng wài de shù yì kē yì kē de biàn lǜ, běifāng yěxǔ hái xiàzhe xuě, nánfāng què yǐjīng dàochù dōu shì lǜsè le. Nánfāng cài hěn yǒu tèdiǎn, tèbié shì tāng, wèidao xiānměi, hěn duō běifāngrén dōu xǐhuan hē. Lìngwài, nánfāng hé běifāng de yǔyán yě yǒu hěn dà bùtóng. Bǐrú nǐ gēn Shànghǎirén duìhuà shí, huì fāxiàn Shànghǎihuà tīng qǐlai jiù xiàng wàiyǔ yíyàng. Suīrán Shànghǎirén yě huì jiǎng Pǔtōnghuà, kěshì zǐxì tīng, háishi yǒu Shànghǎi wèir.",
+            "vi": "Trung Quốc trải dài khoảng 5.500 km từ Bắc xuống Nam nên khí hậu hai miền rất khác nhau. Vào khoảng tháng ba, tháng tư hằng năm, nếu đi du lịch bằng tàu hỏa từ miền Bắc xuống miền Nam, bạn sẽ thấy dọc đường mỗi nơi một cảnh, từng cây bên ngoài cửa sổ lần lượt chuyển xanh, miền Bắc có thể vẫn đang có tuyết rơi mà miền Nam đã xanh ngát khắp nơi. Món ăn miền Nam có nét đặc sắc riêng, nhất là các món canh có vị ngọt ngon tự nhiên, được nhiều người miền Bắc ưa thích. Ngoài ra, ngôn ngữ hai miền Nam Bắc cũng rất khác nhau. Chẳng hạn, khi trò chuyện với người Thượng Hải, bạn sẽ thấy tiếng Thượng Hải nghe cứ như tiếng nước ngoài vậy. Tuy người Thượng Hải cũng nói được tiếng Phổ thông, nhưng nếu nghe kỹ, bạn vẫn nhận ra giọng Thượng Hải."
+        }
+    },
+    {
+        "id": "20_02",
+        "type": "lesson",
+        "level": 4,
+        "topic": "Traveling is amazing",
+        "topicVi": "Điều tuyệt vời khi đi du lịch",
+        "audio": "assets/audio/voices/20_02.mp3",
+        "content": {
+            "cn": "一个人有时间一定要去旅行，旅行不仅能丰富一个人的经历，而且是很好的减压方法。但对我来说，最重要的是旅行能让我有机会尝到各地有名的小吃。放假的时候，我会收拾好行李，带上地图，买张火车票，向目的地出发。说起吃的东西，给我印象最深的是湖南菜。湖南菜的特点就是辣，与其他地方的辣不同，湖南菜的辣主要是咸辣、香辣和酸辣。虽然全国各地都有湖南饭馆儿，但最好还是直接去那里尝一尝。每次旅行结束后，我都会精神百倍地开始我的工作。",
+            "pinyin": "Yí ge rén yǒu shíjiān yídìng yào qù lǚxíng, lǚxíng bùjǐn néng fēngfù yí ge rén de jīnglì, érqiě shì hěn hǎo de jiǎnyā fāngfǎ. Dàn duì wǒ lái shuō, zuì zhòngyào de shì lǚxíng néng ràng wǒ yǒu jīhuì chángdào gèdì yǒumíng de xiǎochī. Fàngjià de shíhou, wǒ huì shōushi hǎo xíngli, dàishang dìtú, mǎi zhāng huǒchēpiào, xiàng mùdìdì chūfā. Shuōqǐ chī de dōngxi, gěi wǒ yìnxiàng zuì shēn de shì Húnán cài. Húnán cài de tèdiǎn jiùshì là, yǔ qítā dìfang de là bùtóng, Húnán cài de là zhǔyào shì xiánlà, xiānglà hé suānlà. Suīrán quánguó gèdì dōu yǒu Húnán fànguǎnr, dàn zuì hǎo háishi zhíjiē qù nàli cháng yi cháng. Měi cì lǚxíng jiéshù hòu, wǒ dōu huì jīngshén bǎibèi de kāishǐ wǒ de gōngzuò.",
+            "vi": "Có thời gian thì nhất định nên đi du lịch, bởi những chuyến đi vừa giúp ta có thêm nhiều trải nghiệm vừa là cách giải tỏa căng thẳng rất hiệu quả. Nhưng với tôi, điều quan trọng nhất là đi du lịch cho tôi cơ hội nếm thử những món ăn vặt nổi tiếng ở mỗi nơi. Đến kỳ nghỉ, tôi lại thu xếp hành lý, mang theo bản đồ, mua một vé tàu hỏa rồi lên đường đến nơi đã chọn. Nói đến chuyện ăn uống, món Hồ Nam để lại cho tôi ấn tượng sâu sắc nhất. Đặc trưng của món Hồ Nam là vị cay, nhưng khác với những nơi khác, vị cay ở đây chủ yếu có ba kiểu là cay mặn, cay thơm và cay chua. Tuy khắp cả nước đều có quán ăn Hồ Nam, tốt nhất vẫn là đến tận nơi nếm thử. Sau mỗi chuyến đi, tôi lại bắt tay vào công việc với tinh thần phấn chấn gấp bội."
+        }
+    },
+    {
+        "id": "P01",
+        "type": "passage",
+        "level": 5,
+        "topic": "Mengzi's story",
+        "topicVi": "Câu chuyện về Mạnh Tử",
+        "join": {"vi":[2,7]},
+        "audio": "assets/audio/voices/P01.mp3",
+        "content": {
+            "cn": "孟子（约公元前372一约公元前289），中国古代著名的思想家、教育家，他和孔子一样，是儒家学派的主要代表人物之一。孟子小时候，他的母亲为了让他有一个好的教育环境，曾经搬过三次家。刚开始，他们住在坟墓的附近，孟子经常喜欢模仿别人办丧事。孟母看到后认为那个地方不适合教育儿子，于是就带着孟子搬到市场附近。可是，孟子又模仿着做生意，孟母觉得那里也不适合教育儿子，于是又搬到一个学校旁边。从那以后，孟子就开始好好儿学习了，最后成为了有才德的圣人。如今的中国，很多父母也是这样，为了让孩子受到更好的教育，想了很多的办法，甚至从一个城市搬到另一个城市，有的还出国陪读。这个故事说明，环境能改变一个人的爱好和习惯，创造一个好的环境对一个人的成长非常重要。",
+            "pinyin": "Mèngzǐ (yuē gōngyuán qián sānbǎi qīshí'èr yī yuē gōngyuán qián èrbǎi bāshíjiǔ), Zhōngguó gǔdài zhùmíng de sīxiǎngjiā, jiàoyùjiā, tā hé Kǒngzǐ yíyàng, shì Rújiā xuépài de zhǔyào dàibiǎo rénwù zhī yī. Mèngzǐ xiǎo shíhou, tā de mǔqīn wèile ràng tā yǒu yí ge hǎo de jiàoyù huánjìng, céngjīng bānguo sān cì jiā. Gāng kāishǐ, tāmen zhù zài fénmù de fùjìn, Mèngzǐ jīngcháng xǐhuan mófǎng biérén bàn sāngshì. Mèng mǔ kàndào hòu rènwéi nà ge dìfang bú shìhé jiàoyù érzi, yúshì jiù dàizhe Mèngzǐ bāndào shìchǎng fùjìn. Kěshì, Mèngzǐ yòu mófǎngzhe zuò shēngyi, Mèng mǔ juéde nàli yě bú shìhé jiàoyù érzi, yúshì yòu bāndào yí ge xuéxiào pángbiān. Cóng nà yǐhòu, Mèngzǐ jiù kāishǐ hǎohǎor xuéxí le, zuìhòu chéngwéile yǒu cáidé de shèngrén. Rújīn de Zhōngguó, hěn duō fùmǔ yě shì zhèyàng, wèile ràng háizi shòudào gèng hǎo de jiàoyù, xiǎngle hěn duō de bànfǎ, shènzhì cóng yí ge chéngshì bāndào lìng yí ge chéngshì, yǒu de hái chūguó péidú. Zhè ge gùshi shuōmíng, huánjìng néng gǎibiàn yí ge rén de àihào hé xíguàn, chuàngzào yí ge hǎo de huánjìng duì yí ge rén de chéngzhǎng fēicháng zhòngyào.",
+            "vi": "Mạnh Tử (khoảng năm 372 đến khoảng năm 289 trước Công nguyên) là nhà tư tưởng, nhà giáo dục nổi tiếng của Trung Quốc thời cổ đại. Cũng như Khổng Tử, ông là một trong những gương mặt tiêu biểu nhất của Nho gia. Khi Mạnh Tử còn nhỏ, mẹ ông đã ba lần chuyển nhà để con có môi trường học tập tốt. Ban đầu, hai mẹ con sống gần nghĩa địa, Mạnh Tử rất thích bắt chước người ta làm đám tang. Thấy vậy, mẹ Mạnh Tử cho rằng nơi ấy không thích hợp để dạy con nên đưa ông đến sống gần chợ. Thế nhưng Mạnh Tử lại bắt chước người ta buôn bán, khiến mẹ ông thấy nơi này cũng không thích hợp để dạy con. Thế là bà lại chuyển nhà đến cạnh một trường học. Từ đó, Mạnh Tử bắt đầu chăm chỉ học hành, cuối cùng trở thành bậc thánh hiền có cả tài lẫn đức. Ở Trung Quốc ngày nay, nhiều bậc cha mẹ cũng tìm đủ cách để con được hưởng nền giáo dục tốt hơn, thậm chí chuyển từ thành phố này sang thành phố khác, có người còn ra nước ngoài sống cùng con trong thời gian con du học. Câu chuyện này cho thấy môi trường có thể làm thay đổi sở thích và thói quen của một người, nên việc tạo dựng một môi trường tốt có ý nghĩa rất quan trọng đối với sự trưởng thành của mỗi người."
+        }
+    },
+    {
+        "id": "P02",
+        "type": "passage",
+        "level": 5,
+        "topic": "How to speak language fluently",
+        "topicVi": "Làm thế nào để nói ngoại ngữ lưu loát?",
+        "join": {"vi":[16]},
+        "audio": "assets/audio/voices/P02.mp3",
+        "content": {
+            "cn": "你有没有发现，很多事情开始的时候都会都有点害怕。害怕自己不够好，害怕别人笑话你，害怕失败。但是你知道吗？真正阻止你进步的不是失败，而是不敢开始。学习一门语言也是一样。如果你一直等到 “准备好了” 才开口，那可能你永远都不会开口。所以，从今天开始，不要害怕说错话。错了可以改，词忘了可以查，慢慢来就好。每一次开口说话都是你进步的一小步。每天进步一点点，一年以后你会惊讶地发现：原来自己已经可以用一门外语聊很久。记住，学习不是跟别人比快，而是和昨天的自己比好。如果每天你比昨天的自己进步百分之一的能力，一年后你就比去年发展的三十七倍。你只要比昨天进步一点就是成功了。所以加油吧！勇敢说，勇敢学，不要怕失败，不要怕出错，坚持努力练习，坚强面对学习过程中的困难和挑战。",
+            "pinyin": "Nǐ yǒu méiyǒu fāxiàn, hěn duō shìqing kāishǐ de shíhou dōu huì dōu yǒudiǎn hàipà. Hàipà zìjǐ bú gòu hǎo, hàipà biérén xiàohua nǐ, hàipà shībài. Dànshì nǐ zhīdào ma? Zhēnzhèng zǔzhǐ nǐ jìnbù de bú shì shībài, érshì bù gǎn kāishǐ. Xuéxí yì mén yǔyán yě shì yíyàng. Rúguǒ nǐ yìzhí děngdào “zhǔnbèi hǎo le” cái kāikǒu, nà kěnéng nǐ yǒngyuǎn dōu bú huì kāikǒu. Suǒyǐ, cóng jīntiān kāishǐ, bú yào hàipà shuōcuò huà. Cuò le kěyǐ gǎi, cí wàng le kěyǐ chá, mànmàn lái jiù hǎo. Měi yí cì kāikǒu shuōhuà dōu shì nǐ jìnbù de yì xiǎo bù. Měi tiān jìnbù yìdiǎndiǎn, yì nián yǐhòu nǐ huì jīngyà de fāxiàn, yuánlái zìjǐ yǐjīng kěyǐ yòng yì mén wàiyǔ liáo hěn jiǔ. Jìzhù, xuéxí bú shì gēn biérén bǐ kuài, érshì hé zuótiān de zìjǐ bǐ hǎo. Rúguǒ měi tiān nǐ bǐ zuótiān de zìjǐ jìnbù bǎifēnzhī yī de nénglì, yì nián hòu nǐ jiù bǐ qùnián fāzhǎn de sānshíqī bèi. Nǐ zhǐyào bǐ zuótiān jìnbù yìdiǎn jiùshì chénggōng le. Suǒyǐ jiāyóu ba! Yǒnggǎn shuō, yǒnggǎn xué, bú yào pà shībài, bú yào pà chūcuò, jiānchí nǔlì liànxí, jiānqiáng miànduì xuéxí guòchéng zhōng de kùnnán hé tiǎozhàn.",
+            "vi": "Bạn có để ý không, có nhiều việc mà khi mới bắt đầu, ta đều thấy hơi sợ? Sợ mình chưa đủ giỏi, sợ người khác chê cười, sợ thất bại. Nhưng bạn biết không? Điều thực sự cản trở bạn tiến bộ không phải là thất bại mà là việc bạn không dám bắt đầu. Học một ngôn ngữ cũng vậy. Nếu cứ đợi đến khi thấy mình “đã sẵn sàng” mới bắt đầu nói, có lẽ bạn sẽ chẳng bao giờ cất lời. Vì vậy, từ hôm nay, đừng sợ nói sai. Nói sai thì sửa, quên từ thì tra lại, cứ từ từ là được. Mỗi lần bạn cất lời là bạn lại tiến thêm một bước nhỏ. Mỗi ngày tiến bộ một chút, một năm sau bạn sẽ ngạc nhiên nhận ra mình đã có thể trò chuyện rất lâu bằng một ngoại ngữ. Hãy nhớ, học là để xem mình có khá hơn hôm qua không, chứ đâu phải để xem ai học nhanh hơn ai. Nếu mỗi ngày bạn tiến bộ 1% so với hôm trước thì sau một năm, năng lực của bạn sẽ gấp 37 lần so với một năm trước. Chỉ cần bạn tiến bộ hơn hôm qua một chút là đã thành công rồi. Vậy nên, cố lên nhé! Hãy mạnh dạn nói, mạnh dạn học, đừng sợ thất bại, đừng sợ mắc lỗi. Hãy kiên trì luyện tập và vững vàng đối mặt với những khó khăn, thử thách trong quá trình học."
+        }
+    },
+    {
+        "id": "P03",
+        "type": "passage",
+        "level": 5,
+        "topic": "A love story and my opinion",
+        "topicVi": "Câu chuyện tình yêu và suy nghĩ của tôi",
+        "audio": "assets/audio/voices/P03.mp3",
+        "content": {
+            "cn": "“无论以后发生什么样的事情，我对你的感情总是不会变化，就跟我们刚开始相爱的时候一样。宝贝，我保证总是陪在你身边，跟你一起分享生活的快乐和幸福，分担生活的烦恼和辛苦。我们一起客服生活中所有的压力，困难和挑战吧。所以，我希望你会愿意给我一个机会做你的丈夫来照顾你，我们一起互相携手走完余生吧！”女主角听完后，感动地说不出来，她又笑又哭得抱住男的，向他表示接受了他的感情。人们常说，“女孩用耳朵恋爱，男孩用眼睛恋爱”。看完那部电影以后，我觉得这句话完全正确。一般情况下，女生常被男生的花言巧语吸引，而男生常被女生漂亮的容貌和温柔的性格吸引。有时候，这样喜欢的类型会引错误地判断对方真正的性格，结婚后才发现自己的爱人不像自己想的那么完美。所以，在相爱的过程中，一定要明知吧！",
+            "pinyin": "“Wúlùn yǐhòu fāshēng shénme yàng de shìqing, wǒ duì nǐ de gǎnqíng zǒngshì bú huì biànhuà, jiù gēn wǒmen gāng kāishǐ xiāng'ài de shíhou yíyàng. Bǎobèi, wǒ bǎozhèng zǒngshì péi zài nǐ shēnbiān, gēn nǐ yìqǐ fēnxiǎng shēnghuó de kuàilè hé xìngfú, fēndān shēnghuó de fánnǎo hé xīnkǔ. Wǒmen yìqǐ kèfú shēnghuó zhōng suǒyǒu de yālì, kùnnán hé tiǎozhàn ba. Suǒyǐ, wǒ xīwàng nǐ huì yuànyì gěi wǒ yí ge jīhuì zuò nǐ de zhàngfu lái zhàogù nǐ, wǒmen yìqǐ hùxiāng xiéshǒu zǒuwán yúshēng ba!” Nǚ zhǔjué tīngwán hòu, gǎndòng de shuō bu chūlai, tā yòu xiào yòu kū de bàozhù nán de, xiàng tā biǎoshì jiēshòule tā de gǎnqíng. Rénmen cháng shuō, “Nǚhái yòng ěrduo liàn'ài, nánhái yòng yǎnjing liàn'ài”. Kànwán nà bù diànyǐng yǐhòu, wǒ juéde zhè jù huà wánquán zhèngquè. Yìbān qíngkuàng xià, nǚshēng cháng bèi nánshēng de huāyán qiǎoyǔ xīyǐn, ér nánshēng cháng bèi nǚshēng piàoliang de róngmào hé wēnróu de xìnggé xīyǐn. Yǒu shíhou, zhèyàng xǐhuan de lèixíng huì yǐn cuòwù de pànduàn duìfāng zhēnzhèng de xìnggé, jiéhūn hòu cái fāxiàn zìjǐ de àiren bú xiàng zìjǐ xiǎng de nàme wánměi. Suǒyǐ, zài xiāng'ài de guòchéng zhōng, yídìng yào míngzhī ba!",
+            "vi": "“Dù sau này có chuyện gì xảy ra, tình cảm anh dành cho em vẫn sẽ vẹn nguyên như thuở chúng mình mới yêu nhau. Em yêu, anh hứa sẽ luôn ở bên em, cùng em chia sẻ niềm vui, hạnh phúc và cùng em gánh vác những lo toan, vất vả trong cuộc sống. Chúng mình hãy cùng nhau vượt qua mọi áp lực, khó khăn và thử thách trong cuộc sống nhé. Vì thế, anh mong em sẽ cho anh cơ hội được làm chồng em và chăm sóc em, để chúng mình cùng nắm tay nhau đi hết quãng đời còn lại!” Xúc động đến nghẹn lời sau khi nghe anh nói, nữ chính vừa cười vừa khóc, ôm chầm lấy anh để bày tỏ rằng cô đã đón nhận tình cảm của anh. Người ta thường nói “Con gái yêu bằng tai, con trai yêu bằng mắt”. Xem xong bộ phim ấy, tôi thấy câu nói này hoàn toàn đúng. Con gái thường bị cuốn hút bởi những lời đường mật của con trai, còn con trai thường bị thu hút bởi vẻ ngoài xinh đẹp và tính cách dịu dàng của con gái. Đôi khi, vì đối phương đúng mẫu người mình thích, ta dễ đánh giá sai tính cách thật của họ, đến khi kết hôn mới nhận ra người bạn đời không hoàn hảo như mình từng nghĩ. Vì vậy, khi yêu, nhất định phải tỉnh táo nhé!"
+        }
+    },
+    {
+        "id": "P04",
+        "type": "passage",
+        "level": 5,
+        "topic": "Point of view: Success",
+        "topicVi": "Góc nhìn về thành công",
+        "audio": "assets/audio/voices/P04.mp3",
+        "content": {
+            "cn": "在生活中，每个人都希望得到成功，但是要清楚地理解成功的真正意义并不容易。很多人认为成功就是有很多钱，在社会中有很高的地位。然而，在我看来，成功不仅仅在于外面的结果，而且在于每个人的努力过程和成长。失败是我们不想遇到的事情，但是如果没有失败，也就没有真正的成功。正是在每次失败中，人们学会了耐心，也学会了思考自己并改变自己。因此，失败并不可怕，可怕的是失败之后放弃。为了达到成功，我们需要提出清楚的目标，制定详细的计划，并且无论在什么情况下，都要保持积极的态度。我相信，如果我们每天都努力一点，从失败中学习，珍惜自己拥有的东西，那么最后，成功就会自然地到来。真正的成功就是过一种有意义的生活，并且对自己感到幸福，心里感受安静和平安就够了。",
+            "pinyin": "Zài shēnghuó zhōng, měi ge rén dōu xīwàng dédào chénggōng, dànshì yào qīngchu de lǐjiě chénggōng de zhēnzhèng yìyì bìng bù róngyì. Hěn duō rén rènwéi chénggōng jiùshì yǒu hěn duō qián, zài shèhuì zhōng yǒu hěn gāo de dìwèi. Rán'ér, zài wǒ kànlai, chénggōng bùjǐnjǐn zàiyú wàimiàn de jiéguǒ, érqiě zàiyú měi ge rén de nǔlì guòchéng hé chéngzhǎng. Shībài shì wǒmen bù xiǎng yùdào de shìqing, dànshì rúguǒ méiyǒu shībài, yě jiù méiyǒu zhēnzhèng de chénggōng. Zhèng shì zài měi cì shībài zhōng, rénmen xuéhuìle nàixīn, yě xuéhuìle sīkǎo zìjǐ bìng gǎibiàn zìjǐ. Yīncǐ, shībài bìng bù kěpà, kěpà de shì shībài zhīhòu fàngqì. Wèile dádào chénggōng, wǒmen xūyào tíchū qīngchu de mùbiāo, zhìdìng xiángxì de jìhuà, bìngqiě wúlùn zài shénme qíngkuàng xià, dōu yào bǎochí jījí de tàidù. Wǒ xiāngxìn, rúguǒ wǒmen měi tiān dōu nǔlì yìdiǎn, cóng shībài zhōng xuéxí, zhēnxī zìjǐ yōngyǒu de dōngxi, nàme zuìhòu, chénggōng jiù huì zìrán de dàolái. Zhēnzhèng de chénggōng jiùshì guò yì zhǒng yǒu yìyì de shēnghuó, bìngqiě duì zìjǐ gǎndào xìngfú, xīnli gǎnshòu ānjìng hé píng'ān jiù gòu le.",
+            "vi": "Trong cuộc sống, ai cũng mong thành công, nhưng hiểu rõ ý nghĩa thực sự của thành công lại chẳng dễ chút nào. Nhiều người cho rằng thành công là có nhiều tiền và có địa vị cao trong xã hội. Theo tôi, thành công không chỉ nằm ở những kết quả người khác có thể nhìn thấy mà còn ở cả quá trình mỗi người nỗ lực và trưởng thành. Chẳng ai muốn gặp thất bại, nhưng nếu không có thất bại thì cũng chẳng có thành công thực sự. Chính qua mỗi lần thất bại, ta học được cách kiên nhẫn, biết nhìn lại mình và thay đổi bản thân. Vì thế, thất bại chẳng đáng sợ, điều đáng sợ là bỏ cuộc sau khi thất bại. Muốn thành công, chúng ta cần đặt mục tiêu rõ ràng, lập kế hoạch chi tiết và giữ thái độ tích cực trong mọi hoàn cảnh. Tôi tin rằng nếu mỗi ngày chúng ta cố gắng thêm một chút, biết rút kinh nghiệm từ thất bại và trân trọng những gì mình có thì rồi thành công sẽ tự đến. Chỉ cần sống một cuộc đời có ý nghĩa, cảm thấy hạnh phúc với chính mình và thấy lòng thanh thản, bình yên là đã thực sự thành công rồi."
+        }
+    },
+    {
+        "id": "P05",
+        "type": "passage",
+        "level": 5,
+        "topic": "Point of view: Travelling",
+        "topicVi": "Góc nhìn về du lịch",
+        "join": {"cn":[7,10]},
+        "audio": "assets/audio/voices/P05.mp3",
+        "content": {
+            "cn": "在现代的生活中，旅游成为了人们不可缺少的一部分。很多人喜欢去旅游，不仅仅是为了放松自己的心情，而且是为了大开眼界，学习更多新鲜的知识。旅游帮我们暂时离开忙碌的工作和紧张的生活。当站在美丽的自然风景前面，人们往往觉得心里更轻松，忘掉生活中的烦恼和压力。除此以外，旅游也是遇到新朋友的好机会，了解不同地方的文化和习俗。然而，去旅游的目的不只是游玩的。有意义的行程还能帮助我们思考自己，并且学会珍惜生活。当我们去到贫穷的地方或者遇到生活简单的人时，就会更珍惜自己所拥有的一切。 我认为，旅游是另一个学习的方式。它不在书上教给我们，而从经历和感受教给我们。不管是远还是近，国内还是国外，每一篇旅游都给人们带来成长和人生教训。旅游不但使生活更加有意思，而且让精神更加丰富。",
+            "pinyin": "Zài xiàndài de shēnghuó zhōng, lǚyóu chéngwéile rénmen bùkě quēshǎo de yí bùfen. Hěn duō rén xǐhuan qù lǚyóu, bùjǐnjǐn shì wèile fàngsōng zìjǐ de xīnqíng, érqiě shì wèile dà kāi yǎnjiè, xuéxí gèng duō xīnxiān de zhīshi. Lǚyóu bāng wǒmen zànshí líkāi mánglù de gōngzuò hé jǐnzhāng de shēnghuó. Dāng zhàn zài měilì de zìrán fēngjǐng qiánmiàn, rénmen wǎngwǎng juéde xīnli gèng qīngsōng, wàngdiào shēnghuó zhōng de fánnǎo hé yālì. Chú cǐ yǐwài, lǚyóu yě shì yùdào xīn péngyou de hǎo jīhuì, liǎojiě bùtóng dìfang de wénhuà hé xísú. Rán'ér, qù lǚyóu de mùdì bù zhǐshì yóuwán de. Yǒu yìyì de xíngchéng hái néng bāngzhù wǒmen sīkǎo zìjǐ, bìngqiě xuéhuì zhēnxī shēnghuó. Dāng wǒmen qùdào pínqióng de dìfang huòzhě yùdào shēnghuó jiǎndān de rén shí, jiù huì gèng zhēnxī zìjǐ suǒ yōngyǒu de yíqiè. Wǒ rènwéi, lǚyóu shì lìng yí ge xuéxí de fāngshì. Tā bú zài shū shang jiāogěi wǒmen, ér cóng jīnglì hé gǎnshòu jiāogěi wǒmen. Bùguǎn shì yuǎn háishi jìn, guónèi háishi guówài, měi yì piān lǚyóu dōu gěi rénmen dàilái chéngzhǎng hé rénshēng jiàoxùn. Lǚyóu búdàn shǐ shēnghuó gèngjiā yǒu yìsi, érqiě ràng jīngshén gèngjiā fēngfù.",
+            "vi": "Du lịch đã trở thành một phần không thể thiếu trong cuộc sống hiện đại. Nhiều người thích đi du lịch không chỉ để thư giãn mà còn để mở mang tầm mắt và học thêm nhiều điều mới mẻ. Du lịch giúp ta tạm rời xa công việc bận rộn và nhịp sống căng thẳng. Đứng trước cảnh thiên nhiên tươi đẹp, ta thường thấy lòng nhẹ nhõm hơn, quên đi những muộn phiền và áp lực trong cuộc sống. Ngoài ra, du lịch còn là dịp tốt để gặp gỡ những người bạn mới và tìm hiểu văn hóa, phong tục của nhiều vùng miền. Tuy vậy, đi du lịch không chỉ để vui chơi, bởi một chuyến đi ý nghĩa còn giúp ta nhìn lại bản thân và học cách trân trọng cuộc sống. Khi đến những vùng đất nghèo khó hoặc gặp những người có lối sống giản dị, ta càng trân trọng tất cả những gì mình đang có. Theo tôi, du lịch là một cách học khác, qua những gì ta trực tiếp trải nghiệm và cảm nhận chứ không qua sách vở. Dù đi xa hay gần, trong nước hay nước ngoài, mỗi chuyến đi đều giúp ta trưởng thành hơn và cho ta những bài học về cuộc sống. Du lịch vừa khiến cuộc sống thêm thú vị, vừa làm phong phú thêm đời sống tinh thần."
+        }
+    },
+    {
+        "id": "P06",
+        "type": "passage",
+        "level": 5,
+        "topic": "Point of view: Study",
+        "topicVi": "Góc nhìn về việc học",
+        "audio": "assets/audio/voices/P06.mp3",
+        "content": {
+            "cn": "在当今时代，学习不仅仅局限于学校里，而且可以随时随地进行。一个有好学习习惯的人，总是知道怎样合理地使用时间，并且不断完善自己。首先，好的学习习惯从一个清楚的计划开始。每天，我们应该制定详细的目标，比如看多少页书、记住多少生词或者练习某种技能。制定计划能帮助我们远离懒惰，还能提高学习效果。另外，在学习的过程中，我们需要保持积极的态度。当遇到困难的时候，很多人容易感到累或者无聊而放弃了，但是如果坚持下去，结果就会不同。学习的目的不仅仅是为了考试，而是让我们更了解世界和自己的一过程。最后，我们要学会平衡学习和休息。如果学习时间太长而不休息会让大脑很疲劳；如果休息太久，就容易忘记目标。如果我们每天都能保持合理的学习习惯，就会一点一点地进步，最后实现自己想要的梦想。",
+            "pinyin": "Zài dāngjīn shídài, xuéxí bùjǐnjǐn júxiàn yú xuéxiào li, érqiě kěyǐ suíshí suídì jìnxíng. Yí ge yǒu hǎo xuéxí xíguàn de rén, zǒngshì zhīdào zěnyàng hélǐ de shǐyòng shíjiān, bìngqiě búduàn wánshàn zìjǐ. Shǒuxiān, hǎo de xuéxí xíguàn cóng yí ge qīngchu de jìhuà kāishǐ. Měi tiān, wǒmen yīnggāi zhìdìng xiángxì de mùbiāo, bǐrú kàn duōshao yè shū, jìzhù duōshao shēngcí huòzhě liànxí mǒu zhǒng jìnéng. Zhìdìng jìhuà néng bāngzhù wǒmen yuǎnlí lǎnduò, hái néng tígāo xuéxí xiàoguǒ. Lìngwài, zài xuéxí de guòchéng zhōng, wǒmen xūyào bǎochí jījí de tàidù. Dāng yùdào kùnnán de shíhou, hěn duō rén róngyì gǎndào lèi huòzhě wúliáo ér fàngqì le, dànshì rúguǒ jiānchí xiàqu, jiéguǒ jiù huì bùtóng. Xuéxí de mùdì bùjǐnjǐn shì wèile kǎoshì, érshì ràng wǒmen gèng liǎojiě shìjiè hé zìjǐ de yí guòchéng. Zuìhòu, wǒmen yào xuéhuì pínghéng xuéxí hé xiūxi. Rúguǒ xuéxí shíjiān tài cháng ér bù xiūxi huì ràng dànǎo hěn píláo — rúguǒ xiūxi tài jiǔ, jiù róngyì wàngjì mùbiāo. Rúguǒ wǒmen měi tiān dōu néng bǎochí hélǐ de xuéxí xíguàn, jiù huì yìdiǎn yìdiǎn de jìnbù, zuìhòu shíxiàn zìjǐ xiǎng yào de mèngxiǎng.",
+            "vi": "Ngày nay, việc học không chỉ diễn ra ở trường mà còn có thể diễn ra bất cứ lúc nào, ở bất cứ đâu. Người có thói quen học tập tốt luôn biết cách sử dụng thời gian hợp lý và không ngừng hoàn thiện bản thân. Trước hết, thói quen học tập tốt bắt đầu từ một kế hoạch rõ ràng. Mỗi ngày, chúng ta nên đặt ra mục tiêu cụ thể, chẳng hạn như đọc bao nhiêu trang sách, ghi nhớ bao nhiêu từ mới hoặc luyện tập một kỹ năng nào đó. Lập kế hoạch giúp chúng ta tránh được thói lười biếng và học tập hiệu quả hơn. Bên cạnh đó, trong quá trình học, chúng ta cần giữ thái độ tích cực. Khi gặp khó khăn, nhiều người dễ thấy mệt mỏi hoặc chán nản rồi bỏ cuộc, nhưng nếu kiên trì học tiếp thì kết quả sẽ khác. Học không chỉ để thi mà còn là quá trình giúp chúng ta hiểu hơn về thế giới và chính mình. Cuối cùng, chúng ta cần học cách cân bằng giữa học tập và nghỉ ngơi. Học quá lâu mà không nghỉ sẽ khiến đầu óc rất mệt mỏi, còn nghỉ quá lâu lại dễ khiến ta quên mất mục tiêu. Nếu duy trì được thói quen học tập hợp lý mỗi ngày, chúng ta sẽ tiến bộ từng chút một và cuối cùng sẽ thực hiện được ước mơ của mình."
+        }
+    }
+]

@@ -1,6 +1,5 @@
 /**
  * Đọc tiếng Trung: Web Speech API + preset theo 3 giọng.
- * File MP3 trong `voices/` dùng để nghe thử mẫu khi chọn giọng.
  */
 
 /** @type {SpeechSynthesisVoice[]} */
@@ -59,7 +58,6 @@ export function speakChinese(text, voiceId, opts = {}) {
         opts.onEnd?.();
         return;
     }
-    stopVoiceSample();
     const preset = PRESETS[voiceId] || PRESETS.daoMing;
     refreshZhVoices();
     const voices = zhVoicesCache.length ? zhVoicesCache : refreshZhVoices();
@@ -103,76 +101,6 @@ export function stopSpeaking() {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
 
-/** @type {HTMLAudioElement | null} */
-let sampleAudio = null;
-let sampleOptions = null;
-
-/**
- * Phát file mẫu MP3 (nghe thử giọng). Đường dẫn tương đối trang.
- * @param {string} src
- */
-export function playVoiceSample(src, opts = {}) {
-    stopSpeaking();
-    stopVoiceSample();
-    try {
-        const a = new Audio(src);
-        sampleAudio = a;
-        sampleOptions = opts;
-        const active = () => sampleAudio === a;
-        a.addEventListener('playing', () => { if (active()) opts.onStateChange?.('playing'); });
-        a.addEventListener('pause', () => { if (active() && !a.ended) opts.onStateChange?.('paused'); });
-        a.addEventListener('ended', () => { if (active()) stopVoiceSample(); });
-        a.addEventListener('error', () => {
-            if (!active()) return;
-            stopVoiceSample();
-            opts.onError?.();
-        });
-        opts.onStateChange?.('loading');
-        a.play().catch(() => {
-            if (!active()) return;
-            stopVoiceSample();
-            opts.onError?.();
-        });
-    } catch {
-        stopVoiceSample();
-        opts.onError?.();
-    }
-}
-
-export function pauseVoiceSample() {
-    if (!sampleAudio || sampleAudio.ended) return;
-    sampleAudio.pause();
-    sampleOptions?.onStateChange?.('paused');
-}
-
-export async function resumeVoiceSample() {
-    const a = sampleAudio;
-    const opts = sampleOptions;
-    if (!a || a.ended) return;
-    opts?.onStateChange?.('loading');
-    try {
-        // Reuse the same audio element so currentTime is preserved.
-        await a.play();
-    } catch {
-        if (sampleAudio !== a) return;
-        stopVoiceSample();
-        opts?.onError?.();
-    }
-}
-
-export function stopVoiceSample() {
-    const a = sampleAudio;
-    const opts = sampleOptions;
-    // Clear ownership first so delayed events from an old sample are ignored.
-    sampleAudio = null;
-    sampleOptions = null;
-    if (!a) return;
-    a.pause();
-    a.removeAttribute('src');
-    a.load();
-    opts?.onStateChange?.('idle');
-}
-
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.addEventListener('voiceschanged', () => refreshZhVoices());
 }
@@ -182,6 +110,6 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
  * @param {string} type - 'right' hoặc 'wrong'
  */
 export function playEffect(type) {
-    const audio = new Audio(`voices/${type}.mp3`);
+    const audio = new Audio(`assets/audio/effects/${type}.mp3`);
     audio.play().catch(e => console.warn("Audio play blocked:", e));
 }

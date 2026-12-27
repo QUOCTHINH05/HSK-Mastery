@@ -1,0 +1,136 @@
+.readings {
+    --rd-text: #17243c;
+    --rd-muted: #566781;
+    --rd-surface: var(--nav-surface);
+    --rd-edge: #dfe6f0;
+    --rd-accent: #5046ce;
+    --rd-soft: #eeedff;
+    --rd-teal: #0b7366;
+    --rd-mint: #e2f5ef;
+    --rd-shadow: 0 12px 30px -18px #26365f38;
+    color: var(--rd-text);
+    margin: 0 auto;
+    max-width: 1060px;
+}
+html.dark .readings {
+    --rd-text: #eff4ff;
+    --rd-muted: #b0bfd5;
+    --rd-edge: #30405a;
+    --rd-accent: #b9b6ff;
+    --rd-soft: #2a3056;
+    --rd-teal: #7ae2d1;
+    --rd-mint: #153c40;
+    --rd-shadow: 0 12px 30px -16px #03071188;
+    color-scheme: dark;
+}
+.readings :is(button, input, select):focus-visible {outline: 3px solid #818cf8; outline-offset: 3px}
+.readings button:disabled {opacity: .45; cursor: default}
+.rd-title {font-size: clamp(22px, 2.2vw, 29px); font-weight: 750; line-height: 1.35; letter-spacing: -.035em; outline: none}
+.rd-title small {display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--rd-muted)}
+.rd-types, .rd-list {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin-top: 22px}
+.rd-list {grid-template-columns: repeat(auto-fill,minmax(min(266px,100%),1fr)); gap: 16px}
+.rd-type, .rd-card, .rd-message, .rd-dock, .rd-text {
+    border: 1px solid var(--rd-edge);
+    background: var(--rd-surface);
+    border-radius: 21px;
+    box-shadow: var(--rd-shadow);
+}
+.rd-type, .rd-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+    --rd-ink: var(--rd-teal);
+    --rd-wash: var(--rd-mint);
+}
+.rd-type.rd-passage, .rd-passage .rd-card {--rd-ink: var(--rd-accent); --rd-wash: var(--rd-soft)}
+.rd-type img {display: block; width: 100%; aspect-ratio: 2.28; object-fit: cover}
+html.dark .rd-type img {filter: brightness(.81) saturate(.9)}
+.rd-type-info {display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(22px,2.5vw,32px)}
+.rd-meta, .rd-link, .rd-back, .rd-chip, .rd-play, .rd-stop, .rd-controls, .rd-switches, .rd-progress {
+    display: flex; align-items: center; gap: 10px;
+}
+.rd-meta {font-size: 13px; font-weight: 500; color: var(--rd-muted)}
+.rd-level {font-size: 12px; font-weight: 750; padding: 5px 10px; border-radius: 8px; color: var(--rd-ink,var(--rd-accent)); background: var(--rd-wash,var(--rd-soft))}
+.rd-type strong {font-size: clamp(24px,2.3vw,32px); font-weight: 750; letter-spacing: -.04em; margin: 13px 0 6px}
+.rd-desc {font-size: 15px; line-height: 1.75; color: var(--rd-muted); max-width: 40ch; margin-bottom: 26px}
+.rd-link {color: var(--rd-ink,var(--rd-accent)); font-size: 14px; font-weight: 700; margin-top: auto}
+.rd-link i, .rd-card .rd-meta i {transition: transform .2s}
+.rd-back {min-height: 40px; font-weight: 600; margin: -5px 0 14px; font-size: 14px; color: var(--rd-muted)}
+.rd-back:hover {color: var(--rd-accent)}
+.rd-card {padding: 19px 21px; border-radius: 17px; gap: 12px}
+.rd-card .rd-meta i {margin-left: auto; color: var(--rd-ink)}
+.rd-card strong {font-size: 17px; line-height: 1.48; letter-spacing: -.025em; font-weight: 700}
+@media (hover:hover) {
+    .readings :is(.rd-type,.rd-card):hover {transform: translateY(-3px); border-color: var(--rd-ink); box-shadow: 0 20px 35px -18px #33467940}
+    .rd-type:hover .rd-link i, .rd-card:hover .rd-meta i {transform: translateX(5px)}
+}
+.rd-detail {max-width: 900px; margin: auto}
+.readings:has(.rd-detail) {max-width: 900px}
+.rd-detail .rd-title {margin: 10px 0 19px; text-wrap: balance}
+/* The player takes the top bar's place while scrolling through a long text. */
+.app-workspace:has(.rd-detail) .workspace-topbar {position: relative}
+.rd-dock {position: sticky; top: 8px; z-index: 10; padding: 15px 20px; border-radius: 17px; box-shadow: 0 9px 28px -12px #16294e40}
+.rd-controls {min-height: 46px; color: var(--rd-muted); font-size: 13px}
+.rd-play, .rd-stop, .rd-controls select {height: 44px; justify-content: center; font-weight: 650; border-radius: 12px}
+.rd-play {background: #4f46e5; color: white; min-width: 119px; padding: 0 14px}
+.rd-play:hover {background: #4338ca}
+.rd-stop, .rd-controls select {min-width: 44px; background: var(--rd-surface); border: 1px solid var(--rd-edge); color: var(--rd-text)}
+.rd-controls select {cursor: pointer; padding: 0 6px; font-variant-numeric: tabular-nums}
+.rd-progress {flex: 1; min-width: 0; font-variant-numeric: tabular-nums; margin-inline: 7px; font-weight: 600}
+.rd-progress input {display: block; min-width: 0; width: 100%; height: 32px; cursor: pointer; accent-color: var(--rd-accent)}
+.rd-error {font-size: 13px; color: #bc334d; margin-top: 8px}
+html.dark .rd-error {color: #fda4af}
+.rd-fallback {line-height: 1.6}
+.rd-fallback button {margin-left: 4px; text-decoration: underline; text-underline-offset: 3px; color: var(--rd-accent)}
+.rd-switches {margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--rd-edge)}
+.rd-chip {justify-content: center; min-height: 38px; padding: 7px 13px; font-size: 13px; font-weight: 600; border-radius: 10px; background: var(--rd-surface); border: 1px solid var(--rd-edge); color: var(--rd-muted); gap: 7px}
+.rd-chip i {font-size: 12px}
+.rd-chip[aria-pressed="true"] {background: var(--rd-soft); color: var(--rd-accent); border-color: color-mix(in srgb,var(--rd-accent) 28%,transparent)}
+.rd-chip:hover, .rd-stop:hover:not(:disabled) {border-color: var(--rd-accent)}
+.rd-text {padding: 0 clamp(20px,3vw,40px); margin-top: 18px; list-style: none; overflow-wrap: anywhere}
+.rd-text li {display: grid; grid-template-columns: 27px minmax(0,1fr); gap: 18px; padding: 26px 0}
+.rd-text li+li {border-top: 1px solid var(--rd-edge)}
+.rd-text p {margin: 0; white-space: pre-line}
+.rd-text p+p {margin-top: 10px}
+.rd-number {padding-top: 7px; color: var(--rd-muted); font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 650}
+.rd-speaking .rd-number {color: var(--rd-accent); text-decoration: underline 3px; text-underline-offset: 5px}
+.rd-cn {font: 500 clamp(23px,2.1vw,28px)/1.9 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; letter-spacing: .03em; line-break: strict}
+.rd-pinyin {font-size: 17px; line-height: 1.85; color: var(--rd-accent)}
+.rd-vi {font-size: 16px; line-height: 1.85; color: var(--rd-muted)}
+.rd-message {text-align: center; padding: 60px 20px; color: var(--rd-muted); margin-top: 20px}
+.rd-message .rd-link {margin: 12px auto 0}
+.rd-message i {color: var(--rd-accent); font-size: 24px; margin-bottom: 14px}
+@media(max-width: 700px) {
+    .rd-types {grid-template-columns: 1fr; gap: 18px; margin-top: 15px}
+    .rd-type img {aspect-ratio: 3.2; object-position: center 58%}
+    .rd-type-info {padding: 18px 20px}
+    .rd-type strong {font-size: 22px; margin: 8px 0 4px}
+    .rd-desc {font-size: 13px; margin-bottom: 14px; max-width: none}
+    .rd-card {padding: 15px 17px; gap: 9px}
+    .rd-list {gap: 12px; margin-top: 15px}
+    .rd-title small {font-size: 12px; margin-left: 3px}
+    .rd-dock {padding: 10px; top: 4px; margin-inline: -4px}
+    .rd-controls {flex-wrap: wrap; gap: 5px 9px; font-size: 12px}
+    .rd-progress {order: 2; flex-basis: 100%; margin-inline: 2px}
+    .rd-controls select {margin-left: auto}
+    .rd-play {min-width: 111px; padding: 0 10px}
+    .rd-controls:has(.rd-fallback) .rd-play {min-width: 44px}
+    .rd-controls:has(.rd-fallback) .rd-play span {display:none}
+    .rd-fallback {flex: 1; font-size: 11px}
+    .rd-fallback button {margin: 0}
+    .rd-switches {padding-top: 8px; margin-top: 6px; gap: 5px}
+    .rd-switches .rd-chip {flex: 1 0 auto; padding: 7px 4px}
+    .rd-chip {font-size: 12px; gap: 5px; min-height: 40px; padding: 7px 10px}
+    .rd-text {padding: 0 16px; margin-top: 12px; border-radius: 16px}
+    .rd-text li {grid-template-columns: 1fr; gap: 5px; padding: 16px 0}
+    .rd-number {padding-top: 0; font-size: 11px}
+    .rd-cn {font-size: 22px; line-height: 1.8}
+    .rd-pinyin, .rd-vi {font-size: 15px; line-height: 1.75}
+}
+@media(max-width: 370px) {
+    .rd-chip i {display: none}
+}
+@media(max-height: 460px) { .rd-dock {position: static} }
+@media(prefers-reduced-motion: reduce) { .rd-type, .rd-card, .rd-link i, .rd-card .rd-meta i {transition: none} }

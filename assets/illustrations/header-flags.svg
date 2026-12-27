@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 140" fill="none">
+  <defs>
+    <path id="star" d="M0-10 2.245-3.09 9.511-3.09 3.633 1.18 5.878 8.09 0 3.82-5.878 8.09-3.633 1.18-9.511-3.09-2.245-3.09Z"/>
+    <path id="cloth" d="M0 0C42-22 78 21 120 0V80C78 101 42 58 0 80Z"/>
+    <linearGradient id="fold">
+      <stop stop-color="#8f1019" stop-opacity=".26"/>
+      <stop offset=".24" stop-color="#fff1cf" stop-opacity=".15"/>
+      <stop offset=".44" stop-color="#f53529" stop-opacity=".06"/>
+      <stop offset=".73" stop-color="#90061a" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#fff1cf" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="mist">
+      <stop stop-color="#ffa55e" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#ff9354" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#ee5436" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#dfa147" stop-opacity="0"/>
+      <stop offset="1" stop-color="#dfa147" stop-opacity=".84"/>
+    </linearGradient>
+    <g id="wind">
+      <path fill="url(#mist)" d="M0 126C119 11 180 165 341 58V85C165 173 108 45 0 126Z"/>
+      <path fill="url(#mist)" d="M50 111Q141 34 227 101T344 79V106Q290 138 209 105T50 111Z"/>
+      <path stroke="url(#gold)" stroke-width="2" d="M0 95C111 31 193 168 332 76M87 110C195 54 239 161 326 99"/>
+      <g stroke="#d69b44" opacity=".74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M305 62h-97a9 9 0 0 1 2-18q6-15 21-8c17-31 58-11 46 9-7 11-24 3-17-6M173 62h19m43-11h-14m66-5h15"/>
+        <path d="M230 74h43m-73 0h15"/>
+      </g>
+      <g fill="#e3a33e">
+        <path d="M158 34q2 11 11 12-9 1-11 12-2-11-11-12 9-1 11-12M302 16q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9"/>
+        <circle cx="186" cy="31" r="3"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#wind"/>
+  <use href="#wind" transform="translate(900) scale(-1 1)"/>
+  <g transform="translate(322 30)">
+    <use href="#cloth" fill="#ee2726"/>
+    <g fill="#ffde00">
+      <use href="#star" transform="translate(20 14) scale(1.2)"/>
+      <use href="#star" transform="translate(40 3) rotate(-121) scale(.4)"/>
+      <use href="#star" transform="translate(48 13) rotate(-98) scale(.4)"/>
+      <use href="#star" transform="translate(48 25) rotate(-74) scale(.4)"/>
+      <use href="#star" transform="translate(40 31) rotate(-51) scale(.4)"/>
+    </g>
+    <use href="#cloth" fill="url(#fold)"/>
+  </g>
+  <g transform="translate(458 30)">
+    <use href="#cloth" fill="#da251d"/>
+    <use href="#star" fill="#ff0" transform="translate(60 40) scale(2.4)"/>
+    <use href="#cloth" fill="url(#fold)"/>
+  </g>
+</svg>

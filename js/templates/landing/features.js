@@ -1,0 +1,12 @@
+export default `
+<div class="lp-wrap">
+    <div class="lp-section-heading"><div><p class="lp-eyebrow">Gọn gàng, mà đủ đầy</p><h2 id="features-title">Mọi công cụ bạn cần.<br>Trong một góc học tập.</h2></div><p>Tập trung vào việc học với những công cụ gần gũi, dễ dùng và luôn trong tầm tay.</p></div>
+    <div class="lp-feature-grid">
+        <article class="lp-feature"><span class="lp-feature-number" aria-hidden="true">01 / LUYỆN TẬP</span><span class="lp-feature-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><h3>Nhớ từ, theo cách của bạn</h3><p>Chọn cấp HSK, chiều Trung–Việt hoặc Việt–Trung, số từ và kiểu bài. Luyện trắc nghiệm hoặc tự thử sức bằng cách nhập đáp án.</p><a href="app.html#dashboard" class="lp-link">Vào góc học tập<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
+        <article class="lp-feature"><span class="lp-feature-number" aria-hidden="true">02 / TỪ VỰNG</span><span class="lp-feature-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><h3>Tra một từ. Hiểu thêm một chút.</h3><p>Tra chữ Hán, pinyin và nghĩa tiếng Việt theo từng cấp độ. Lưu những từ cần ôn vào Collections để quay lại bất cứ lúc nào.</p><a href="app.html#dictionary" class="lp-link">Khám phá từ điển<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
+        <article class="lp-feature"><span class="lp-feature-number" aria-hidden="true">03 / LẮNG NGHE</span><span class="lp-feature-icon" aria-hidden="true"><i class="fa-solid fa-headphones"></i></span><h3>Để tiếng Trung trở nên quen thuộc</h3><p>Nghe phát âm từ vựng, chọn giọng đọc yêu thích hoặc dán cả đoạn văn để luyện nghe và đọc theo từng câu.</p><a href="app.html#reader" class="lp-link">Mở công cụ đọc<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
+        <article class="lp-feature"><span class="lp-feature-number" aria-hidden="true">04 / KHÁM PHÁ</span><span class="lp-feature-icon" aria-hidden="true"><i class="fa-regular fa-comments"></i></span><h3>Thêm một người bạn đồng hành</h3><p>Đặt câu hỏi với AI Tutor, nhận dạng và dịch văn bản từ ảnh, hoặc tạo bài luyện tập theo cấp độ bằng AI Quiz.</p><a href="app.html#tutor" class="lp-link">Gặp AI Tutor<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
+    </div>
+    <p class="lp-ai-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Các tính năng AI sẵn sàng khi bạn đã kết nối dịch vụ AI của mình trong ứng dụng.</p>
+</div>
+`;

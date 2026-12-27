@@ -1,3 +1,18 @@
+import foundationTemplate from './templates/landing/foundation.js';
+import featuresTemplate from './templates/landing/features.js';
+import levelsTemplate from './templates/landing/levels.js';
+import { stepsTemplate, studyCallToActionTemplate } from './templates/landing/getting-started.js';
+import { siteFooterTemplate } from './templates/site-footer.js';
+
+const features = document.getElementById('features');
+const steps = document.getElementById('how');
+features.insertAdjacentHTML('beforebegin', foundationTemplate);
+features.innerHTML = featuresTemplate;
+document.getElementById('levels').innerHTML = levelsTemplate;
+steps.innerHTML = stepsTemplate;
+steps.insertAdjacentHTML('afterend', studyCallToActionTemplate);
+document.getElementById('main-content').insertAdjacentHTML('afterend', siteFooterTemplate());
+
 const themeButton = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
 const menuButton = document.getElementById('landing-menu-toggle');

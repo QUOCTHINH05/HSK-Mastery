@@ -6,20 +6,14 @@
     <meta name="description" content="HSK Mastery — góc học tiếng Trung dành cho người Việt. Luyện từ vựng HSK 1–5, tra từ, nghe phát âm và ghi nhớ theo cách của bạn.">
     <meta name="theme-color" content="#5146d9">
     <title>HSK Mastery — Tiếng Trung, từng bước vững vàng</title>
-    <script>
-        (() => {
-            let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            try { const saved = localStorage.getItem('hsk_mastery_theme_v1'); if (saved) dark = saved === 'dark'; } catch {}
-            document.documentElement.classList.toggle('dark', dark);
-        })();
-    </script>
+    <script src="js/ui/theme-init.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/landing.css?v=20261204-5">
     <link rel="stylesheet" href="css/footer.css?v=20261204-5">
-    <script src="js/landing.js?v=20261204-5" defer></script>
+    <script type="module" src="js/landing.js?v=20261208-1"></script>
 </head>
 <body class="lp-site">
     <a class="lp-skip" href="#main-content">Đến nội dung chính</a>
@@ -41,7 +35,7 @@
         <section class="lp-hero" aria-labelledby="hero-title">
             <div class="lp-wrap lp-hero-grid">
                 <div>
-                    <p class="lp-eyebrow">Dành riêng cho người học Việt</p>
+                    <p class="lp-eyebrow">Dành riêng cho học từ vựng</p>
                     <h1 id="hero-title">Tiếng Trung,<br>từng bước<br><span>vững vàng.</span></h1>
                     <p class="lp-hero-description">Từ một từ mới đến những câu chuyện dài hơn. Cùng HSK Mastery học, luyện tập và ghi nhớ từ vựng HSK 1–5 theo nhịp của bạn.</p>
                     <div class="lp-hero-actions"><a href="app.html" class="lp-button">Bắt đầu học<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#features" class="lp-button lp-button-outline">Khám phá trải nghiệm</a></div>
@@ -60,70 +54,9 @@
             </div>
         </section>
 
-        <div class="lp-foundation"><div class="lp-wrap lp-foundation-grid">
-            <div class="lp-fact"><strong>05</strong><div><span>Cấp độ HSK</span><small>Từ nền tảng đến mở rộng</small></div></div>
-            <div class="lp-fact"><strong>02</strong><div><span>Chiều luyện tập</span><small>Trung–Việt &amp; Việt–Trung</small></div></div>
-            <div class="lp-fact"><strong>01</strong><div><span>Không gian học tập</span><small>Dành cho người học Việt</small></div></div>
-        </div></div>
-
-        <section id="features" class="lp-section" aria-labelledby="features-title">
-            <div class="lp-wrap">
-                <div class="lp-section-heading"><div><p class="lp-eyebrow">Gọn gàng, mà đủ đầy</p><h2 id="features-title">Mọi công cụ bạn cần.<br>Trong một góc học tập.</h2></div><p>Tập trung vào việc học với những công cụ gần gũi, dễ dùng và luôn trong tầm tay.</p></div>
-                <div class="lp-feature-grid">
-                    <article class="lp-feature"><span class="lp-feature-number" aria-hidden="true">01 / LUYỆN TẬP</span><span class="lp-feature-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><h3>Nhớ từ, theo cách của bạn</h3><p>Chọn cấp HSK, chiều Trung–Việt hoặc Việt–Trung, số từ và kiểu bài. Luyện trắc nghiệm hoặc tự thử sức bằng cách nhập đáp án.</p><a href="app.html#dashboard" class="lp-link">Vào góc học tập<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
-                    <article class="lp-feature"><span class="lp-feature-number" aria-hidden="true">02 / TỪ VỰNG</span><span class="lp-feature-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><h3>Tra một từ. Hiểu thêm một chút.</h3><p>Tra chữ Hán, pinyin và nghĩa tiếng Việt theo từng cấp độ. Lưu những từ cần ôn vào Collections để quay lại bất cứ lúc nào.</p><a href="app.html#dictionary" class="lp-link">Khám phá từ điển<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
-                    <article class="lp-feature"><span class="lp-feature-number" aria-hidden="true">03 / LẮNG NGHE</span><span class="lp-feature-icon" aria-hidden="true"><i class="fa-solid fa-headphones"></i></span><h3>Để tiếng Trung trở nên quen thuộc</h3><p>Nghe phát âm từ vựng, chọn giọng đọc yêu thích hoặc dán cả đoạn văn để luyện nghe và đọc theo từng câu.</p><a href="app.html#reader" class="lp-link">Mở công cụ đọc<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
-                    <article class="lp-feature"><span class="lp-feature-number" aria-hidden="true">04 / KHÁM PHÁ</span><span class="lp-feature-icon" aria-hidden="true"><i class="fa-regular fa-comments"></i></span><h3>Thêm một người bạn đồng hành</h3><p>Đặt câu hỏi với AI Tutor, nhận dạng và dịch văn bản từ ảnh, hoặc tạo bài luyện tập theo cấp độ bằng AI Quiz.</p><a href="app.html#tutor" class="lp-link">Gặp AI Tutor<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
-                </div>
-                <p class="lp-ai-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Các tính năng AI sẵn sàng khi bạn đã kết nối dịch vụ AI của mình trong ứng dụng.</p>
-            </div>
-        </section>
-
-        <section id="levels" class="lp-section lp-levels-section" aria-labelledby="levels-title">
-            <div class="lp-wrap"><div class="lp-section-heading"><div><p class="lp-eyebrow">Chọn điểm bắt đầu</p><h2 id="levels-title">Mỗi cấp độ, một bước tiến.</h2></div><p>Bắt đầu từ nền tảng hoặc tiếp tục mở rộng vốn từ. Bạn luôn có thể đổi cấp độ trong buổi học.</p></div>
-                <div class="lp-level-grid">
-                    <a href="app.html?level=1#dashboard" class="lp-level-card"><small>CHƯƠNG 01</small><strong>HSK 1</strong><span>Bắt đầu hành trình</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a href="app.html?level=2#dashboard" class="lp-level-card"><small>CHƯƠNG 02</small><strong>HSK 2</strong><span>Thêm chút tự tin</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a href="app.html?level=3#dashboard" class="lp-level-card"><small>CHƯƠNG 03</small><strong>HSK 3</strong><span>Kết nối những ý tưởng</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a href="app.html?level=4#dashboard" class="lp-level-card"><small>CHƯƠNG 04</small><strong>HSK 4</strong><span>Mở rộng góc nhìn</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    <a href="app.html?level=5#dashboard" class="lp-level-card"><small>CHƯƠNG 05</small><strong>HSK 5</strong><span>Vận dụng linh hoạt</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </div>
-            </div>
-        </section>
-
-        <section id="how" class="lp-section" aria-labelledby="how-title"><div class="lp-wrap lp-steps-layout">
-            <div class="lp-steps-heading"><p class="lp-eyebrow">Thật dễ để bắt đầu</p><h2 id="how-title">Dành một chút thời gian.<br>Tạo một thói quen tốt.</h2><p>Một buổi học vừa sức giúp bạn quay lại dễ dàng hơn vào ngày mai.</p></div>
-            <div class="lp-steps">
-                <div class="lp-step"><span aria-hidden="true">01</span><div><h3>Chọn buổi học của bạn</h3><p>Mở ứng dụng, chọn cấp HSK cùng kiểu bài và số từ muốn luyện.</p></div></div>
-                <div class="lp-step"><span aria-hidden="true">02</span><div><h3>Luyện tập và lắng nghe</h3><p>Thử sức với từng câu hỏi, nghe phát âm và xem lại những từ chưa chắc chắn.</p></div></div>
-                <div class="lp-step"><span aria-hidden="true">03</span><div><h3>Giữ lại điều cần nhớ</h3><p>Thêm từ vào Collections. Lần tiếp theo, bắt đầu từ chính những từ bạn muốn ghi nhớ.</p></div></div>
-            </div>
-        </div></section>
-
-        <section class="lp-cta" aria-labelledby="cta-title"><div class="lp-wrap"><div class="lp-cta-box"><div><h2 id="cta-title">Một chút mỗi ngày.<br>Một bước gần hơn.</h2><p>Buổi học tiếp theo của bạn bắt đầu từ đây.</p></div><a href="app.html" class="lp-button">Mở góc học tập<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div></section>
+        <section id="features" class="lp-section" aria-labelledby="features-title"></section>
+        <section id="levels" class="lp-section lp-levels-section" aria-labelledby="levels-title"></section>
+        <section id="how" class="lp-section" aria-labelledby="how-title"></section>
     </main>
-
-    <footer class="site-footer" aria-label="Thông tin HSK Mastery">
-        <div class="site-footer-inner">
-            <div class="site-footer-grid">
-                <div class="site-footer-about"><a href="index.html" class="site-footer-brand"><span class="site-footer-brand-icon" aria-hidden="true"><i class="fa-solid fa-dragon"></i></span>HSK Mastery.</a><p class="site-footer-description">Góc học tiếng Trung dành cho người Việt.<br>Học từng chút, vững vàng mỗi ngày.</p></div>
-                <div><h2>Khám phá &amp; học tập</h2><nav class="site-footer-links" aria-label="Liên kết tính năng">
-                    <a href="app.html#dashboard" data-app-view="dashboard">Góc học tập</a>
-                    <a href="app.html#dictionary" data-app-view="dictionary">Từ điển HSK</a>
-                    <a href="app.html#notebook" data-app-view="notebook">Collections</a>
-                    <a href="app.html#reader" data-app-view="reader">Đọc văn bản</a>
-                    <a href="app.html#tutor" data-app-view="tutor">AI Tutor</a>
-                    <a href="app.html#scan" data-app-view="scan">Scan &amp; Translate</a>
-                    <a href="app.html#ai-quiz" data-app-view="ai-quiz">AI Quiz</a>
-                    <a href="app.html#voice" data-app-view="voice">Giọng đọc</a>
-                </nav></div>
-                <div class="site-footer-contact"><h2>Kết nối với chúng tôi</h2><a class="site-footer-email" href="mailto:hskmasterysupport@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>hskmasterysupport@gmail.com</span></a>
-                    <div class="site-footer-socials"><a href="#" data-social-placeholder aria-label="Facebook HSK Mastery — liên kết minh họa" title="Facebook — sắp cập nhật"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</a><a href="#" data-social-placeholder aria-label="TikTok HSK Mastery — liên kết minh họa" title="TikTok — sắp cập nhật"><i class="fa-brands fa-tiktok" aria-hidden="true"></i>TikTok</a></div>
-                </div>
-            </div>
-            <div class="site-footer-bottom"><p>© 2026 HSK Mastery. Cùng bạn trên hành trình học tiếng Trung.</p><p>Thông tin liên hệ minh họa.</p></div>
-        </div>
-    </footer>
-
 </body>
 </html>

@@ -17,6 +17,7 @@ import { createThemeController } from './ui/theme.js';
 import { createNavigationController } from './ui/navigation.js';
 import { createSidebarController, navigationGroups } from './ui/sidebar.js?v=20261204-2';
 import { createQuizSessionController } from './quiz-session.js?v=20261204-3';
+import studyPageTemplate from './templates/study-page.js';
 
 const HSK_LEVELS = [1, 2, 3, 4, 5];
 const PINYIN_KEY = 'hsk_mastery_show_pinyin_v1';
@@ -28,6 +29,7 @@ function toggleShowPinyin() {
 }
 
 createApp({
+    template: studyPageTemplate,
     setup() {
         const loading = ref(true);
         const loadError = ref('');

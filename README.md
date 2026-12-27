@@ -204,8 +204,10 @@ Nếu backend khóa hàng đợi sau một inference bị timeout hoặc mất k
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| [index.html](index.html) | Landing page |
-| [app.html](app.html) | Giao diện học tập và các màn hình AI |
+| [index.html](index.html), [app.html](app.html) | Điểm vào của trang giới thiệu và trang học |
+| [js/templates/landing/](js/templates/landing/) | Các phần giới thiệu tính năng, cấp độ HSK và hướng dẫn bắt đầu |
+| [js/templates/study-page.js](js/templates/study-page.js), [js/templates/study/](js/templates/study/) | Khung trang học và mẫu Vue theo từng màn hình |
+| [js/templates/site-footer.js](js/templates/site-footer.js) | Mẫu chân trang dùng chung cho hai trang |
 | [css/](css/) | Giao diện landing, sidebar, bài học, AI và footer |
 | [js/app.js](js/app.js) | Khởi tạo Vue và kết nối các controller |
 | [js/config.js](js/config.js) | Cấp/chế độ học, giọng đọc và cấu hình frontend AI |

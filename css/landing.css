@@ -335,11 +335,13 @@ html:not(.dark)[data-palette="1"] .lp-fact small { opacity: 1 }
     font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
     position: absolute;
     z-index: -1;
-    font-size: 300px;
+    font-size: clamp(104px, 13vw, 156px);
     line-height: 1;
-    right: 24%;
-    top: -42px;
-    opacity: .055;
+    right: max(245px, 30%);
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .085;
+    pointer-events: none;
 }
 .lp-cta h2 { font-size: 32px; line-height: 1.4; font-weight: 600; letter-spacing: -1px }
 .lp-cta p { font-size: 14px; line-height: 1.8; opacity: .8; margin-top: 12px }
@@ -403,6 +405,8 @@ html.dark .lp-cta .lp-button:hover { background: white }
     .lp-feature h3 { font-size: 19px }
     .lp-level-grid { gap: 10px }
     .lp-level-card > span { font-size: 11px }
+    .lp-cta-box { padding-inline: 30px }
+    .lp-cta h2 { font-size: 28px }
 }
 @media (max-width: 760px) {
     .lp-wrap { width: min(100% - 40px, 565px) }
@@ -439,7 +443,13 @@ html.dark .lp-cta .lp-button:hover { background: white }
     .lp-cta { padding-bottom: 45px }
     .lp-cta-box { padding: 28px; align-items: flex-start; flex-direction: column; gap: 22px }
     .lp-cta h2 { font-size: 26px }
-    .lp-cta-box::after { right: 5px; top: 0 }
+    .lp-cta-box::after {
+        font-size: clamp(48px, 100vw - 300px, 86px);
+        top: auto;
+        right: 6%;
+        bottom: 54px;
+        transform: translateY(50%);
+    }
 }
 @media (max-width: 520px) {
     .lp-header-actions .lp-button-small i, .lp-word-card i { display: none }
@@ -476,6 +486,7 @@ html.dark .lp-cta .lp-button:hover { background: white }
 }
 @media (max-width: 365px) {
     html:not(.dark) .lp-header-actions .lp-button-small { display: none }
+    .lp-cta-box { padding-inline: 19px }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto }

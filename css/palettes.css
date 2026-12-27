@@ -39,6 +39,7 @@
 :root:not(.dark)[data-palette="1"] {
     --ink: #193555;
     --link: #26588c;
+    --muted: color-mix(in srgb, var(--ink) 78%, var(--paper));
     --mark: var(--base);
     --on-mark: var(--ink);
     --tint: color-mix(in srgb, var(--base) 30%, var(--paper));

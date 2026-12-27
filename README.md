@@ -14,8 +14,8 @@ Frontend chạy trực tiếp trên trình duyệt, không cần bước build. 
 | **Góc học tập** | Chọn cấp HSK, chiều **Trung → Việt / Việt → Trung**, số từ **10 / 20 / 50 / 100** và kiểu bài **trắc nghiệm / thử thách nhập đáp án**. |
 | **Từ điển HSK** | Tra chữ Trung hoặc nghĩa Việt (có/không dấu) trên HSK 1–5; tự mở đúng cấp/tab và làm nổi bật kết quả. Bộ chọn tab gọn, có nút trước/sau và ôn tab hiện tại. |
 | **Collections** | Lưu từ cần ôn theo cấp HSK và luyện tập lại từ danh sách cá nhân. |
-| **Đọc văn bản** | Nhập đoạn tiếng Trung để nghe đọc; có thể dừng phát. |
-| **Giọng đọc** | Chọn cấu hình giọng đọc, nghe mẫu MP3, tạm dừng, tiếp tục hoặc dừng mẫu đang phát. |
+| **Đọc văn bản** | Nhập đoạn tiếng Trung, chọn giọng của thiết bị và nghe đọc. |
+| **Bài đọc** | Chọn bài học hoặc đoạn văn dài, nghe MP3 và bật tắt riêng chữ Hán, Pinyin, bản dịch tiếng Việt. |
 | **Kỷ lục** | Theo dõi thành tích luyện tập được lưu trên trình duyệt. |
 | **AI Tutor** | Hỏi đáp theo cấp HSK, luyện hội thoại, nhận gợi ý; trả lời dạng streaming, hỗ trợ dừng và thử lại. |
 | **Scan & Translate** | Tải ảnh hoặc chụp ảnh, OCR chữ Trung, kiểm tra/chỉnh sửa văn bản rồi dịch sang tiếng Việt. |
@@ -38,7 +38,7 @@ Giao diện sử dụng **Be Vietnam Pro**, hỗ trợ sáng/tối và màn hìn
 | Giao diện | Tailwind CSS cho trang học, CSS tùy chỉnh, Font Awesome, Be Vietnam Pro |
 | Dữ liệu từ vựng | CSV, Papa Parse |
 | Lưu trữ cá nhân | localStorage của trình duyệt |
-| Âm thanh | Web Speech API cho từ/văn bản, HTML Audio cho các mẫu MP3 |
+| Âm thanh | Web Speech API cho từ và văn bản, HTML Audio cho bản thu và hiệu ứng MP3 |
 | Backend AI | Python, FastAPI, Pydantic, HTTPX, Pillow |
 | Chạy mô hình | Ollama: `qwen3:4b-instruct` và `qwen3-vl:2b-instruct` |
 
@@ -176,7 +176,15 @@ Cùng một từ có thể xuất hiện ở nhiều cấp HSK với các ID ri�
 
 Xóa dữ liệu trình duyệt có thể làm mất dữ liệu cá nhân đã lưu. Các địa chỉ `localhost`, `127.0.0.1` và các cổng khác nhau có vùng lưu trữ riêng.
 
-Các file MP3 dùng để nghe thử. Giọng đọc từ/câu thực tế do Web Speech API và giọng tiếng Trung có trên thiết bị cung cấp, nên có thể khác với mẫu.
+### Thêm bài đọc
+
+Mở [Bài đọc](app.html#readings) để chọn chủ đề. Khi nghe bản thu, bạn có thể tạm dừng, phát tiếp, tua, đổi tốc độ hoặc dừng để về đầu bài. Tắt cả ba phần văn bản để chỉ nghe. Nếu chưa tải được MP3, bạn vẫn có thể đọc bài và dùng giọng tiếng Trung của thiết bị nếu trình duyệt hỗ trợ.
+
+Thêm một đối tượng vào [data/readings.json](data/readings.json) với `id` duy nhất, `type` (`lesson` hoặc `passage`), `level`, `topic`, `topicVi`, `audio` và `content`. Giữ chủ đề gốc trong `topic`. Thẻ bài đọc ưu tiên tiêu đề tiếng Việt trong `topicVi`.
+
+- Đặt bản thu tại `assets/audio/voices/<id>.mp3` và ghi đúng đường dẫn tương đối trong `audio`. Giữ nguyên chữ hoa, chữ thường và các số 0 trong ID. Trình phát tải bản thu từ đường dẫn này khi mở bài.
+- Các trường `content.cn`, `content.pinyin` và `content.vi` chứa toàn văn. Ứng dụng ghép câu theo thứ tự. Nếu bản dịch chia câu khác bản gốc, dùng trường tùy chọn `join` ở cấp bài đọc. Ví dụ, `"join": {"vi":[4,5]}` nối câu tiếng Việt thứ 4 và 5 vào câu thứ 3. `join.cn` áp dụng cho cả chữ Hán và Pinyin trừ khi có `join.pinyin` riêng.
+- Hiệu ứng trả lời đúng và sai dùng `assets/audio/effects/right.mp3` và `assets/audio/effects/wrong.mp3`.
 
 ## Kiểm tra hoạt động
 
@@ -219,7 +227,10 @@ Nếu backend khóa hàng đợi sau một inference bị timeout hoặc mất k
 | [js/tutor/](js/tutor/) | Trạng thái Tutor, OCR/dịch và AI Quiz |
 | [js/ui/](js/ui/) | Điều hướng, sidebar, theme và thông báo |
 | [data/vocabulary.csv](data/vocabulary.csv) | Từ vựng HSK 1–5 |
-| [voices/](voices/) | Mẫu giọng đọc và âm thanh |
+| [data/readings.json](data/readings.json) | Chủ đề, cấp độ, nội dung và đường dẫn bản thu |
+| [js/readings/](js/readings/) | Thư viện bài đọc, ghép đoạn và trình phát |
+| [assets/audio/](assets/audio/) | Bản thu bài đọc và hiệu ứng đúng, sai |
+| [assets/illustrations/](assets/illustrations/) | Tranh minh họa cho các loại bài đọc |
 | [backend/app/](backend/app/) | API, schema, provider Ollama, xử lý ảnh, bài tập và hàng đợi |
 | [backend/scripts/](backend/scripts/) | Script chạy frontend server cục bộ |
 

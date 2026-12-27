@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#15305a"/><stop offset=".54" stop-color="#4867a3"/><stop offset="1" stop-color="#ffad88"/></linearGradient>
+    <linearGradient id="canal" x2="0" y2="1"><stop stop-color="#ffb678"/><stop offset=".4" stop-color="#c16c89"/><stop offset="1" stop-color="#3c4b8b"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#ffce6b"/><stop offset="1" stop-color="#ff704b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="paper" x2=".1" y2="1"><stop stop-color="#f64b40"/><stop offset=".6" stop-color="#ff8946"/><stop offset="1" stop-color="#ffdc77"/></linearGradient>
+    <g id="lantern">
+      <circle r="47" fill="url(#light)" opacity=".5"/>
+      <rect x="-15" y="-19" width="30" height="38" rx="12" fill="url(#paper)"/>
+      <path stroke="#d83e36" stroke-width="1.5" d="M-5-17q-7 18 0 34M5-17q7 18 0 34"/>
+      <path stroke="#ffcf6e" stroke-width="3" d="M-8-18H8M-8 18H8M0 20v12"/>
+    </g>
+    <g id="float">
+      <circle r="34" fill="url(#light)" opacity=".65"/>
+      <path fill="url(#paper)" d="M-11-11Q0-16 11-11L7 10Q0 13-7 10Z"/>
+      <path fill="#fff6ab" d="M-6 9Q0 5 6 9Q0 13-6 9Z"/>
+    </g>
+    <g id="home">
+      <path fill="#693c5a" d="M-34 0h68v51h-68z"/>
+      <path fill="#ffc173" d="M-29 7h10v19h-10zM-14 7h11v19h-11zM3 7h11v19H3zM19 7h10v19H19z"/>
+      <path stroke="#bd5549" stroke-width="3" d="M-32 14h64"/>
+      <path fill="#172d50" d="M-48-10Q-30-3-18-23h36Q30-3 48-10L36 3h-72Z"/>
+      <path stroke="#fe9660" stroke-width="2.4" d="M-47-9q24 6 47-15Q23-3 47-9"/>
+      <path fill="#272953" d="M-41 31h82v6h-82z"/>
+    </g>
+    <path id="spark" fill="#ffe2a9" d="M0-6 1-1 6 0 1 1 0 6-1 1-6 0-1-1Z"/>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h640v199H0Z"/>
+  <circle cx="256" cy="88" r="60" fill="#ffe6b0" opacity=".1"/><circle cx="256" cy="88" r="39" fill="#fff3cb"/>
+  <path stroke="#ffdeb2" stroke-width="3.5" stroke-linecap="round" opacity=".75" d="M148 98h86m-43-8h32m46-11h67m-22-9h36M406 104h90"/>
+  <use href="#spark" x="201" y="49"/><use href="#spark" x="346" y="110"/><use href="#spark" x="517" y="75"/>
+  <path stroke="#ffe0a8" stroke-linecap="round" stroke-width="3" d="M136 92h.1M186 71h.1M202 117h.1M238 31h.1M296 43h.1M321 98h.1M358 29h.1M449 61h.1M484 43h.1M519 101h.1M566 77h.1"/>
+  <path fill="#53558a" d="M0 96q39-42 115 21 46-40 105 29l36-23 41 28 41-16q41-46 67-26t47 12q89-78 188-28v109H0Z"/>
+  <path fill="#323d70" d="M0 108q83-34 135 24t172 39q87-42 150-30 48-4 78-36t105-9v111H0Z"/>
+  <path fill="url(#canal)" d="M0 188h640v92H0z"/>
+  <g transform="translate(0 5)">
+    <use href="#home" transform="translate(115 153) scale(.74)"/>
+    <use href="#home" transform="translate(167 159) scale(.62)"/>
+    <use href="#home" transform="translate(471 152) scale(.75)"/>
+    <use href="#home" x="533" y="144"/>
+    <use href="#home" transform="translate(55 132) scale(1.4)"/>
+    <use href="#home" transform="translate(599 122) scale(1.36)"/>
+    <use href="#home" transform="translate(599 78) scale(1.12)"/>
+  </g>
+  <path fill="#202750" d="M0 174l179 11q124-108 268 0l193-16v45l-263-18q-54-110-122 0L0 210Z"/>
+  <path stroke="#f69c65" stroke-width="4" d="M162 187q151-133 301 0M196 158v13m32-34v14m39-30v13m45-18v12m45-8v14m39 0v15m34 8v12"/>
+  <path fill="#292f64" opacity=".7" d="M0 211l255-15q67 103 122 0l263 18v66H0Z"/>
+  <path stroke="#ffb278" stroke-linecap="round" stroke-width="3.5" d="M167 210h39m-66 7h64m-46 8h27m-71 8h60m-12 10h48m64-49h54m-28 8h54m-50 10h27m-16 9h54m21 38h45m-18-15h60m-32-20h27m-23-8h63m-18 18h50"/>
+  <path fill="#101e41" d="M0 157q80 35 150 47l-65 9 155 67H0ZM640 178l-163 28 54 10q-38 34-178 64h287Z"/>
+  <path stroke="#152340" stroke-width="4" d="M-8 2Q126 96 191-10M55 37v38m75-31v18M473-8q81 62 178 33m-82 12v30m-50-45v12"/>
+  <use href="#lantern" transform="translate(55 86) scale(1.65)"/><use href="#lantern" x="130" y="71"/>
+  <use href="#lantern" transform="translate(569 75) scale(1.3)"/><use href="#lantern" transform="translate(519 46) scale(.8)"/>
+  <use href="#float" x="404" y="53"/><use href="#float" transform="translate(379 90) scale(.6)"/><use href="#float" transform="translate(457 79) scale(.55)"/>
+</svg>

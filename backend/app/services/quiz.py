@@ -18,29 +18,24 @@ def normalized(text):
 
 
 def load_vocabulary(root=DATA_ROOT):
-    """Use the same column layout and HSK1/2 split as the frontend CSV loader."""
+    """Use the first entry per level and hanzi, matching the study dictionary."""
     levels = {level: {} for level in range(1, 6)}
-    for suffix, level in [("HSK1+2.csv", 1), ("HSK3.csv", 3), ("HSK4.csv", 4), ("HSK5.csv", 5)]:
-        matches = sorted(root.glob(f"*{suffix}"))
-        if len(matches) != 1:
-            raise ValueError("Vocabulary file missing or ambiguous")
-        with matches[0].open(encoding="utf-8-sig", newline="") as source:
-            rows = csv.reader(source)
-            next(rows, None)
-            for row in rows:
-                if len(row) < 7 or not all(row[i].strip() for i in (1, 2, 5)):
-                    continue
-                actual_level = level
-                if level == 1:
-                    try:
-                        actual_level = 1 if int(row[0]) <= 150 else 2
-                    except ValueError:
-                        continue
-                word = row[1].strip()
-                levels[actual_level].setdefault(word, VocabularyWord(
-                    word=word, pinyin=row[2].strip(), meaning=row[5].strip(),
-                    english=row[6].strip() or row[5].strip(), level=actual_level,
-                ))
+    with (root / "vocabulary.csv").open(encoding="utf-8-sig", newline="") as source:
+        rows = csv.DictReader(source)
+        required = {"id", "hanzi", "pinyin", "meaning_vi", "level"}
+        if not required.issubset(rows.fieldnames or []):
+            raise ValueError("Missing vocabulary columns")
+        for row in rows:
+            if not all((row[key] or "").strip() for key in required):
+                continue
+            level = int(row["level"])
+            word = row["hanzi"].strip()
+            if level not in levels or int(row["id"]) < 1 or word in levels[level]:
+                continue
+            levels[level][word] = VocabularyWord(
+                word=word, pinyin=row["pinyin"].strip(), meaning=row["meaning_vi"].strip(),
+                english="", level=level,
+            )
     return levels
 
 

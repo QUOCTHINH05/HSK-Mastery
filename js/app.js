@@ -4,7 +4,7 @@ import { NB_KEY, quizModes, wordCountOptions, voiceOptions, VOICE_KEY, AI_CONFIG
 import { createApiClient } from './api/client.js?v=20261204-1';
 import { createTutorController, countCharacters } from './tutor/state.js?v=20261130-2';
 import { createLearningController } from './tutor/learning.js?v=20261204-1';
-import { loadDictionary } from './data-loader.js';
+import { loadDictionary } from './data-loader.js?v=20261227-1';
 import { speakChinese, stopSpeaking, playVoiceSample, pauseVoiceSample, resumeVoiceSample, stopVoiceSample, refreshZhVoices, playEffect } from './speech.js?v=20261204-4';
 import { loadRecords, getBestRecord as readBestRecord, saveRecordIfBetter as writeRecordIfBetter } from './records.js';
 import { loadCollections, saveCollections, addCollectionWord } from './collections.js';

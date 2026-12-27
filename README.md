@@ -160,7 +160,11 @@ Xem request/response cụ thể trong Swagger khi backend đang chạy.
 
 ## Dữ liệu và lưu trữ
 
-Từ vựng được nạp từ các file trong [data/](data/), gồm chữ Hán, pinyin, từ loại và nghĩa. Giao diện học tập dùng **nghĩa tiếng Việt**. Một số tên file vẫn chứa `HSK1-4` vì cách đặt tên trước đây; phạm vi ứng dụng hiện tại là **HSK 1–5**. Cấp độ và nội dung phản ánh bộ CSV của dự án, không phải cam kết bao phủ đầy đủ một chuẩn HSK mới nhất.
+Giao diện và AI Quiz cùng đọc [data/vocabulary.csv](data/vocabulary.csv) (UTF-8). Mỗi dòng có 7 cột `id`, `hanzi`, `pinyin`, `part_of_speech`, `sino_vietnamese`, `meaning_vi` và `level`. Mỗi bản ghi có một `id` riêng, giữ nguyên khi sắp xếp lại file. Cột `level` xác định cấp HSK 1–5 theo bộ dữ liệu của dự án.
+
+Trong mỗi cấp HSK, mỗi chữ Hán hoặc cụm từ chỉ có một bản ghi. Nếu có nhiều từ loại, ghi các từ loại cách nhau bằng dấu phẩy và các nhóm nghĩa tương ứng theo cùng thứ tự, cách nhau bằng dấu chấm phẩy. Ví dụ, `表演` có từ loại `Danh từ, Động từ` và nghĩa `buổi diễn, màn trình diễn; biểu diễn, trình diễn`.
+
+Cùng một từ có thể xuất hiện ở nhiều cấp HSK với các ID riêng. Khi gộp các bản ghi trùng, giữ ID của bản ghi được chọn và không đánh lại số để lấp khoảng trống.
 
 | Loại dữ liệu | Cách lưu hiện tại |
 | --- | --- |
@@ -214,7 +218,7 @@ Nếu backend khóa hàng đợi sau một inference bị timeout hoặc mất k
 | [js/api/](js/api/) | HTTP client và xử lý SSE |
 | [js/tutor/](js/tutor/) | Trạng thái Tutor, OCR/dịch và AI Quiz |
 | [js/ui/](js/ui/) | Điều hướng, sidebar, theme và thông báo |
-| [data/](data/) | Dữ liệu từ vựng CSV |
+| [data/vocabulary.csv](data/vocabulary.csv) | Từ vựng HSK 1–5 |
 | [voices/](voices/) | Mẫu giọng đọc và âm thanh |
 | [backend/app/](backend/app/) | API, schema, provider Ollama, xử lý ảnh, bài tập và hàng đợi |
 | [backend/scripts/](backend/scripts/) | Script chạy frontend server cục bộ |

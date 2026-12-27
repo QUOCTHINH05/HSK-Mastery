@@ -23,6 +23,7 @@ export default `
             <div class="workspace-title"><div class="workspace-breadcrumb"><span>HSK Mastery</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span>{{ pageInfo.group }}</span></div>
                 <h1>{{ pageInfo.label }}</h1><p>{{ pageInfo.description }}</p></div>
             <span class="workspace-level"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>HSK 1–5</span>
+            <details id="palette-picker" class="palette-picker"></details>
         </header>
 
         <div id="workspace-content" tabindex="-1" class="workspace-content flex-1 max-w-6xl w-full mx-auto px-4">

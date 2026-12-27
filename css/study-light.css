@@ -1,0 +1,106 @@
+/* Connect each study view's local variables to the shared light palette.
+   Preserve the separate colors for feedback, warnings and reading types. */
+html:not(.dark) body {
+    color: var(--ink);
+    background: var(--paper);
+    accent-color: var(--link);
+}
+html:not(.dark) .app-shell {
+    --nav-surface: var(--surface);
+    --nav-border: var(--line);
+    --nav-text: var(--ink);
+    --nav-muted: var(--muted);
+    --nav-accent: var(--link);
+    --nav-active: var(--soft);
+    --nav-topbar: color-mix(in srgb, var(--paper) 91%, transparent);
+}
+html:not(.dark) .study-dashboard {
+    --study-bg: var(--surface);
+    --study-text: var(--ink);
+    --study-muted: var(--muted);
+    --study-border: var(--line);
+    --study-soft: var(--soft);
+    --study-accent: var(--link);
+}
+html:not(.dark) .dictionary-view {
+    --dict-surface: var(--surface);
+    --dict-ink: var(--ink);
+    --dict-muted: var(--muted);
+    --dict-line: var(--line);
+    --dict-soft: var(--soft);
+    --dict-accent: var(--link);
+    --dict-tint: var(--selected);
+}
+html:not(.dark) .readings {
+    --rd-text: var(--ink);
+    --rd-muted: var(--muted);
+    --rd-edge: var(--line);
+    --rd-accent: var(--link);
+    --rd-soft: var(--selected);
+}
+html:not(.dark) .learning-shell {
+    --learn-bg: var(--surface);
+    --learn-text: var(--ink);
+    --learn-muted: var(--muted);
+    --learn-border: var(--line);
+}
+html:not(.dark) .tutor-shell {
+    --tc-bg: var(--surface);
+    --tc-soft: var(--soft);
+    --tc-text: var(--ink);
+    --tc-muted: var(--muted);
+    --tc-border: var(--line);
+}
+
+html:not(.dark) .sidebar-brand-icon,
+html:not(.dark) .study-heading-icon {
+    background: var(--mark);
+    color: var(--on-mark);
+    box-shadow: none;
+}
+html:not(.dark) .sidebar-item.is-active { background: var(--selected) }
+html:not(.dark) .sidebar-theme-switch { background: var(--line) }
+html:not(.dark) .study-panel { box-shadow: 0 14px 36px -24px var(--shadow) }
+html:not(.dark) .study-start-button { box-shadow: 0 5px 12px -7px var(--shadow) }
+html:not(.dark) .app-shell :is(.study-start-button, .dictionary-review, .rd-play,
+    .learning-button.primary, .tutor-button.primary, .bg-blue-600, .skip-navigation) {
+    background: var(--highlight);
+    color: var(--on-highlight);
+    border-color: transparent;
+    font-weight: 700;
+}
+html:not(.dark) .app-shell :is(.study-start-button, .dictionary-review, .rd-play,
+    .learning-button.primary, .tutor-button.primary, .bg-blue-600):enabled:hover {
+    background: var(--highlight-hover);
+}
+html:not(.dark) .app-shell :focus-visible { outline-color: var(--link) }
+html:not(.dark) .dictionary-view .dictionary-table tr.dict-match > td { background: var(--soft) }
+html:not(.dark) .dictionary-view .dictionary-table tr.dict-active > td { background: var(--selected) }
+html:not(.dark) .dictionary-view .dictionary-table tr.dict-active > td:first-child { box-shadow: inset 3px 0 var(--link) }
+html:not(.dark) .dictionary-view .dictionary-table tr.dict-active > td:nth-child(2) { color: var(--link) }
+html:not(.dark) :is(.tutor-welcome-icon, .tutor-message-avatar, .learning-status,
+    .learning-option.selected:not(.correct, .wrong)) {
+    color: var(--link);
+    background: var(--selected);
+    border-color: var(--line);
+}
+html:not(.dark) :is(.tutor-eyebrow, .tutor-live-label, .learning-link, .tutor-copy:hover) { color: var(--link) }
+html:not(.dark) :is(.tutor-composer form:focus-within, .tutor-starters button:hover) { border-color: var(--link) }
+
+/* The quiz, reader, records and collections use Tailwind utility classes. */
+html:not(.dark) :is(.text-slate-900, .text-slate-800, .text-slate-700) { color: var(--ink) }
+html:not(.dark) :is(.text-slate-600, .text-slate-500, .text-slate-400) { color: var(--muted) }
+html:not(.dark) :is(.text-blue-600, .text-blue-700, .text-blue-700\/90) { color: var(--link) }
+html:not(.dark) :is(.border-slate-100, .border-slate-200, .border-slate-200\/80) { border-color: var(--line) }
+html:not(.dark) :is(.bg-slate-100, .bg-slate-50:not(body), .bg-blue-100) { background: var(--soft) }
+html:not(.dark) :is(.hover\:bg-blue-50\/40, .hover\:bg-blue-50, .hover\:bg-blue-100, .hover\:bg-blue-200):hover { background: var(--selected) }
+html:not(.dark) .focus\:border-blue-400:focus { border-color: var(--link); --tw-ring-color: var(--soft) }
+html:not(.dark) .glass { background: var(--surface); box-shadow: 0 10px 32px -22px var(--shadow) }
+html:not(.dark) .quiz-option:hover:enabled { background: var(--soft); border-color: var(--link); box-shadow: none }
+html:not(.dark) .progress-shine { background-image: linear-gradient(90deg, var(--link), var(--highlight), var(--link)) }
+html:not(.dark) ::-webkit-scrollbar-thumb { background: var(--muted) }
+html:not(.dark) ::-webkit-scrollbar-track { background: var(--soft) }
+@media (max-width: 480px) {
+    html:not(.dark) .workspace-level { display: none }
+    .workspace-topbar .palette-picker { margin-left: auto }
+}

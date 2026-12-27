@@ -14,10 +14,11 @@ import { createTimer, formatTime as formatClock } from './timer.js';
 import { createReaderController } from './reader.js';
 import { showToast } from './ui/toast.js';
 import { createThemeController } from './ui/theme.js';
+import { mountPalettePicker } from './ui/palette.js';
 import { createNavigationController } from './ui/navigation.js';
 import { createSidebarController, navigationGroups } from './ui/sidebar.js?v=20261227-2';
 import { createQuizSessionController } from './quiz-session.js?v=20261204-3';
-import studyPageTemplate from './templates/study-page.js?v=20261227-2';
+import studyPageTemplate from './templates/study-page.js?v=20261227-3';
 import ReadingLibrary from './readings/library.js?v=20261227-2';
 
 const HSK_LEVELS = [1, 2, 3, 4, 5];
@@ -183,6 +184,7 @@ createApp({
         }, { flush: 'sync' });
 
         onMounted(async () => {
+            mountPalettePicker();
             try {
                 dictionary.value = await loadDictionary();
             } catch (e) {

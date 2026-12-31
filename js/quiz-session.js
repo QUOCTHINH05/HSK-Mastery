@@ -17,7 +17,6 @@ export function createQuizSessionController({
     options,
     answered,
     selectedOption,
-    wasLastCorrect,
     challengeAnswer,
     challengeAnswered,
     challengeWasCorrect,
@@ -86,19 +85,16 @@ export function createQuizSessionController({
         if (answered.value) return;
         selectedOption.value = option;
         answered.value = true;
-        const correct = isCorrect(option);
-        wasLastCorrect.value = correct;
-        if (correct) {
+        const question = currentQuestion.value;
+        if (isCorrect(option)) {
             playEffect('right');
             sessionCorrectCount.value += 1;
-            showToast('Chính xác!');
-            setTimeout(() => speak(currentQuestion.value.word), 1000);
+            setTimeout(() => {
+                if (currentView.value === 'quiz' && currentQuestion.value === question) speak(question.word);
+            }, 1000);
         } else {
             playEffect('wrong');
-            const result = addToCollection(currentQuestion.value, true);
-            if (result === 'added') {
-                showToast(`Đã thêm vào collections HSK ${currentLevel.value}.`);
-            }
+            addToCollection(question, true);
         }
     };
 

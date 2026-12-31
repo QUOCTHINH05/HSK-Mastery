@@ -39,7 +39,7 @@ export default `
                 <p class="font-medium">Đang tải từ vựng từ CSV…</p>
             </div>
             <study-dashboard v-else-if="currentView === 'dashboard'" :key="dashboardKey"
-                :words-by-level="wordsByLevel" :initial-level="studyLevel"
+                :words-by-level="wordsByLevel" :initial-level="studyLevel" :voice="selectedVoiceId"
                 :direction="quizMode" :count="sessionWordCount"
                 @start="startStudy" @level="studyLevel = $event"></study-dashboard>
             <template v-else-if="currentView === 'tutor'">${tutorTemplate}</template>

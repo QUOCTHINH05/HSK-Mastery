@@ -5,7 +5,7 @@ import { createApiClient } from './api/client.js?v=20261204-1';
 import { createTutorController, countCharacters } from './tutor/state.js?v=20261130-2';
 import { createLearningController } from './tutor/learning.js?v=20261204-1';
 import { loadDictionary } from './data-loader.js?v=20261231-2';
-import { speakChinese, stopSpeaking, refreshZhVoices, playEffect } from './speech.js?v=20261227-2';
+import { speakChinese, stopSpeaking, refreshZhVoices, playEffect } from './speech.js?v=20261231-2';
 import { loadRecords, getBestRecord as readBestRecord, saveRecordIfBetter as writeRecordIfBetter } from './records.js?v=20261228-1';
 import { loadCollections, saveCollections, addCollectionWord } from './collections.js';
 import { DICT_PAGE_SIZE, groupWordsByLevel, getDictionaryPageCount, getDictionaryPage, getDictionaryTabPages, getDictionaryWordCount, buildDictionarySearchIndex, searchDictionary } from './dictionary.js?v=20261205-1';

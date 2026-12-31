@@ -40,18 +40,18 @@ html.dark .study-dashboard {
     background: var(--study-soft);
     color: var(--study-accent);
 }
-.study-back, .study-link, .tile-link, .tile-title, .study-actions,
+.study-back, .study-link, .tile-link, .tile-title, .topic-meta, .study-actions,
 .study-start-button, .study-secondary { display: flex; align-items: center; gap: 10px }
 .study-back, .study-link { color: var(--study-muted); font-size: 14px; font-weight: 600; min-height: 40px }
 .study-back { margin: -5px 0 14px }
 .study-back:hover, .study-link { color: var(--study-accent) }
-.study-levels, .study-modes {
+.study-levels, .study-modes, .topic-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(12px, 1.25vw, 20px);
     margin-top: 22px;
 }
-.study-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px }
+.study-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px }
 .study-panel, .study-tile {
     border: 1px solid var(--study-border);
     border-radius: 21px;
@@ -78,14 +78,18 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
     padding: clamp(14px, 1.3vw, 20px);
 }
 .tile-title { justify-content: space-between; font-size: 24px; letter-spacing: -.035em; font-weight: 750; line-height: 1.45 }
-.tile-title i { color: var(--study-accent); font-size: 15px }
-.tile-meta, .study-note {
+.tile-title i, .topic-meta i { color: var(--study-accent); font-size: 15px }
+.tile-meta, .study-note, .topic-meta {
     font-size: 14px;
     font-weight: 450;
     line-height: 1.65;
     color: var(--study-muted);
 }
 .tile-meta, .study-note { margin-top: 6px }
+.study-meter { display: block; height: 6px; border-radius: 6px; overflow: hidden; background: var(--study-border) }
+.study-meter span { display: block; height: 100%; background: var(--study-accent); transition: width .25s }
+
+
 .study-modes .tile-copy { padding: clamp(18px, 2vw, 26px) }
 .study-modes .tile-meta { margin-bottom: 26px; font-size: 15px }
 .tile-link { font-size: 14px; font-weight: 650; color: var(--study-accent); margin-top: auto }
@@ -99,7 +103,7 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
 .study-picks { display: flex; gap: 10px }
 .study-picks label { position: relative; flex: 1; cursor: pointer }
 .study-picks input { position: absolute; opacity: 0; width: 1px }
-.study-picks span, .study-secondary {
+.study-picks span, .study-secondary, .topic-filters :is(input, select) {
     background: var(--study-bg);
     border: 1px solid var(--study-border);
     font-size: 14px;
@@ -130,6 +134,55 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
 .study-secondary:hover:enabled, .study-picks label:hover span { border-color: var(--study-accent) }
 .study-actions button:disabled { opacity: .45 }
 
+/* Topic catalogue */
+.topic-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 }
+.topic-filters label { position: relative; flex: 1 1 280px }
+.topic-filters i { position: absolute; left: 17px; top: 16px; color: var(--study-muted) }
+.topic-filters :is(input, select) { height: 48px; padding: 0 16px; font-weight: 450 }
+.topic-filters input { width: 100%; padding-left: 45px }
+.topic-filters input::placeholder { color: var(--study-muted) }
+.topic-grid { grid-template-columns: repeat(auto-fill, minmax(min(274px, 100%), 1fr)); gap: 16px }
+.topic-tile { padding: 19px 20px; border-radius: 17px; gap: 13px; scroll-margin-top: 110px }
+.topic-tile strong { font-size: 18px; letter-spacing: -.025em; line-height: 1.45 }
+.topic-meta { justify-content: space-between; width: 100%; font-size: 13px; font-weight: 550 }
+.topic-tile .topic-meta:last-child { margin-top: auto }
+
+/* Flashcards */
+.lesson-panel .study-title { margin-top: 8px }
+.lesson-panel .study-meter { margin: 18px 0 24px }
+.flashcard { background: var(--study-soft); border-radius: 18px; position: relative; border: 1px solid var(--study-border) }
+.flash-face {
+    width: 100%;
+    min-height: clamp(290px, 38vh, 395px);
+    display: grid;
+    place-items: center;
+    padding: 70px 24px 60px;
+    border-radius: inherit;
+}
+.flash-content { display: grid; gap: 12px; justify-items: center; animation: turn-card .22s ease-out }
+@keyframes turn-card { from { opacity: .25; transform: perspective(800px) rotateY(-30deg) } }
+.flash-hanzi { font-size: clamp(48px, 6vw, 76px); line-height: 1.3; font-weight: 700 }
+.flash-hanzi.long { font-size: clamp(26px, 4vw, 42px) }
+.flash-pinyin { font-size: clamp(18px, 2vw, 24px); color: var(--study-accent); text-align: center }
+.flash-meaning { font-size: clamp(21px, 2.4vw, 32px); font-weight: 700; line-height: 1.45; margin-bottom: 10px }
+.flash-detail, .flip-hint { font-size: 14px; color: var(--study-muted) }
+.flash-detail b { color: var(--study-text); margin-left: 8px; font-weight: 600 }
+.flip-hint { position: absolute; bottom: 18px; left: 0; width: 100% }
+.flip-hint i { margin-right: 6px }
+.flash-speak {
+    display: grid;
+    place-items: center;
+    color: var(--study-accent);
+    background: var(--study-bg);
+    border: 1px solid var(--study-border);
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+.flash-speak:hover { border-color: var(--study-accent) }
+.flashcard .flash-speak { position: absolute; top: 14px; right: 14px }
 @media (min-width: 1024px) and (max-width: 1179px), (max-width: 900px) {
     .study-levels { grid-template-columns: repeat(3, minmax(0, 1fr)) }
     .study-modes { gap: 12px }
@@ -151,12 +204,17 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
     .study-modes :is(.tile-meta, .tile-link) { font-size: 13px }
     .study-modes .tile-link { margin-top: 0; gap: 5px }
     .study-modes .tile-meta { margin-bottom: 14px }
+
+
     .study-actions p { flex-basis: 100% }
     .study-actions button { font-size: 13px; padding: 10px 12px; gap: 7px }
     .study-picks { gap: 6px }
     .study-picks span { font-size: 13px }
+    .topic-filters select { flex: 1 }
+
 }
 @media (max-width: 410px) {
+
     .study-modes .tile-link i { display: none }
     .study-modes .tile-title { font-size: 17px }
 }

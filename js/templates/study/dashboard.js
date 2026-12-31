@@ -1,8 +1,10 @@
+import topicLesson from './topic-lesson.js';
+
 export default `
-<main class="study-dashboard fade-in" :class="{ 'study-narrow': page === 'setup' }">
+<main class="study-dashboard fade-in" :class="{ 'study-narrow': lesson.topic || page === 'setup' }">
     <button v-if="page !== 'levels'" class="study-back" type="button" @click="back">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-        {{ mode ? 'Chọn kiểu học' : 'Tất cả cấp độ' }}
+        {{ lesson.topic ? 'Danh sách chủ đề' : mode ? 'Chọn kiểu học' : 'Tất cả cấp độ' }}
     </button>
 
     <template v-if="page === 'levels'">
@@ -27,7 +29,11 @@ export default `
                 <span class="tile-copy">
                     <strong class="tile-title">{{ item.title }}</strong>
                     <span class="tile-meta">{{ item.description }}</span>
-                    <span class="tile-link">Thiết lập bài <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                    <span class="tile-link" v-if="item.id === 'topics'">
+                        {{ current.total.toLocaleString('vi-VN') }} từ vựng · {{ current.topics.length }} chủ đề
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </span>
+                    <span class="tile-link" v-else>Thiết lập bài <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </span>
             </button>
         </div>
@@ -58,5 +64,27 @@ export default `
                 :disabled="current.total < (mode.id === 'quiz' ? 4 : 1)">Bắt đầu học <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </div>
     </form>
+
+    <template v-else-if="page === 'topics'">
+        <h2 class="study-title" ref="heading" tabindex="-1">Học theo chủ đề <small>HSK {{ level }}</small></h2>
+        <div class="topic-filters">
+            <label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input v-model="query" type="search" aria-label="Tìm chủ đề hoặc chữ Hán" placeholder="Tìm chủ đề hoặc chữ Hán">
+            </label>
+        </div>
+        <div v-if="visible.length" class="topic-grid">
+            <button v-for="t in visible" :key="t.key" class="study-tile topic-tile" type="button"
+                :id="'topic-' + t.key" @click="session.open(t)">
+                <span class="topic-meta">Chủ đề {{ t.number }}</span>
+                <strong>{{ t.title }}</strong>
+                <span class="topic-meta">{{ t.words.length }} từ vựng <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </button>
+        </div>
+        <p v-else class="study-note" role="status">Không có chủ đề phù hợp.
+            <button type="button" class="study-link" @click="query = ''">Xóa bộ lọc</button>
+        </p>
+    </template>
+
+    <template v-else>${topicLesson}</template>
 </main>
 `;

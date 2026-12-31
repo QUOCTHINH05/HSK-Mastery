@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { groupTopics, filterTopics } from '../js/study/topics.js';
+import { groupTopics, filterTopics, createTopicSession } from '../js/study/topics.js';
 import { getSinoVietnamese } from '../js/study/sino-vietnamese.js';
 import { generateQuizOptions } from '../js/quiz.js';
 
@@ -8,6 +8,15 @@ const words = Array.from({ length: 10 }, (_, i) => ({
     level: 1, id: i + 1, topic: 'greeting', word: '词' + i, meaning: 'Nghĩa ' + i,
 }));
 const [topic] = groupTopics(words);
+
+function fixture() {
+    const spoken = [];
+    const controller = createTopicSession({
+        reactive: data => data, speak: text => spoken.push(text), stop: () => {},
+    });
+    controller.open(topic);
+    return { controller, state: controller.state, spoken };
+}
 
 test('catalogue separates levels and supports Vietnamese, Hanzi, status and fallback', () => {
     const groups = groupTopics([...words, { ...words[0], level: 2, word: '你好' }, { ...words[1], topic: '' }]);
@@ -21,6 +30,18 @@ test('catalogue separates levels and supports Vietnamese, Hanzi, status and fall
 test('the CSV takes priority over supplemental flashcard readings', () => {
     assert.equal(getSinoVietnamese({ word: '你好', sinoVietnamese: '' }), 'nhĩ hảo');
     assert.equal(getSinoVietnamese({ word: '你好', sinoVietnamese: 'nhĩ hảo (CSV)' }), 'nhĩ hảo (CSV)');
+});
+
+test('each new card opens on the front and auto-plays only on its first visit', () => {
+    const { controller, state, spoken } = fixture();
+    state.flipped = true;
+    controller.showCard(1);
+    assert.equal(state.flipped, false);
+    controller.showCard(0);
+    controller.showCard(1);
+    assert.deepEqual(spoken, ['词0', '词1']);
+    controller.close();
+    assert.equal(state.topic, null);
 });
 
 test('wrong options cannot repeat the correct meaning or one of its synonyms', () => {

@@ -51,10 +51,11 @@ let utteranceChainToken = 0;
 /**
  * @param {string} text
  * @param {'daoMing'|'guoChao'|'jing'} voiceId
- * @param {{ onEnd?: () => void }} [opts]
+ * @param {{ onEnd?: () => void, onError?: () => void }} [opts]
  */
 export function speakChinese(text, voiceId, opts = {}) {
-    if (!text || !('speechSynthesis' in window)) {
+    if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+        opts.onError?.();
         opts.onEnd?.();
         return;
     }
@@ -88,6 +89,7 @@ export function speakChinese(text, voiceId, opts = {}) {
             next();
         };
         u.onerror = () => {
+            if (token === utteranceChainToken) opts.onError?.();
             i += 1;
             next();
         };

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { groupTopics, filterTopics } from '../js/study/topics.js';
+import { getSinoVietnamese } from '../js/study/sino-vietnamese.js';
 import { generateQuizOptions } from '../js/quiz.js';
 
 const words = Array.from({ length: 10 }, (_, i) => ({
@@ -15,6 +16,11 @@ test('catalogue separates levels and supports Vietnamese, Hanzi, status and fall
     assert.deepEqual(filterTopics(groups, progress, 'CHAO HOI', 'done'), [groups[0]]);
     assert.deepEqual(filterTopics(groups, progress, '你好', 'learning'), [groups[1]]);
     assert.deepEqual(filterTopics(groups, progress, '', 'new'), [groups[2]]);
+});
+
+test('the CSV takes priority over supplemental flashcard readings', () => {
+    assert.equal(getSinoVietnamese({ word: '你好', sinoVietnamese: '' }), 'nhĩ hảo');
+    assert.equal(getSinoVietnamese({ word: '你好', sinoVietnamese: 'nhĩ hảo (CSV)' }), 'nhĩ hảo (CSV)');
 });
 
 test('wrong options cannot repeat the correct meaning or one of its synonyms', () => {

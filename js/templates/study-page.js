@@ -24,7 +24,6 @@ export default `
                 <h1>{{ pageInfo.label }}</h1><p>{{ pageInfo.description }}</p></div>
             <span class="workspace-level"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>HSK 1–5</span>
             <details id="palette-picker" class="palette-picker"></details>
-            <div class="account" id="account"></div>
         </header>
 
         <div id="workspace-content" tabindex="-1" class="workspace-content flex-1 max-w-6xl w-full mx-auto px-4">

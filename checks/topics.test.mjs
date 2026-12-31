@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { groupTopics, filterTopics, createTopicSession } from '../js/study/topics.js';
+import { groupTopics, filterTopics, passed, createTopicSession } from '../js/study/topics.js';
 import { getSinoVietnamese } from '../js/study/sino-vietnamese.js';
 import { generateQuizOptions } from '../js/quiz.js';
 
@@ -10,12 +10,13 @@ const words = Array.from({ length: 10 }, (_, i) => ({
 const [topic] = groupTopics(words);
 
 function fixture() {
-    const spoken = [];
+    const spoken = [], effects = [], marks = [];
     const controller = createTopicSession({
         reactive: data => data, speak: text => spoken.push(text), stop: () => {},
+        effect: effect => effects.push(effect), mark: (key, status) => marks.push([key, status]),
     });
     controller.open(topic);
-    return { controller, state: controller.state, spoken };
+    return { controller, state: controller.state, spoken, effects, marks };
 }
 
 test('catalogue separates levels and supports Vietnamese, Hanzi, status and fallback', () => {
@@ -33,7 +34,8 @@ test('the CSV takes priority over supplemental flashcard readings', () => {
 });
 
 test('each new card opens on the front and auto-plays only on its first visit', () => {
-    const { controller, state, spoken } = fixture();
+    const { controller, state, spoken, marks } = fixture();
+    assert.deepEqual(marks, [['1:greeting', 'learning']]);
     state.flipped = true;
     controller.showCard(1);
     assert.equal(state.flipped, false);
@@ -42,6 +44,37 @@ test('each new card opens on the front and auto-plays only on its first visit', 
     assert.deepEqual(spoken, ['词0', '词1']);
     controller.close();
     assert.equal(state.topic, null);
+    assert.equal(marks.length, 1);
+});
+
+test('review tests every word once, prevents double scoring, and requires strictly over 80%', () => {
+    const { controller, state, marks, effects } = fixture();
+    for (const misses of [2, 1]) {
+        controller.review();
+        assert.equal(state.phase, 'review');
+        assert.deepEqual(new Set(state.queue), new Set(words));
+        assert.equal(state.queue.length, words.length);
+        assert.equal(state.missed.length, 0);
+        for (let i = 0; i < words.length; i++) {
+            const question = state.queue[i];
+            assert.equal(state.index, i);
+            assert.equal(new Set(state.choices).size, 4);
+            assert.ok(state.choices.includes(question));
+            controller.next();
+            assert.equal(state.index, i);
+            const wrong = state.choices.find(w => w !== question);
+            controller.answer(i < misses ? wrong : question);
+            controller.answer(wrong);
+            controller.next();
+        }
+        assert.equal(state.missed.length, misses);
+        assert.equal(state.phase, 'result');
+        assert.deepEqual(marks.at(-1), ['1:greeting', misses === 2 ? 'learning' : 'done']);
+    }
+    assert.equal(effects.length, 20);
+    assert.equal(passed(4, 5), false);
+    assert.equal(passed(7, 8), true);
+    assert.equal(passed(0, 0), false);
 });
 
 test('wrong options cannot repeat the correct meaning or one of its synonyms', () => {

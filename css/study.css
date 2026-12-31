@@ -79,7 +79,7 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
 }
 .tile-title { justify-content: space-between; font-size: 24px; letter-spacing: -.035em; font-weight: 750; line-height: 1.45 }
 .tile-title i, .topic-meta i { color: var(--study-accent); font-size: 15px }
-.tile-meta, .study-note, .topic-meta {
+.tile-meta, .study-note, .topic-meta, .review-instruction {
     font-size: 14px;
     font-weight: 450;
     line-height: 1.65;
@@ -88,8 +88,8 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
 .tile-meta, .study-note { margin-top: 6px }
 .study-meter { display: block; height: 6px; border-radius: 6px; overflow: hidden; background: var(--study-border) }
 .study-meter span { display: block; height: 100%; background: var(--study-accent); transition: width .25s }
-
-
+.study-levels .study-meter { margin: 24px 0 3px }
+.study-levels .tile-meta:last-child { font-size: 12px }
 .study-modes .tile-copy { padding: clamp(18px, 2vw, 26px) }
 .study-modes .tile-meta { margin-bottom: 26px; font-size: 15px }
 .tile-link { font-size: 14px; font-weight: 650; color: var(--study-accent); margin-top: auto }
@@ -146,8 +146,17 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
 .topic-tile strong { font-size: 18px; letter-spacing: -.025em; line-height: 1.45 }
 .topic-meta { justify-content: space-between; width: 100%; font-size: 13px; font-weight: 550 }
 .topic-tile .topic-meta:last-child { margin-top: auto }
+.topic-status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 650 }
+.topic-status::before { content: ''; width: 7px; height: 7px; background: currentColor; border-radius: 50% }
+.topic-status.new, .topic-answers .wrong { background: #ffe7e7; color: #ad2233 }
+.topic-status.learning { background: #fff2b7; color: #805100 }
+.topic-status.learning::before { background: #e3a500 }
+.topic-status.done, .topic-answers .right { background: #dcf8e9; color: #067547 }
+html.dark :is(.topic-status.new, .topic-answers .wrong) { background: #482538; color: #ffa4af }
+html.dark .topic-status.learning { background: #473716; color: #ffda75 }
+html.dark :is(.topic-status.done, .topic-answers .right) { background: #103d34; color: #83efb5 }
 
-/* Flashcards */
+/* Flashcards and review */
 .lesson-panel .study-title { margin-top: 8px }
 .lesson-panel .study-meter { margin: 18px 0 24px }
 .flashcard { background: var(--study-soft); border-radius: 18px; position: relative; border: 1px solid var(--study-border) }
@@ -183,6 +192,31 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
 }
 .flash-speak:hover { border-color: var(--study-accent) }
 .flashcard .flash-speak { position: absolute; top: 14px; right: 14px }
+.review-instruction { text-align: center }
+.review-word { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 10px 0; text-align: center }
+.topic-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px }
+.topic-answers button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    border-radius: 15px;
+    border: 1px solid var(--study-border);
+    min-height: 68px;
+    padding: 14px;
+    font-weight: 550;
+}
+.topic-answers span { color: inherit; font-size: 13px; opacity: .76 }
+.topic-answers i { margin-left: auto }
+.topic-answers :is(.right, .wrong) { border-color: currentColor }
+.topic-answers button:hover:enabled { background-color: var(--study-soft); border-color: var(--study-accent) }
+.topic-result { text-align: center; margin-top: 22px }
+.topic-result strong { display: block; font-size: 48px; font-weight: 750 }
+.topic-result .topic-status { margin: 6px auto 16px }
+.topic-result details { text-align: left; margin-top: 22px; padding: 16px; border-radius: 12px; background: var(--study-soft) }
+.topic-result summary { cursor: pointer; font-weight: 650 }
+.topic-result details p { margin-top: 10px; font-size: 14px }
+.topic-result details b { margin-right: 8px }
 @media (min-width: 1024px) and (max-width: 1179px), (max-width: 900px) {
     .study-levels { grid-template-columns: repeat(3, minmax(0, 1fr)) }
     .study-modes { gap: 12px }
@@ -190,7 +224,7 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
 }
 @media (max-width: 700px) {
     .study-levels { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-    .study-modes { grid-template-columns: 1fr }
+    .study-modes, .topic-answers { grid-template-columns: 1fr }
     .study-modes .study-tile, .study-levels .study-tile:last-child { flex-direction: row; align-items: stretch }
     .study-levels .study-tile:last-child { grid-column: 1 / -1 }
     .study-levels .study-tile:last-child img, .study-modes .study-tile img {
@@ -204,17 +238,17 @@ html.dark .study-tile img { filter: brightness(.84) saturate(.95) }
     .study-modes :is(.tile-meta, .tile-link) { font-size: 13px }
     .study-modes .tile-link { margin-top: 0; gap: 5px }
     .study-modes .tile-meta { margin-bottom: 14px }
-
-
+    .study-levels .tile-meta:last-child { font-size: 11px }
+    .study-levels .study-meter { margin-top: 16px }
     .study-actions p { flex-basis: 100% }
     .study-actions button { font-size: 13px; padding: 10px 12px; gap: 7px }
     .study-picks { gap: 6px }
     .study-picks span { font-size: 13px }
     .topic-filters select { flex: 1 }
-
+    .topic-answers button { min-height: 50px; padding: 10px 14px }
 }
 @media (max-width: 410px) {
-
+    .tile-progress-label { display: none }
     .study-modes .tile-link i { display: none }
     .study-modes .tile-title { font-size: 17px }
 }

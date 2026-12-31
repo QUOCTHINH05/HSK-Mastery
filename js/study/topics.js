@@ -1,4 +1,5 @@
 import { normalizeDictionaryQuery } from '../dictionary.js?v=20261205-1';
+import { createQuizQueue, generateQuizOptions, isQuizAnswerCorrect } from '../quiz.js?v=20261231-2';
 import { topicNames } from './topic-names.js';
 
 export const statusLabels = { new: 'Chưa học', learning: 'Đang học', done: 'Đã hoàn thành' };
@@ -23,16 +24,24 @@ export function filterTopics(topics, progress, query, filter) {
         && (topic.search.includes(term) || topic.words.some(w => w.word.includes(term))));
 }
 
-export function createTopicSession({ reactive, speak, stop }) {
+export function passed(correct, total) {
+    return total > 0 && correct * 5 > total * 4;
+}
+
+// A topic review uses its own queue and score, independent of timed practice and records.
+export function createTopicSession({ reactive, speak, stop, mark, effect }) {
     const state = reactive({
-        topic: null, phase: 'cards', index: 0, flipped: false,
+        topic: null, phase: 'cards', index: 0, flipped: false, queue: [],
+        choices: [], selected: null, missed: [],
     });
     let furthest = -1;
 
     function open(topic) {
         state.topic = topic;
         state.phase = 'cards';
+        state.missed = [];
         furthest = -1;
+        mark(topic.key, 'learning', true);
         showCard(0);
     }
 
@@ -48,10 +57,45 @@ export function createTopicSession({ reactive, speak, stop }) {
         }
     }
 
+    function review() {
+        stop();
+        state.queue = createQuizQueue(state.topic.words);
+        state.missed = [];
+        state.phase = 'review';
+        ask(0);
+    }
+
+    function ask(index) {
+        state.index = index;
+        state.selected = null;
+        const question = state.queue[index];
+        state.choices = generateQuizOptions(state.queue, question, question.level, 'cn-vi');
+    }
+
+    function answer(option) {
+        if (state.selected || state.phase !== 'review') return;
+        const question = state.queue[state.index];
+        state.selected = option;
+        const correct = isQuizAnswerCorrect(option, question);
+        if (!correct) state.missed.push(question);
+        const total = state.queue.length;
+        if (state.index + 1 === total) {
+            mark(state.topic.key, passed(total - state.missed.length, total) ? 'done' : 'learning');
+        }
+        effect(correct ? 'right' : 'wrong');
+    }
+
+    function next() {
+        if (state.phase !== 'review' || !state.selected) return;
+        stop();
+        if (state.index + 1 < state.queue.length) return ask(state.index + 1);
+        state.phase = 'result';
+    }
+
     function close() {
         stop();
         state.topic = null;
     }
 
-    return { state, open, showCard, close };
+    return { state, open, showCard, review, answer, next, close };
 }

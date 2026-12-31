@@ -16,6 +16,8 @@ export default `
                 <span class="tile-copy">
                     <span class="tile-title">HSK {{ item.level }}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                     <span class="tile-meta">{{ item.total.toLocaleString('vi-VN') }} từ vựng</span>
+                    <span class="study-meter"><span :style="{ width: completed(item) / item.topics.length * 100 + '%' }"></span></span>
+                    <span class="tile-meta">{{ completed(item) }}/{{ item.topics.length }} chủ đề<span class="tile-progress-label"> hoàn thành</span></span>
                 </span>
             </button>
         </div>
@@ -67,21 +69,28 @@ export default `
 
     <template v-else-if="page === 'topics'">
         <h2 class="study-title" ref="heading" tabindex="-1">Học theo chủ đề <small>HSK {{ level }}</small></h2>
+        <p class="study-note">{{ completed(current) }}/{{ current.topics.length }} chủ đề đã hoàn thành · Trả lời đúng trên 80% để hoàn thành từng chủ đề.</p>
         <div class="topic-filters">
             <label><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                 <input v-model="query" type="search" aria-label="Tìm chủ đề hoặc chữ Hán" placeholder="Tìm chủ đề hoặc chữ Hán">
             </label>
+            <select v-model="filter" aria-label="Lọc theo trạng thái">
+                <option value="">Tất cả trạng thái</option>
+                <option v-for="(label, id) in statusLabels" :key="id" :value="id">{{ label }}</option>
+            </select>
         </div>
         <div v-if="visible.length" class="topic-grid">
             <button v-for="t in visible" :key="t.key" class="study-tile topic-tile" type="button"
                 :id="'topic-' + t.key" @click="session.open(t)">
-                <span class="topic-meta">Chủ đề {{ t.number }}</span>
+                <span class="topic-meta">Chủ đề {{ t.number }}
+                    <span class="topic-status" :class="progress[t.key] || 'new'">{{ statusLabels[progress[t.key] || 'new'] }}</span>
+                </span>
                 <strong>{{ t.title }}</strong>
                 <span class="topic-meta">{{ t.words.length }} từ vựng <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </button>
         </div>
         <p v-else class="study-note" role="status">Không có chủ đề phù hợp.
-            <button type="button" class="study-link" @click="query = ''">Xóa bộ lọc</button>
+            <button type="button" class="study-link" @click="query = filter = ''">Xóa bộ lọc</button>
         </p>
     </template>
 

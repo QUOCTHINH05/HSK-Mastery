@@ -9,7 +9,7 @@ import { speakChinese, stopSpeaking, refreshZhVoices, playEffect } from './speec
 import { loadRecords, getBestRecord as readBestRecord, saveRecordIfBetter as writeRecordIfBetter } from './records.js?v=20261228-1';
 import { loadCollections, saveCollections, addCollectionWord } from './collections.js';
 import { DICT_PAGE_SIZE, groupWordsByLevel, getDictionaryPageCount, getDictionaryPage, getDictionaryTabPages, getDictionaryWordCount, buildDictionarySearchIndex, searchDictionary } from './dictionary.js?v=20261205-1';
-import { generateQuizOptions, getQuizOptionLabel, getQuizOptionTextClass, isQuizAnswerCorrect, getQuizOptionClass, getChallengeAnswer, getChallengeRecordMode } from './quiz.js?v=20261204-3';
+import { generateQuizOptions, getQuizOptionLabel, getQuizOptionTextClass, isQuizAnswerCorrect, getQuizOptionClass, getChallengeAnswer, getChallengeRecordMode } from './quiz.js?v=20261231-2';
 import { createTimer, formatTime as formatClock } from './timer.js';
 import { createReaderController } from './reader.js';
 import { showToast } from './ui/toast.js';

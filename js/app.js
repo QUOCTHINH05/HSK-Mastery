@@ -18,7 +18,8 @@ import { mountPalettePicker } from './ui/palette.js';
 import { createNavigationController } from './ui/navigation.js';
 import { createSidebarController, navigationGroups } from './ui/sidebar.js?v=20261227-2';
 import { createQuizSessionController } from './quiz-session.js?v=20261231-1';
-import studyPageTemplate from './templates/study-page.js?v=20261231-1';
+import studyPageTemplate from './templates/study-page.js?v=20261231-2';
+import StudyDashboard from './study/dashboard.js';
 import ReadingLibrary from './readings/library.js?v=20261227-2';
 
 const HSK_LEVELS = [1, 2, 3, 4, 5];
@@ -32,7 +33,7 @@ function toggleShowPinyin() {
 
 createApp({
     template: studyPageTemplate,
-    components: { ReadingLibrary },
+    components: { ReadingLibrary, StudyDashboard },
     setup() {
         const loading = ref(true);
         const loadError = ref('');
@@ -97,7 +98,8 @@ createApp({
         onBeforeUnmount(() => { tutor.dispose(); learning.dispose(); sidebar.dispose(); stopSpeaking(); });
         const quizMode = ref('cn-vi');
         const entryLevel = Number(new URLSearchParams(window.location.search).get('level'));
-        const studyLevel = ref(HSK_LEVELS.includes(entryLevel) ? entryLevel : 1);
+        const studyLevel = ref(HSK_LEVELS.includes(entryLevel) ? entryLevel : 0);
+        const dashboardKey = ref(0);
         const exerciseType = ref('quiz');
         const challengeAnswer = ref('');
         const challengeAnswered = ref(false);
@@ -212,13 +214,24 @@ createApp({
         };
 
         const toggleTheme = theme.toggle;
-        const showView = navigation.showView;
+        const showView = view => {
+            if (['quiz', 'challenge'].includes(currentView.value) && currentView.value !== view) {
+                stopTimer();
+                stopSpeaking();
+            }
+            navigation.showView(view);
+        };
         const openFooterView = async view => {
             showView(view);
             await nextTick();
             window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         };
         const selectSidebarView = view => {
+            if (view === 'dashboard') {
+                studyLevel.value = 0;
+                dashboardKey.value++;
+                window.scrollTo(0, 0);
+            }
             showView(view);
             sidebar.navigated();
             if (view === 'readings') window.scrollTo(0, 0);
@@ -340,9 +353,13 @@ createApp({
             onCleanup(() => window.removeEventListener('keydown', handleEnter));
         });
 
-        const startStudy = () => {
-            if (!HSK_LEVELS.includes(studyLevel.value) || !wordCountOptions.includes(sessionWordCount.value)
-                || !quizModes.some(mode => mode.id === quizMode.value)) return;
+        const startStudy = ({ type, direction, count }) => {
+            if (!HSK_LEVELS.includes(studyLevel.value) || !wordCountOptions.includes(count)
+                || !quizModes.some(mode => mode.id === direction)) return;
+            quizMode.value = direction;
+            sessionWordCount.value = count;
+            exerciseType.value = type;
+            window.scrollTo(0, 0);
             if (exerciseType.value === 'challenge') startChallenge(studyLevel.value);
             else if (exerciseType.value === 'quiz') startLevel(studyLevel.value);
         };
@@ -377,7 +394,7 @@ createApp({
             dictPageStart, dictPageEnd, isDictionaryMatch, isDictionaryActive,
             revealDictionaryResult, jumpDictionaryResult, clearDictionarySearch,
             openFooterView,
-            studyLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
+            studyLevel, dashboardKey, wordsByLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
             sidebar, shell, sidebarGroups, activeNavView, pageInfo, selectSidebarView,
             learning, learn, scanToReader, scanToTutor,
             tutor, chat, chatSession, chatMessages, chatStatus, trackChatScroll, scrollChatDown,

@@ -1,6 +1,5 @@
 import { siteFooterTemplate } from './site-footer.js?v=20261227-2';
 import sidebarTemplate from './study/sidebar.js';
-import dashboardTemplate from './study/dashboard.js';
 import tutorTemplate from './study/tutor.js';
 import learningTemplate from './study/learning.js';
 import recordsTemplate from './study/records.js';
@@ -39,7 +38,10 @@ export default `
                 <div class="h-12 w-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mb-4"></div>
                 <p class="font-medium">Đang tải từ vựng từ CSV…</p>
             </div>
-            <template v-else-if="currentView === 'dashboard'">${dashboardTemplate}</template>
+            <study-dashboard v-else-if="currentView === 'dashboard'" :key="dashboardKey"
+                :words-by-level="wordsByLevel" :initial-level="studyLevel"
+                :direction="quizMode" :count="sessionWordCount"
+                @start="startStudy" @level="studyLevel = $event"></study-dashboard>
             <template v-else-if="currentView === 'tutor'">${tutorTemplate}</template>
             <template v-else-if="currentView === 'scan' || currentView === 'ai-quiz'">${learningTemplate}</template>
             <template v-else-if="currentView === 'records'">${recordsTemplate}</template>

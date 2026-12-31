@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#76cfc3"/><stop offset="1" stop-color="#fff4c0"/></linearGradient>
+    <linearGradient id="board" x2=".5" y2="1"><stop stop-color="#247e80"/><stop offset="1" stop-color="#133e55"/></linearGradient>
+    <path id="leaf" d="M0 0 Q14-36 72-42Q24-2 0 0"/>
+    <path id="spark" d="M0-16Q0 0 13 0Q0 1 0 16Q-1 1-13 0Q-1 0 0-16" fill="#fff9cf"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v320H0z"/>
+  <circle cx="476" cy="109" r="56" fill="#fff2b5"/>
+  <path d="M0 219Q66 128 120 184T239 178L318 103 457 215Q518 105 580 152L640 108V320H0" fill="#75bbac"/>
+  <path d="M0 165Q73 170 119 237Q193 279 271 183L414 255Q572 258 640 142V320H0" fill="#409790"/>
+  <path d="M0 224Q65 202 160 270L401 300Q576 258 640 214V320H0" fill="#1e6a71"/>
+  <g fill="#124f57"><use href="#leaf" transform="translate(1 310) rotate(-45) scale(1.9)"/><use href="#leaf" transform="translate(3 311) rotate(9) scale(1.7)"/><use href="#leaf" transform="translate(630 350) scale(-1.8 1.8)"/><use href="#leaf" transform="translate(635 322) scale(-1.9 1.9) rotate(-39)"/></g>
+  <g transform="translate(289 171) rotate(-9)">
+    <rect x="-113" y="-116" width="226" height="246" rx="22" fill="#103f52"/>
+    <rect x="-113" y="-123" width="226" height="246" rx="22" fill="url(#board)"/>
+    <rect x="-97" y="-108" width="194" height="214" rx="12" fill="#fff9e6"/>
+    <path d="M-40-87v-26h21a20 20 0 0 1 40 0h22v26z" fill="#efa34b"/>
+    <circle cy="-114" r="7" fill="#1c555a"/>
+    <path stroke="#8fb7af" stroke-width="10" stroke-linecap="round" d="M-69-55H57M-69-36h79M-28 1h84M-28 39h70M-28 76h59"/>
+    <g stroke="#549d95" stroke-width="5"><rect x="-72" y="-10" width="24" height="24" rx="5"/><rect x="-72" y="27" width="24" height="24" rx="5"/><rect x="-72" y="64" width="24" height="24" rx="5"/></g>
+    <path d="m-72 30 12 14 25-32" stroke="#ef654d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(473 64) rotate(34)">
+    <rect width="40" height="197" rx="9" fill="#fd785d"/>
+    <path d="M0 29h40v170H0" fill="#fac344"/><path d="M25 29h15v170H25" fill="#ed8e41"/>
+    <path d="M0 25h40v18H0" fill="#fff3c9"/><path d="M0 199h40l-20 53z" fill="#ffe4aa"/><path d="M12 231h16l-8 21z" fill="#193c52"/>
+  </g>
+  <use href="#spark" x="104" y="131"/><use href="#spark" x="541" y="196"/><use href="#spark" x="150" y="71"/>
+</svg>

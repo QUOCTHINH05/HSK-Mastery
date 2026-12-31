@@ -1,8 +1,9 @@
 import { ref, reactive, computed, watch, nextTick, onBeforeUnmount } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
 import { quizModes, wordCountOptions } from '../config.js?v=20261227-2';
 import { speakChinese, stopSpeaking, playEffect } from '../speech.js?v=20261231-2';
+import { showToast } from '../ui/toast.js';
 import { getSinoVietnamese } from './sino-vietnamese.js';
-import { createTopicSession, groupTopics, filterTopics, statusLabels, passed } from './topics.js';
+import { createTopicSession, groupTopics, filterTopics, statusLabels, topicProgress, passed } from './topics.js';
 import template from '../templates/study/dashboard.js?v=20261231-2';
 
 const scenes = ['lesson', 'terraces', 'river', 'lanterns', 'passage'];
@@ -14,7 +15,7 @@ const modes = [
 
 export default {
     template,
-    props: ['wordsByLevel', 'initialLevel', 'voice', 'direction', 'count'],
+    props: ['wordsByLevel', 'initialLevel', 'voice', 'owner', 'direction', 'count'],
     emits: ['level', 'start'],
     setup(props, { emit }) {
         const heading = ref(null);
@@ -25,6 +26,7 @@ export default {
         const query = ref('');
         const filter = ref('');
         const progress = ref({});
+        let store;
         const catalog = computed(() => scenes.map((image, i) => {
             const words = props.wordsByLevel[i + 1];
             return { level: i + 1, image, total: words.length, topics: groupTopics(words) };
@@ -36,6 +38,8 @@ export default {
         function mark(key, status, starting = false) {
             if (starting && progress.value[key]) return;
             progress.value[key] = status;
+            try { store.write(key, status); }
+            catch { showToast('Không thể lưu tiến độ trên trình duyệt này.'); }
         }
 
         const audioError = ref(false);
@@ -54,6 +58,11 @@ export default {
         const success = computed(() => passed(correct.value, lesson.queue.length));
         const following = computed(() => current.value.topics[lesson.topic.number]);
 
+        watch(() => props.owner, uid => {
+            if (lesson.topic) session.close();
+            store = topicProgress(localStorage, uid);
+            progress.value = store.read();
+        }, { immediate: true });
         onBeforeUnmount(stopSpeaking);
 
         function chooseLevel(value) {

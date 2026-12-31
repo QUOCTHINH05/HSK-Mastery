@@ -28,6 +28,23 @@ export function passed(correct, total) {
     return total > 0 && correct * 5 > total * 4;
 }
 
+export function topicProgress(storage, uid) {
+    const key = 'hsk_mastery_topics_v1:' + (uid ? 'user:' + uid : 'guest');
+    function read() {
+        try {
+            const saved = JSON.parse(storage.getItem(key) || '{}');
+            return Object.fromEntries(Object.entries(saved).filter(([, value]) =>
+                value === 'done' || value === 'learning'));
+        } catch { return {}; }
+    }
+    return {
+        read,
+        write(topicKey, status) {
+            storage.setItem(key, JSON.stringify({ ...read(), [topicKey]: status }));
+        },
+    };
+}
+
 // A topic review uses its own queue and score, independent of timed practice and records.
 export function createTopicSession({ reactive, speak, stop, mark, effect }) {
     const state = reactive({

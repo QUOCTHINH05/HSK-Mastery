@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { groupTopics, filterTopics, passed, createTopicSession } from '../js/study/topics.js';
+import { groupTopics, filterTopics, passed, topicProgress, createTopicSession } from '../js/study/topics.js';
 import { getSinoVietnamese } from '../js/study/sino-vietnamese.js';
 import { generateQuizOptions } from '../js/quiz.js';
 
@@ -86,4 +86,17 @@ test('wrong options cannot repeat the correct meaning or one of its synonyms', (
         assert.equal(choices.length, 4);
         assert.ok(!choices.includes(similar));
     }
+});
+
+test('local progress survives reloads and keeps guests, accounts and levels separate', () => {
+    const data = new Map();
+    const storage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) };
+    const guest = topicProgress(storage, '');
+    const account = topicProgress(storage, 'a');
+    guest.write('1:family', 'learning');
+    account.write('1:family', 'done');
+    account.write('2:family', 'learning');
+    assert.deepEqual(topicProgress(storage, 'a').read(), { '1:family': 'done', '2:family': 'learning' });
+    assert.deepEqual(guest.read(), { '1:family': 'learning' });
+    assert.deepEqual(topicProgress(storage, 'b').read(), {});
 });

@@ -23,7 +23,6 @@ export default `
                 <h1>{{ pageInfo.label }}</h1><p>{{ pageInfo.description }}</p></div>
             <span class="workspace-level"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>HSK 1–5</span>
             <details id="palette-picker" class="palette-picker"></details>
-            <div class="account" id="account"></div>
         </header>
 
         <div id="workspace-content" tabindex="-1" class="workspace-content flex-1 max-w-6xl w-full mx-auto px-4">
@@ -41,7 +40,7 @@ export default `
             </div>
             <study-dashboard v-else-if="currentView === 'dashboard'" :key="dashboardKey"
                 :words-by-level="wordsByLevel" :initial-level="studyLevel" :voice="selectedVoiceId"
-                :owner="studyOwner" :direction="quizMode" :count="sessionWordCount"
+                :direction="quizMode" :count="sessionWordCount"
                 @start="startStudy" @level="studyLevel = $event"></study-dashboard>
             <template v-else-if="currentView === 'tutor'">${tutorTemplate}</template>
             <template v-else-if="currentView === 'scan' || currentView === 'ai-quiz'">${learningTemplate}</template>

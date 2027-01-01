@@ -15,12 +15,10 @@ import { createReaderController } from './reader.js';
 import { showToast } from './ui/toast.js';
 import { createThemeController } from './ui/theme.js';
 import { mountPalettePicker } from './ui/palette.js';
-import { mountAccount } from './auth/ui.js';
-import { wordKey } from './auth/progress.js';
 import { createNavigationController } from './ui/navigation.js';
 import { createSidebarController, navigationGroups } from './ui/sidebar.js?v=20261227-2';
 import { createQuizSessionController } from './quiz-session.js?v=20261231-1';
-import studyPageTemplate from './templates/study-page.js?v=20261231-3';
+import studyPageTemplate from './templates/study-page.js?v=20270101-1';
 import StudyDashboard from './study/dashboard.js';
 import { getSinoVietnamese } from './study/sino-vietnamese.js';
 import ReadingLibrary from './readings/library.js?v=20261227-2';
@@ -102,7 +100,6 @@ createApp({
         const quizMode = ref('cn-vi');
         const entryLevel = Number(new URLSearchParams(window.location.search).get('level'));
         const studyLevel = ref(HSK_LEVELS.includes(entryLevel) ? entryLevel : 0);
-        const studyOwner = ref('');
         const dashboardKey = ref(0);
         const exerciseType = ref('quiz');
         const challengeAnswer = ref('');
@@ -112,30 +109,6 @@ createApp({
         const collections = ref(loadCollections(NB_KEY, HSK_LEVELS));
 
         const records = ref(loadRecords());
-        let account;
-        let accountData = null;
-        const wordsByKey = new Map();
-        function applyProgress(data) {
-            accountData = data;
-            if (!data) {
-                collections.value = loadCollections(NB_KEY, HSK_LEVELS);
-                records.value = loadRecords();
-                return;
-            }
-            const grouped = Object.fromEntries(HSK_LEVELS.map(level => [level, []]));
-            for (const key of data.words) {
-                const word = wordsByKey.get(key);
-                if (word) grouped[word.level].push(word);
-            }
-            collections.value = grouped;
-            records.value = data.records;
-        }
-        function saveCollectionChanges(words, added) {
-            if (!accountData) return saveCollections(NB_KEY, collections.value);
-            account.progress.save({ words: Object.fromEntries(words.map(word => [wordKey(word), added])) });
-        }
-        onBeforeUnmount(() => account?.dispose());
-
         const timerSeconds = ref(0);
         const timerRunning = ref(false);
         const timer = createTimer(timerSeconds, timerRunning);
@@ -213,12 +186,8 @@ createApp({
 
         onMounted(async () => {
             mountPalettePicker();
-            account = mountAccount(applyProgress);
-            account.auth.subscribe(({ user }) => { studyOwner.value = user?.uid || ''; });
             try {
                 dictionary.value = await loadDictionary();
-                for (const word of dictionary.value) wordsByKey.set(wordKey(word), word);
-                if (accountData) applyProgress(accountData);
             } catch (e) {
                 loadError.value = e.message || String(e);
             } finally {
@@ -242,8 +211,7 @@ createApp({
         const stopTimer = timer.stop;
 
         const saveRecordIfBetter = (mode, size, level, correct, timeSec) => {
-            return writeRecordIfBetter(records.value, mode, size, level, correct, timeSec,
-                accountData ? (key, record) => account.progress.save({ records: { [key]: record } }) : undefined);
+            return writeRecordIfBetter(records.value, mode, size, level, correct, timeSec);
         };
 
         const toggleTheme = theme.toggle;
@@ -302,8 +270,6 @@ createApp({
                 if (!silent) showToast('Từ này đã có trong collections.');
                 return result;
             }
-            if (!wordsByKey.has(wordKey(word))) wordsByKey.set(wordKey(word), word);
-            saveCollectionChanges([word], true);
             if (!silent) showToast(`Đã thêm «${word.word}» vào collections HSK ${word.level}.`);
             return result;
         };
@@ -313,18 +279,18 @@ createApp({
         };
 
         const removeFromCollection = (level, index) => {
-            saveCollectionChanges(collections.value[level].splice(index, 1), false);
+            collections.value[level].splice(index, 1);
         };
 
         const clearCollection = (level) => {
             if (confirm(`Xóa toàn bộ collections HSK ${level}?`)) {
-                saveCollectionChanges(collections.value[level].splice(0), false);
+                collections.value[level] = [];
             }
         };
 
         const clearAllCollections = () => {
             if (!confirm('Xóa toàn bộ collections của tất cả cấp độ?')) return;
-            saveCollectionChanges(HSK_LEVELS.flatMap(level => collections.value[level].splice(0)), false);
+            for (const level of HSK_LEVELS) collections.value[level] = [];
         };
 
         const speak = (text) => {
@@ -417,6 +383,7 @@ createApp({
 
         const notebookKey = (w, i) => `${w.word}-${w.level}-${i}`;
 
+        watch(collections, (v) => saveCollections(NB_KEY, v), { deep: true });
         watch(selectedVoiceId, (v) => localStorage.setItem(VOICE_KEY, v));
         watch(isDarkMode, (v) => theme.apply(v));
         watch(dictLevel, () => {
@@ -428,7 +395,7 @@ createApp({
             dictPageStart, dictPageEnd, isDictionaryMatch, isDictionaryActive,
             revealDictionaryResult, jumpDictionaryResult, clearDictionarySearch,
             openFooterView,
-            studyLevel, studyOwner, dashboardKey, wordsByLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
+            studyLevel, dashboardKey, wordsByLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
             sidebar, shell, sidebarGroups, activeNavView, pageInfo, selectSidebarView,
             learning, learn, scanToReader, scanToTutor,
             tutor, chat, chatSession, chatMessages, chatStatus, trackChatScroll, scrollChatDown,

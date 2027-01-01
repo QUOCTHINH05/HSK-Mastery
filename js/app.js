@@ -4,21 +4,25 @@ import { NB_KEY, quizModes, wordCountOptions, voiceOptions, VOICE_KEY, AI_CONFIG
 import { createApiClient } from './api/client.js?v=20261204-1';
 import { createTutorController, countCharacters } from './tutor/state.js?v=20261130-2';
 import { createLearningController } from './tutor/learning.js?v=20261204-1';
-import { loadDictionary } from './data-loader.js?v=20261227-1';
-import { speakChinese, stopSpeaking, refreshZhVoices, playEffect } from './speech.js?v=20261227-2';
-import { loadRecords, getBestRecord as readBestRecord, saveRecordIfBetter as writeRecordIfBetter } from './records.js';
+import { loadDictionary } from './data-loader.js?v=20261231-2';
+import { speakChinese, stopSpeaking, refreshZhVoices, playEffect } from './speech.js?v=20261231-2';
+import { loadRecords, getBestRecord as readBestRecord, saveRecordIfBetter as writeRecordIfBetter } from './records.js?v=20261228-1';
 import { loadCollections, saveCollections, addCollectionWord } from './collections.js';
 import { DICT_PAGE_SIZE, groupWordsByLevel, getDictionaryPageCount, getDictionaryPage, getDictionaryTabPages, getDictionaryWordCount, buildDictionarySearchIndex, searchDictionary } from './dictionary.js?v=20261205-1';
-import { generateQuizOptions, getQuizOptionLabel, getQuizOptionTextClass, isQuizAnswerCorrect, getQuizOptionClass, getChallengeAnswer, getChallengeRecordMode } from './quiz.js?v=20261204-3';
+import { generateQuizOptions, getQuizOptionLabel, getQuizOptionTextClass, isQuizAnswerCorrect, getQuizOptionClass, getChallengeAnswer, getChallengeRecordMode } from './quiz.js?v=20261231-2';
 import { createTimer, formatTime as formatClock } from './timer.js';
 import { createReaderController } from './reader.js';
 import { showToast } from './ui/toast.js';
 import { createThemeController } from './ui/theme.js';
 import { mountPalettePicker } from './ui/palette.js';
+import { mountAccount } from './auth/ui.js';
+import { wordKey } from './auth/progress.js';
 import { createNavigationController } from './ui/navigation.js';
 import { createSidebarController, navigationGroups } from './ui/sidebar.js?v=20261227-2';
-import { createQuizSessionController } from './quiz-session.js?v=20261204-3';
-import studyPageTemplate from './templates/study-page.js?v=20261227-3';
+import { createQuizSessionController } from './quiz-session.js?v=20261231-1';
+import studyPageTemplate from './templates/study-page.js?v=20261231-3';
+import StudyDashboard from './study/dashboard.js';
+import { getSinoVietnamese } from './study/sino-vietnamese.js';
 import ReadingLibrary from './readings/library.js?v=20261227-2';
 
 const HSK_LEVELS = [1, 2, 3, 4, 5];
@@ -32,7 +36,7 @@ function toggleShowPinyin() {
 
 createApp({
     template: studyPageTemplate,
-    components: { ReadingLibrary },
+    components: { ReadingLibrary, StudyDashboard },
     setup() {
         const loading = ref(true);
         const loadError = ref('');
@@ -97,7 +101,9 @@ createApp({
         onBeforeUnmount(() => { tutor.dispose(); learning.dispose(); sidebar.dispose(); stopSpeaking(); });
         const quizMode = ref('cn-vi');
         const entryLevel = Number(new URLSearchParams(window.location.search).get('level'));
-        const studyLevel = ref(HSK_LEVELS.includes(entryLevel) ? entryLevel : 1);
+        const studyLevel = ref(HSK_LEVELS.includes(entryLevel) ? entryLevel : 0);
+        const studyOwner = ref('');
+        const dashboardKey = ref(0);
         const exerciseType = ref('quiz');
         const challengeAnswer = ref('');
         const challengeAnswered = ref(false);
@@ -106,6 +112,29 @@ createApp({
         const collections = ref(loadCollections(NB_KEY, HSK_LEVELS));
 
         const records = ref(loadRecords());
+        let account;
+        let accountData = null;
+        const wordsByKey = new Map();
+        function applyProgress(data) {
+            accountData = data;
+            if (!data) {
+                collections.value = loadCollections(NB_KEY, HSK_LEVELS);
+                records.value = loadRecords();
+                return;
+            }
+            const grouped = Object.fromEntries(HSK_LEVELS.map(level => [level, []]));
+            for (const key of data.words) {
+                const word = wordsByKey.get(key);
+                if (word) grouped[word.level].push(word);
+            }
+            collections.value = grouped;
+            records.value = data.records;
+        }
+        function saveCollectionChanges(words, added) {
+            if (!accountData) return saveCollections(NB_KEY, collections.value);
+            account.progress.save({ words: Object.fromEntries(words.map(word => [wordKey(word), added])) });
+        }
+        onBeforeUnmount(() => account?.dispose());
 
         const timerSeconds = ref(0);
         const timerRunning = ref(false);
@@ -119,7 +148,6 @@ createApp({
         const options = ref([]);
         const answered = ref(false);
         const selectedOption = ref(null);
-        const wasLastCorrect = ref(false);
         const sessionWordCount = ref(20);
 
         const dictLevel = ref(1);
@@ -185,8 +213,12 @@ createApp({
 
         onMounted(async () => {
             mountPalettePicker();
+            account = mountAccount(applyProgress);
+            account.auth.subscribe(({ user }) => { studyOwner.value = user?.uid || ''; });
             try {
                 dictionary.value = await loadDictionary();
+                for (const word of dictionary.value) wordsByKey.set(wordKey(word), word);
+                if (accountData) applyProgress(accountData);
             } catch (e) {
                 loadError.value = e.message || String(e);
             } finally {
@@ -210,17 +242,29 @@ createApp({
         const stopTimer = timer.stop;
 
         const saveRecordIfBetter = (mode, size, level, correct, timeSec) => {
-            return writeRecordIfBetter(records.value, mode, size, level, correct, timeSec);
+            return writeRecordIfBetter(records.value, mode, size, level, correct, timeSec,
+                accountData ? (key, record) => account.progress.save({ records: { [key]: record } }) : undefined);
         };
 
         const toggleTheme = theme.toggle;
-        const showView = navigation.showView;
+        const showView = view => {
+            if (['quiz', 'challenge'].includes(currentView.value) && currentView.value !== view) {
+                stopTimer();
+                stopSpeaking();
+            }
+            navigation.showView(view);
+        };
         const openFooterView = async view => {
             showView(view);
             await nextTick();
             window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         };
         const selectSidebarView = view => {
+            if (view === 'dashboard') {
+                studyLevel.value = 0;
+                dashboardKey.value++;
+                window.scrollTo(0, 0);
+            }
             showView(view);
             sidebar.navigated();
             if (view === 'readings') window.scrollTo(0, 0);
@@ -247,7 +291,6 @@ createApp({
             options.value = generateQuizOptions(dictionary.value, correct, currentLevel.value, quizMode.value);
             answered.value = false;
             selectedOption.value = null;
-            wasLastCorrect.value = false;
         };
 
         const isCorrect = (opt) => isQuizAnswerCorrect(opt, currentQuestion.value);
@@ -259,6 +302,8 @@ createApp({
                 if (!silent) showToast('Từ này đã có trong collections.');
                 return result;
             }
+            if (!wordsByKey.has(wordKey(word))) wordsByKey.set(wordKey(word), word);
+            saveCollectionChanges([word], true);
             if (!silent) showToast(`Đã thêm «${word.word}» vào collections HSK ${word.level}.`);
             return result;
         };
@@ -268,18 +313,18 @@ createApp({
         };
 
         const removeFromCollection = (level, index) => {
-            collections.value[level].splice(index, 1);
+            saveCollectionChanges(collections.value[level].splice(index, 1), false);
         };
 
         const clearCollection = (level) => {
             if (confirm(`Xóa toàn bộ collections HSK ${level}?`)) {
-                collections.value[level] = [];
+                saveCollectionChanges(collections.value[level].splice(0), false);
             }
         };
 
         const clearAllCollections = () => {
             if (!confirm('Xóa toàn bộ collections của tất cả cấp độ?')) return;
-            for (const level of HSK_LEVELS) collections.value[level] = [];
+            saveCollectionChanges(HSK_LEVELS.flatMap(level => collections.value[level].splice(0)), false);
         };
 
         const speak = (text) => {
@@ -304,7 +349,6 @@ createApp({
             options,
             answered,
             selectedOption,
-            wasLastCorrect,
             challengeAnswer,
             challengeAnswered,
             challengeWasCorrect,
@@ -330,9 +374,27 @@ createApp({
             exitQuiz,
             startReview,
         } = quizSession;
-        const startStudy = () => {
-            if (!HSK_LEVELS.includes(studyLevel.value) || !wordCountOptions.includes(sessionWordCount.value)
-                || !quizModes.some(mode => mode.id === quizMode.value)) return;
+
+        watch(() => currentView.value === 'quiz' && answered.value && !(shell.mobile && shell.open), (ready, _, onCleanup) => {
+            if (!ready) return;
+            const handleEnter = event => {
+                if (event.key !== 'Enter' || event.defaultPrevented || event.repeat || event.isComposing
+                    || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                if (event.target.closest?.('button:enabled, a[href], input, textarea, select, summary, [contenteditable], dialog')) return;
+                event.preventDefault();
+                nextQuestion();
+            };
+            window.addEventListener('keydown', handleEnter);
+            onCleanup(() => window.removeEventListener('keydown', handleEnter));
+        });
+
+        const startStudy = ({ type, direction, count }) => {
+            if (!HSK_LEVELS.includes(studyLevel.value) || !wordCountOptions.includes(count)
+                || !quizModes.some(mode => mode.id === direction)) return;
+            quizMode.value = direction;
+            sessionWordCount.value = count;
+            exerciseType.value = type;
+            window.scrollTo(0, 0);
             if (exerciseType.value === 'challenge') startChallenge(studyLevel.value);
             else if (exerciseType.value === 'quiz') startLevel(studyLevel.value);
         };
@@ -355,7 +417,6 @@ createApp({
 
         const notebookKey = (w, i) => `${w.word}-${w.level}-${i}`;
 
-        watch(collections, (v) => saveCollections(NB_KEY, v), { deep: true });
         watch(selectedVoiceId, (v) => localStorage.setItem(VOICE_KEY, v));
         watch(isDarkMode, (v) => theme.apply(v));
         watch(dictLevel, () => {
@@ -367,7 +428,7 @@ createApp({
             dictPageStart, dictPageEnd, isDictionaryMatch, isDictionaryActive,
             revealDictionaryResult, jumpDictionaryResult, clearDictionarySearch,
             openFooterView,
-            studyLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
+            studyLevel, studyOwner, dashboardKey, wordsByLevel, exerciseType, startStudy, challengeExpected, challengeRecordMode, selectedRecordMode,
             sidebar, shell, sidebarGroups, activeNavView, pageInfo, selectSidebarView,
             learning, learn, scanToReader, scanToTutor,
             tutor, chat, chatSession, chatMessages, chatStatus, trackChatScroll, scrollChatDown,
@@ -392,7 +453,6 @@ createApp({
             currentQuestion,
             answered,
             selectedOption,
-            wasLastCorrect,
             readerText,
             readerSpeaking,
             isDarkMode,
@@ -417,7 +477,7 @@ createApp({
             exitQuiz,
             optionLabel,
             optionTextClass,
-            addToCollection,
+            getSinoVietnamese,
             removeFromCollection,
             clearCollection,
             clearAllCollections,

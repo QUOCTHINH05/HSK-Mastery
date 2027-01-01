@@ -26,6 +26,7 @@ export function parseRows(data) {
         seen.add(dedupeKey);
         out.push({
             id, word, pinyin, meaning, level,
+            topic: norm(row.topic) || 'other',
             partOfSpeech: norm(row.part_of_speech),
             sinoVietnamese: norm(row.sino_vietnamese),
         });

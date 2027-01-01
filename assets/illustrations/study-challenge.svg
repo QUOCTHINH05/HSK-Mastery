@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#6958bb"/><stop offset=".6" stop-color="#cd92dc"/><stop offset="1" stop-color="#ffcc91"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2=".3"><stop stop-color="#ffc559"/><stop offset=".35" stop-color="#fff3ad"/><stop offset=".8" stop-color="#ffbc43"/><stop offset="1" stop-color="#eb7346"/></linearGradient>
+    <path id="spark" d="M0-16Q1-1 13 0Q1 1 0 16Q-1 1-13 0Q-1-1 0-16" fill="#fff4aa"/>
+    <g id="laurel" fill="#ffdd89">
+      <path d="M234 289Q140 251 154 149" stroke="#ffdd89" stroke-width="5" fill="none"/>
+      <path d="M154 173q-30-46 9-76 9 39-9 76M154 194q-45-19-46-59 40 14 46 59M161 223q-48-1-67-44 45 7 67 44M179 251q-44 15-76-18 44-9 76 18M210 275q-31 30-77 8 35-21 77-8"/>
+      <path d="M156 203q3-44 37-56-3 41-37 56M169 233q-6-40 32-57-6 35-32 57M186 260q-10-35 24-55 2 31-24 55M215 278q-12-35 12-51 12 34-12 51"/>
+    </g>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h640v320H0z"/>
+  <circle cx="320" cy="206" r="153" fill="#ffd5ad" opacity=".36"/>
+  <path d="m0 133 38-31 97 129 111-83 107 59 94-80 58 85L615 82l25 28v210H0" fill="#976cbb"/>
+  <path d="m0 173 130 87 75-43 145 89 97-77 42 25 151-91v157H0" fill="#614c9f"/>
+  <path d="m0 236 98 50 70 15 152-43 117 27 94 7 109-50v78H0" fill="#383875"/>
+  <use href="#laurel"/><use href="#laurel" transform="translate(640) scale(-1 1)"/>
+  <path d="M264 86h-66q6 91 93 84m85-84h66q-6 91-93 84" stroke="#ffbe49" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M303 167h34q-9 68 34 70v15H269v-15q43-2 34-70" fill="url(#gold)"/>
+  <path d="M234 63h172q-1 135-86 141-85-6-86-141" fill="url(#gold)"/>
+  <rect x="224" y="51" width="192" height="21" rx="10.5" fill="#ffdf84"/>
+  <path d="M320 84l14 27 31 5-23 21 6 31-28-15-28 15 6-31-23-21 31-5Z" fill="#ed9041"/>
+  <rect x="251" y="243" width="138" height="45" rx="9" fill="#433568"/>
+  <rect x="279" y="253" width="82" height="22" rx="4" fill="url(#gold)"/>
+  <path d="M237 288h166" stroke="#282a5a" stroke-width="14" stroke-linecap="round"/>
+  <use href="#spark" x="102" y="83"/><use href="#spark" x="451" y="45"/><use href="#spark" x="536" y="107"/><use href="#spark" x="192" y="47"/>
+</svg>

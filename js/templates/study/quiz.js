@@ -64,20 +64,14 @@ export default `
                     <span class="font-medium leading-snug break-words flex-1"
                         :class="optionTextClass(opt)">{{ optionLabel(opt) }}</span>
                     <span class="shrink-0 text-lg"><i v-if="answered && isCorrect(opt)"
-                            class="fa-solid fa-circle-check text-emerald-500"></i><i
+                            class="fa-solid fa-circle-check text-emerald-500" role="img" aria-label="Đáp án đúng"></i><i
                             v-else-if="answered && selectedOption === opt && !isCorrect(opt)"
-                            class="fa-solid fa-circle-xmark text-rose-500"></i></span>
+                            class="fa-solid fa-circle-xmark text-rose-500" role="img" aria-label="Đáp án sai"></i></span>
                 </button>
             </div>
-            <div v-if="answered"
-                class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 border-t border-slate-100">
-                <p v-if="!wasLastCorrect" class="text-sm text-rose-600 font-medium flex items-center gap-2">
-                    <i class="fa-solid fa-bookmark"></i>Đã thêm vào collections HSK {{ currentLevel }}
-                </p>
-                <p v-else class="text-sm text-emerald-600 font-medium"><i
-                        class="fa-solid fa-check mr-2"></i>Chính xác!</p>
-                <button type="button" @click="nextQuestion"
-                    class="px-8 py-3.5 rounded-2xl bg-blue-600 text-white font-bold shadow-lg hover:bg-blue-700 transition-colors sm:ml-auto">{{
+            <div v-if="answered" class="mt-8 flex justify-end pt-2 border-t border-slate-100">
+                <button type="button" @click="nextQuestion" aria-keyshortcuts="Enter"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-blue-600 text-white font-bold shadow-lg hover:bg-blue-700 transition-colors">{{
                     quizIndex < quizQueue.length - 1 ? 'Câu tiếp' : 'Hoàn thành' }}<i
                         class="fa-solid fa-arrow-right ml-2"></i></button>
             </div>

@@ -2,16 +2,23 @@ export function createQuizQueue(words, count = words.length) {
     return [...words].sort(() => Math.random() - 0.5).slice(0, count);
 }
 
+function meanings(word) {
+    return word.meaning.toLocaleLowerCase('vi').normalize('NFC')
+        .replace(/\([^)]*\)/g, '').split(/[,;；/\n]+/).map(part => part.trim()).filter(Boolean);
+}
+
 export function generateQuizOptions(dictionary, correct, level, quizMode) {
     const pool = dictionary.filter((word) => word.level === level && word.word !== correct.word);
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     const wrong = [];
-    const used = new Set([correct.word]);
+    const label = word => getQuizOptionLabel(word, quizMode).normalize('NFC').trim().toLocaleLowerCase('vi');
+    const used = new Set([label(correct)]);
+    const accepted = new Set(meanings(correct));
 
     for (const word of shuffled) {
         if (wrong.length >= 3) break;
-        const key = `${word.word}|${word.meaning}`;
-        if (used.has(key)) continue;
+        const key = label(word);
+        if (used.has(key) || meanings(word).some(part => accepted.has(part))) continue;
         used.add(key);
         wrong.push(word);
     }

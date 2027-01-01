@@ -2,7 +2,7 @@ export default `
 <main class="dictionary-view fade-in space-y-5">
     <section class="dictionary-toolbar" aria-labelledby="dictionary-title">
         <div class="dictionary-heading">
-            <div><h2 id="dictionary-title">Từ điển HSK</h2><p>Tra từ, nghe phát âm và lưu những điều cần nhớ.</p></div>
+            <div><h2 id="dictionary-title">Từ điển HSK</h2><p>Tra nghĩa, xem âm Hán Việt và nghe phát âm tiếng Trung.</p></div>
             <div class="dictionary-levels" role="group" aria-label="Cấp độ từ điển">
                 <button v-for="lvl in HSK_LEVELS" :key="\`dict-level-\${lvl}\`" type="button"
                     @click="selectDictLevel(lvl)" :class="{ 'is-active': dictLevel === lvl }"
@@ -51,16 +51,16 @@ export default `
 
     <section class="glass rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="dictionary-table w-full min-w-[960px]">
-                <thead class="bg-slate-50 border-b border-slate-200">
+            <table class="dictionary-table w-full min-w-[800px]">
+                <thead class="bg-slate-50 border-b border-slate-200 whitespace-nowrap">
                     <tr class="text-left text-sm text-slate-700">
                         <th class="px-3 py-3">#</th>
-                        <th class="px-3 py-3">Hán tự</th>
+                        <th class="px-3 py-3 min-w-28">Hán tự</th>
                         <th class="px-3 py-3">Pinyin</th>
                         <th class="px-3 py-3">Từ loại</th>
+                        <th class="px-3 py-3 min-w-36">Hán Việt</th>
                         <th class="px-3 py-3">Nghĩa từ</th>
                         <th class="px-3 py-3 text-center">Nghe</th>
-                        <th class="px-3 py-3 text-center">Collections</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -72,13 +72,12 @@ export default `
                         <td class="px-3 py-3 cn-font text-xl font-bold text-slate-900">{{ w.word }}</td>
                         <td class="px-3 py-3 text-slate-700">{{ w.pinyin }}</td>
                         <td class="px-3 py-3 text-slate-600">{{ w.partOfSpeech || '—' }}</td>
+                        <td class="px-3 py-3 text-slate-700">{{ getSinoVietnamese(w) || '—' }}</td>
                         <td class="px-3 py-3 text-slate-700">{{ w.meaning }}</td>
-                        <td class="px-3 py-3 text-center"><button @click="speak(w.word)"
-                                class="p-2 rounded-lg hover:bg-blue-100 text-blue-700"><i
-                                    class="fa-solid fa-volume-high"></i></button></td>
-                        <td class="px-3 py-3 text-center"><button @click="addToCollection(w)"
-                                class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 font-semibold"><i
-                                    class="fa-solid fa-bookmark mr-1"></i>Thêm</button></td>
+                        <td class="px-3 py-3 text-center"><button type="button" @click="speak(w.word)"
+                                :aria-label="'Nghe phát âm ' + w.word"
+                                class="p-2 rounded-lg text-[color:var(--dict-accent)] hover:bg-[var(--dict-tint)]"><i
+                                    class="fa-solid fa-volume-high" aria-hidden="true"></i></button></td>
                     </tr>
                 </tbody>
             </table>

@@ -1,622 +1,622 @@
 id,hanzi,pinyin,part_of_speech,sino_vietnamese,meaning_vi,level,topic
-1,你,nǐ,Đại từ,,bạn,1,pronounce
-2,好,hǎo,Tính từ,,tốt,1,description
-3,你好,nǐhǎo,Cụm từ (chào hỏi),,xin chào,1,greeting
-4,很,hěn,Phó từ,,rất,1,grammar
-5,不,bù,Phó từ,,(phủ định) không,1,grammar
-6,太,tài,Phó từ,,quá,1,grammar
-7,忙,máng,Tính từ,,bận,1,description
-8,吗,ma,Trợ từ,,(từ nghi vấn) không,1,questions
-9,累,lèi,Tính từ,,mệt,1,description
-10,大,dà,Tính từ,,"to, lớn",1,description
-11,家,jiā,Danh từ,,nhà,1,home
-12,大家,dàjiā,Danh từ,,mọi người,1,pronounce
-13,我,wǒ,Đại từ,,tôi,1,pronounce
-14,叫,jiào,Động từ,,"gọi, tên là",1,introduction
-15,谢谢,xièxie,Động từ,,cảm ơn,1,greeting
-16,不客气,bù kèqi,Cụm từ (giao tiếp),,"đừng khách sáo, đừng khách khí",1,greeting
-17,没关系,méiguānxi,Cụm từ (giao tiếp),,không sao đâu,1,greeting
-18,对不起,duìbuqǐ,Động từ,,xin lỗi,1,greeting
-19,学习,xuéxí,Động từ,,học tập,1,study
-20,英语,yīngyǔ,Danh từ,,Tiếng Anh,1,introduction
-21,汉语,hànyǔ,Danh từ,,Tiếng Trung,1,introduction
-22,韩语,hányǔ,Danh từ,,Tiếng Hàn,1,introduction
-23,不用谢,bùyòngxiè,Cụm từ (giao tiếp),,khỏi cảm ơn,1,greeting
-24,有,yǒu,Động từ,,có,1,simple_statements
-25,没有,méiyǒu,Động từ,,không có,1,simple_statements
-26,爸爸,bàba,Danh từ,,"ba, cha",1,family
-27,妈妈,māma,Danh từ,,mẹ,1,family
-28,姐姐,jiějie,Danh từ,,chị gái,1,family
-29,弟弟,dìdi,Danh từ,,em trai,1,family
-30,哥哥,gēge,Danh từ,,anh trai,1,family
-31,妹妹,mèimei,Danh từ,,em gái,1,family
-32,一,yī,Số từ,,một,1,numbers
-33,二,èr,Số từ,,hai,1,numbers
-34,三,sān,Số từ,,ba,1,numbers
-35,四,sì,Số từ,,bốn,1,numbers
-36,五,wǔ,Số từ,,năm,1,numbers
-37,六,liù,Số từ,,sáu,1,numbers
-38,七,qī,Số từ,,bảy,1,numbers
-39,八,bā,Số từ,,tám,1,numbers
-40,九,jiǔ,Số từ,,chín,1,numbers
-41,十,shí,Số từ,,mười,1,numbers
-42,百,bǎi,Số từ,,trăm,1,numbers
-43,和,hé,Liên từ,,và,1,grammar
-44,几,jǐ,Đại từ (nghi vấn),,"vài, mấy (số lượng ít)",1,questions
-45,什么,shénme,Đại từ,,cái gì,1,questions
-46,名字,míngzì,Danh từ,,tên,1,introduction
-47,哪,nǎ,Đại từ (nghi vấn),,ở đâu,1,questions
-48,那,nà,Đại từ,,"cái đó, việc đó, ở đó",1,position
-49,国,guó,Danh từ,,quốc gia,1,countries
-50,人,rén,Danh từ,,người,1,countries
-51,中国,zhōngguó,Danh từ,,Trung Quốc,1,countries
-52,越南,yuènán,Danh từ,,Việt Nam,1,countries
-53,韩国,hánguó,Danh từ,,Hàn Quốc,1,countries
-54,美国,měiguó,Danh từ,,"Hoa Kỳ, Mỹ",1,countries
-55,英国,yīngguó,Danh từ,,Vương quốc Anh,1,countries
-56,泰国,tàiguó,Danh từ,,Thái Lan,1,countries
-57,是,shì,Động từ,,là,1,simple_statements
-58,认识,rènshi,Động từ,,biết,1,introduction
-59,对,duì,Giới từ,,đúng,1,grammar
-60,高兴,gāoxìng,Tính từ,,vui mừng,1,description
-61,也,yě,Phó từ,,cũng,1,grammar
-62,您,nín,Đại từ,,"ông, bà, ngài (lịch sự)",1,pronounce
-63,他,tā,Đại từ,,"anh ấy, chú ấy, ông ấy",1,pronounce
-64,她,tā,Đại từ,,"cô ấy, chị ấy, bà ấy",1,pronounce
-65,它,tā,Đại từ,,nó,1,pronounce
-66,多,duō,Tính từ,,nhiều,1,description
-67,岁,suì,Số từ,,tuổi,1,time
-68,老师,lǎoshī,Danh từ,,giáo viên,1,study
-69,今年,jīnnián,Danh từ (thời gian),,năm nay,1,time
-70,多大,duōdà,Cụm từ (nghi vấn),,bao nhiêu tuổi,1,time
-71,女儿,nǚér,Danh từ,,con gái,1,family
-72,儿子,érzi,Danh từ,,con trai,1,family
-73,同学,tóngxué,Danh từ,,bạn học,1,study
-74,学生,xuésheng,Danh từ,,học sinh,1,study
-75,大学,dàxué,Danh từ,,đại học,1,place
-76,会,huì,Động từ,,sẽ; biết,1,simple_statements
-77,说,shuō,Động từ,,nói,1,basic_verbs
-78,写,xiě,Động từ,,viết,1,study
-79,读,dú,Động từ,,đọc,1,study
-80,听,tīng,Động từ,,nghe,1,basic_verbs
-81,怎么,zěnme,Đại từ (nghi vấn),,"thế nào, làm sao",1,questions
-82,只,zhǐ,Phó từ,,chỉ,1,grammar
-83,的,de,Trợ từ,,của,1,grammar
-84,喜欢,xǐhuan,Động từ,,thích,1,simple_statements
-85,菜,cài,Danh từ,,"đồ ăn, món ăn",1,eating
-86,吃,chī,Động từ,,ăn,1,basic_verbs
-87,好吃,hàochī,Tính từ,,ngon,1,eating
-88,包子,bāozi,Danh từ,,bánh bao,1,eating
-89,饺子,jiǎozi,Danh từ,,"bánh chẻo, há cảo",1,eating
-90,面包,miànbāo,Danh từ,,bánh mỳ,1,eating
-91,面条,miàntiáo,Danh từ,,mỳ sợi,1,eating
-92,河粉,héfěn,Danh từ,,phở,1,eating
-93,这,zhè,Đại từ,,cái này,1,position
-95,两,liǎng,Số từ,,hai,1,numbers
-96,个,gè,Lượng từ,,(lượng từ chỉ số lượng),1,numbers
-97,米饭,mǐfàn,Danh từ,,cơm,1,eating
-98,今天,jīntiān,Danh từ (thời gian),,hôm nay,1,time
-99,明天,míngtiān,Danh từ (thời gian),,ngày mai,1,time
-100,月,yuè,Danh từ,,mặt trăng,1,time
-101,号,hào,Lượng từ,,con số,1,time
-102,星期,xīngqī,Danh từ (thời gian),,tuần,1,time
-103,去,qù,Động từ,,đi,1,basic_verbs
-104,学校,xuéxiào,Danh từ,,trường học,1,place
-105,看,kàn,Động từ,,"nhìn, xem",1,basic_verbs
-106,书,shū,Danh từ,,sách,1,study
-107,再见,zàijiàn,Động từ,,tạm biệt,1,greeting
-108,图书馆,túshūguǎn,Danh từ,,thư viện,1,place
-109,我们,wǒmen,Đại từ,,chúng ta,1,pronounce
-110,饿,è,Tính từ,,đói bụng,1,description
-111,想,xiǎng,Động từ,,nghĩ; muốn,1,simple_statements
-112,要,yào,Động từ,,muốn,1,simple_statements
-113,喝,hē,Động từ,,uống,1,basic_verbs
-114,茶,chá,Danh từ,,trà,1,eating
-115,奶茶,nǎichá,Danh từ,,trà sữa,1,eating
-116,店,diàn,Danh từ,,"cửa hàng, tiệm",1,place
-117,饭店,fàndiàn,Danh từ,,"nhà hàng, quán ăn",1,place
-118,奶茶店,nǎichá diàn,Danh từ,,tiệm trà sữa,1,place
-119,买,mǎi,Động từ,,mua,1,basic_verbs
-120,卖,mài,Động từ,,bán,1,basic_verbs
-121,杯子,bēizi,Danh từ,,"cái ly, cái cốc",1,home
-122,多少,duōshǎo,Đại từ (nghi vấn),,bao nhiêu,1,questions
-123,小,xiǎo,Tính từ,,"bé, nhỏ",1,description
-124,猫,māo,Danh từ,,con mèo,1,home
-125,狗,gǒu,Danh từ,,con chó,1,home
-126,在,zài,Động từ / Giới từ,,"(tồn tại) đang, ở",1,position
-127,里,lǐ,Danh từ (phương vị),,bên trong,1,position
-128,外,wài,Danh từ (phương vị),,bên ngoài,1,position
-129,哪儿,nǎr,Đại từ (nghi vấn),,ở đâu,1,questions
-130,这儿,zhèr,Đại từ,,ở đây,1,position
-131,那儿,nàr,Đại từ,,"ở đằng kia, ở đó",1,position
-132,工作,gōngzuò,Danh từ / Động từ,,công việc,1,introduction
-133,工人,gōngrén,Danh từ,,công nhân,1,introduction
-134,医院,yīyuàn,Danh từ,,bệnh viện,1,place
-135,银行,yínháng,Danh từ,,ngân hàng,1,place
-136,医生,yīshēng,Danh từ,,bác sỹ,1,introduction
-137,看见,kànjiàn,Động từ,,nhìn thấy,1,basic_verbs
-138,手机,shǒujī,Danh từ,,điện thoại cầm tay,1,home
-139,桌子,zhuōzi,Danh từ,,cái bàn,1,home
-140,椅子,yǐzi,Danh từ,,cái ghế,1,home
-141,上,shàng,Danh từ (phương vị),,"ở trên, lên",1,position
-142,下,xià,Danh từ (phương vị),,"ở dưới, xuống",1,position
-143,电脑,diànnǎo,Danh từ,,máy tính,1,home
-144,本,běn,Lượng từ,,(lượng từ cho sách vở),1,study
-145,前面,qiánmiàn,Danh từ (phương vị),,"phía trước, đằng trước",1,position
-146,后面,hòumiàn,Danh từ (phương vị),,"phía sau, đằng sau",1,position
-147,谁,shéi,Đại từ (nghi vấn),,ai,1,questions
-148,能,néng,Động từ,,có thể,1,simple_statements
-149,做,zuò,Động từ,,"làm, nấu (ăn)",1,basic_verbs
-150,坐,zuò,Động từ,,ngồi,1,basic_verbs
-151,请,qǐng,Động từ,,"mời, xin mời, làm ơn",1,greeting
-152,现在,xiànzài,Danh từ (thời gian),,"hiện tại, bây giờ",2,time
-153,点,diǎn,Danh từ,,"giờ (thời gian), điểm",2,time
-154,分钟,fēnzhōng,Lượng từ,,phút,2,time
-155,午饭,wǔfàn,Danh từ,,bữa trưa,2,meals
-156,半,bàn,Số từ,,phân nửa,2,time
-157,前,qián,Danh từ (phương vị),,"trước, trước khi",2,time
-158,钱,qián,Danh từ,,tiền,2,money_and_units
-159,早上,zǎoshang,Danh từ (thời gian),,"buổi sáng, sáng sớm (trước 8h)",2,time
-160,上午,shàngwǔ,Danh từ (thời gian),,buổi sáng (sau 8h),2,time
-161,下午,xiàwǔ,Danh từ (thời gian),,buổi chiều,2,time
-162,晚上,wǎnshàng,Danh từ (thời gian),,buổi tối,2,time
-163,早饭,zǎofàn,Danh từ,,bữa ăn sáng,2,meals
-164,晚饭,wǎnfàn,Danh từ,,bữa ăn tối,2,meals
-165,回,huí,Động từ,,trở về,2,movement
-166,电影,diànyǐng,Danh từ,,bộ phim,2,entertainment
-167,差,chà,Tính từ / Danh từ,,"kém, sai, khác",2,comparison
-168,刻,kè,Lượng từ,,khắc (15 phút),2,time
-169,吧,ba,Trợ từ,,(trợ từ ngữ khí): hãy (đề nghị làm gì đó); hoặc để khẳng định lại ý vừa nói,2,grammar
-170,冷,lěng,Tính từ,,lạnh,2,weather
-171,热,rè,Tính từ,,nóng,2,weather
-172,了,le,Trợ từ,,"rồi, đã",2,grammar
-173,雨,yǔ,Danh từ,,mưa,2,weather
-174,北京,běijīng,Danh từ,,Bắc Kinh,2,cities_and_countries
-175,身体,shēntǐ,Danh từ,,sức khỏe,2,health
-176,水果,shuǐguǒ,Danh từ,,"hoa quả, trái cây",2,food
-177,天气,tiānqì,Danh từ,,thời tiết,2,weather
-178,下雨,xiàyǔ,Động từ,,"đổ mưa, trời mưa",2,weather
-179,一点儿,yīdiǎnr,Phó từ / Danh từ,,một chút,2,degree
-180,怎么样,zěnmeyàng,Đại từ (nghi vấn),,thế nào,2,conversation
-181,喂,wèi,Động từ,,Alo,2,phone_and_internet
-182,位,wèi,Lượng từ,,vị (xưng hô lịch sự),2,quantity
-183,正在,zhèngzài,Phó từ,,đang (nhấn mạnh),2,timing
-184,上网,shàngwǎng,Động từ,,lên mạng,2,phone_and_internet
-185,网上,wǎngshàng,Danh từ (phương vị),,trên mạng,2,phone_and_internet
-186,找,zhǎo,Động từ,,tìm,2,actions
-187,网友,wǎngyǒu,Danh từ,,bạn trên mạng,2,phone_and_internet
-188,睡觉,shuìjiào,Động từ,,ngủ,2,daily_routine
-189,爱,ài,Động từ,,"yêu, thích",2,relationships
-190,电话,diànhuà,Danh từ,,điện thoại,2,phone_and_internet
-191,号码,hàomǎ,Danh từ,,con số,2,phone_and_internet
-192,给,gěi,Động từ / Giới từ,,"đưa, cho",2,help
-193,送,sòng,Động từ,,tặng,2,celebrations
-194,打电话,dǎdiànhuà,Động từ,,gọi điện thoại,2,phone_and_internet
-195,开会,kāihuì,Động từ,,cuộc họp,2,work
-196,衣服,yīfú,Danh từ,,"quần áo, trang phục",2,clothing
-198,爷爷,yéye,Danh từ,,ông nội,2,family
-199,奶奶,nǎinai,Danh từ,,bà nội,2,family
-200,动,dòng,Động từ,,"di chuyển, động đậy",2,actions
-201,漂亮,piàoliang,Tính từ,,xinh đẹp,2,description
-202,新,xīn,Tính từ,,mới,2,description
-203,东西,dōngxi,Danh từ,,"đồ đạc, món đồ, thứ",2,shopping
-204,骑,qí,Động từ,,"cưỡi, đi (xe đạp, ngựa, mô tô)",2,vehicles
-205,车,chē,Danh từ,,xe,2,vehicles
-206,自行车,zìxíngchē,Danh từ,,xe đạp,2,vehicles
-207,摩托车,mótuōchē,Danh từ,,"xe máy, mô tô",2,vehicles
-208,汽车,qìchē,Danh từ,,"xế hộp, ô tô",2,vehicles
-209,飞机,fēijī,Danh từ,,"phi cơ, máy bay",2,vehicles
-210,船,chuán,Danh từ,,thuyền,2,vehicles
-211,坏,huài,Tính từ,,xấu,2,description
-212,时候,shíhou,Danh từ,,lúc,2,time
-213,飞,fēi,Động từ,,bay,2,vehicles
-214,机场,jīchǎng,Danh từ,,sân bay,2,travel
-215,机票,jīpiào,Danh từ,,vé máy bay,2,travel
-216,住,zhù,Động từ,,sống,2,home
-217,先生,xiānsheng,Danh từ,,"quý ông, ngài, tiên sinh (gọi lịch sự người nam lớn tuổi hơn); chồng, ông xã",2,relationships
-218,朋友,péngyou,Danh từ,,bạn bè,2,relationships
-219,包,bāo,Danh từ / Động từ,,gói; cái bao,2,shopping
-220,来,lái,Động từ,,đến,2,movement
-222,什么,shénme,Đại từ (nghi vấn),,cái gì,2,conversation
-223,白天,báitiān,Danh từ (thời gian),,ban ngày,2,time
-224,上学,shàngxué,Động từ,,đi học,2,school
-225,放学,fàngxué,Động từ,,"tan học, ra về",2,school
-226,下课,xiàkè,Động từ,,"tan học, tan lớp",2,school
-227,上课,shàngkè,Động từ,,"lên lớp, đi học",2,school
-228,上班,shàngbān,Động từ,,đi làm,2,work
-229,下班,xiàbān,Động từ,,tan làm,2,work
-230,打,dǎ,Động từ,,"đánh, gọi (xe, điện thoại)",2,phone_and_internet
-231,打球,dǎqiú,Động từ,,chơi bóng,2,sports
-232,求,qiú,Động từ,,"cầu xin, yêu cầu, mong muốn",2,help
-233,事,shì,Danh từ,,"chuyện, sự việc",2,work
-234,事情,shìqing,Danh từ,,sự việc,2,work
-235,电影院,diànyǐngyuàn,Danh từ,,rạp chiếu phim,2,entertainment
-236,回到,huídào,Động từ,,về đến,2,movement
-237,贵,guì,Tính từ,,"đắc, mắc tiền",2,shopping
-238,便宜,piányi,Tính từ,,rẻ,2,shopping
-239,足球,zúqiú,Danh từ,,bóng đá,2,sports
-240,篮球,lánqiú,Danh từ,,bóng rổ,2,sports
-241,打篮球,dǎlánqiú,Động từ,,chơi bóng rổ,2,sports
-242,网球,wǎngqiú,Danh từ,,tennis,2,sports
-243,一起,yīqǐ,Phó từ,,cùng nhau,2,connectors
-244,票,piào,Danh từ,,vé,2,entertainment
-245,门票,ménpiào,Danh từ,,vé vào cổng,2,entertainment
-246,请进,qǐng jìn,Cụm từ (giao tiếp),,mời vào,2,hospitality
-247,请假,qǐngjià,Động từ,,"xin nghỉ (nghỉ phép, nghỉ học)",2,work
-248,放假,fàngjià,Động từ,,nghỉ lễ,2,work
-249,生病,shēngbìng,Động từ,,"bị bệnh, ốm",2,health
-250,知道,zhīdào,Động từ,,biết,2,memory
-251,看病,kànbìng,Động từ,,khám bệnh,2,health
-252,病人,bìngrén,Danh từ,,bệnh nhân,2,health
-253,帮,bāng,Động từ,,giúp đỡ,2,help
-254,休息,xiūxi,Động từ,,nghỉ ngơi,2,health
-255,没事儿,méishìr,Cụm từ (giao tiếp),,không sao hết,2,hospitality
-257,鸡蛋,jīdàn,Danh từ,,trứng gà,2,food
-258,试,shì,Động từ,,thử,2,shopping
-259,好的,hǎo de,Cụm từ (giao tiếp),,"(đồng ý) được rồi, ok",2,hospitality
-260,开门,kāimén,Động từ,,mở cửa,2,actions
-261,开车,kāichē,Động từ,,lái xe,2,traffic
-262,开始,kāishǐ,Động từ,,bắt đầu,2,sequence
-263,走路,zǒulù,Động từ,,đi bộ,2,traffic
-264,路上,lùshang,Danh từ (phương vị),,trên đường,2,traffic
-265,慢,màn,Tính từ,,chậm,2,comparison
-266,快,kuài,Tính từ,,nhanh,2,comparison
-267,起床,qǐchuáng,Động từ,,thức dậy,2,daily_routine
-268,起来,qǐlai,Động từ,,đứng lên,2,daily_routine
-269,打车,dǎchē,Động từ,,gọi xe,2,traffic
-270,非常,fēicháng,Phó từ,,"cực kỳ, vô cùng (mức độ cao)",2,degree
-271,一下儿,yīxiàr,Lượng từ,,"một lúc, một chút",2,timing
-272,一会儿,yīhuìr,Danh từ (thời gian),,"một lúc, một chút",2,timing
-273,等,děng,Động từ,,"đợi, chờ đợi",2,timing
-274,家,jiā,Danh từ,,nhà,2,home
-275,别的,biéde,Đại từ,,cái khác,2,quantity
-277,介绍,jièshào,Động từ,,giới thiệu,2,relationships
-278,男朋友,nánpéngyou,Danh từ,,bạn trai,2,relationships
-279,女朋友,nǚpéngyou,Danh từ,,bạn gái,2,relationships
-280,时间,shíjiān,Danh từ,,thời gian,2,time
-281,重要,zhòngyào,Tính từ,,quan trọng,2,description
-282,包子,bāozi,Danh từ,,bánh bao hấp nhân,2,food
-283,能,néng,Động từ,,có thể (khả năng),2,modals
-284,可以,kěyǐ,Động từ,,có thể (sự cho phép),2,modals
-285,可能,kěnéng,Phó từ / Tính từ,,"có lẽ, có thể (dự đoán)",2,modals
-286,要,yào,Động từ,,muốn,2,modals
-287,路口,lùkǒu,Danh từ (phương vị),,giao lộ,2,traffic
-288,那边,nàbian,Đại từ,,ở đó,2,directions
-289,这边,zhèbiān,Đại từ,,ở bên này,2,directions
-290,孩子,háizi,Danh từ,,"đứa trẻ, con cái",2,family
-291,小孩儿,xiǎoháir,Danh từ,,trẻ con,2,children
-292,男孩儿,nánháir,Danh từ,,con trai,2,children
-293,女孩儿,nǚháir,Danh từ,,con gái,2,children
-294,女生,nǚshēng,Danh từ,,"bạn nữ, con gái",2,children
-295,男生,nánshēng,Danh từ,,"bạn nam, con trai",2,children
-296,动作,dòngzuò,Danh từ,,"động tác, hành động",2,actions
-297,笑,xiào,Động từ,,cười,2,emotions
-298,生气,shēngqì,Tính từ,,tức giận,2,emotions
-299,课,kè,Danh từ,,lớp học,2,school
-300,可爱,kěài,Tính từ,,dễ thương,2,description
-301,先,xiān,Phó từ,,Đầu tiên,2,sequence
-302,一块儿,yīkuàir,Phó từ,,cùng nhau,2,connectors
-303,真,zhēn,Phó từ,,thật,2,degree
-304,真的,zhēnde,Phó từ,,thật á,2,degree
-305,电视机,diànshìjī,Danh từ,,"ti vi, truyền hình",2,entertainment
-306,商场,shāngchǎng,Danh từ,,trung tâm mua sắm,2,shopping
-307,商店,shāngdiàn,Danh từ,,cửa hàng,2,shopping
-308,周末,zhōumò,Danh từ (thời gian),,ngày cuối tuần,2,calendar
-309,觉得,juéde,Động từ,,cảm thấy,2,conversation
-310,行,xíng,Tính từ,,"ok, được rồi",2,hospitality
-311,到,dào,Động từ,,đến,2,movement
-312,河内,hénèi,Danh từ (phương vị),,Hà Nội,2,cities_and_countries
-313,首都,shǒudū,Phó từ,,thủ đô,2,cities_and_countries
-314,半年,bànnián,Danh từ (thời gian),,nửa năm,2,calendar
-315,帮忙,bāngmáng,Động từ,,giúp đỡ,2,help
-316,马上,mǎshàng,Phó từ,,ngay lập tức,2,timing
-317,跟,gēn,Giới từ / Liên từ,,"cùng, và (sự đồng hành)",2,connectors
-318,从……到,cóng……dào,Giới từ (cặp),,Từ... đến,2,distance
-319,爱好,àihào,Danh từ,,sở thích,2,entertainment
-320,唱,chàng,Động từ,,hát,2,entertainment
-321,唱歌,chànggē,Động từ,,hát,2,entertainment
-322,牛奶,niúnǎi,Danh từ,,sữa bò,2,meals
-323,书店,shūdiàn,Danh từ,,hiệu sách,2,shopping
-324,拿,ná,Động từ,,lấy,2,actions
-325,渴,kě,Tính từ,,khát,2,meals
-326,忘,wàng,Động từ,,quên,2,memory
-327,近,jìn,Tính từ,,gần,2,distance
-328,远,yuǎn,Tính từ,,xa,2,distance
-329,地方,dìfāng,Danh từ,,"địa điểm, nơi",2,distance
-330,水,shuǐ,Danh từ,,nước,2,meals
-331,树,shù,Danh từ,,cây,2,nature
-332,山,shān,Danh từ,,núi,2,nature
-333,河,hé,Danh từ,,dòng sông,2,nature
-334,花,huā,Danh từ,,hoa,2,nature
-335,不用,bùyòng,Động từ,,không cần,2,hospitality
-336,一些,yīxiē,Số từ,,một số,2,quantity
-337,肉,ròu,Danh từ,,thịt,2,food
-338,牛肉,niúròu,Danh từ,,thịt bò,2,food
-339,羊肉,yángròu,Danh từ,,thịt cừu,2,food
-340,玩儿,wánr,Danh từ,,chơi,2,entertainment
-341,出去,chūqù,Động từ,,đi ra ngoài,2,movement
-342,说话,shuōhuà,Động từ,,nói chuyện,2,conversation
-343,话,huà,Danh từ,,lời nói,2,conversation
-344,听说,tīngshuō,Động từ,,nghe nói là,2,conversation
-345,公园,gōngyuán,Danh từ,,khu vườn,2,nature
-347,公司,gōngsī,Danh từ,,công ty,2,work
-348,别,bié,Đại từ,,Đừng,2,modals
-349,一边,yībiān,Phó từ,,vừa...vừa,2,connectors
-350,好看,hǎokàn,Tính từ,,đẹp,2,description
-351,好听,hǎotīng,Tính từ,,nghe hay,2,description
-352,打开,dǎkāi,Động từ,,mở,2,actions
-353,开玩笑,kāiwánxiào,Động từ,,"trêu đùa, nói giỡn",2,emotions
-354,洗,xǐ,Động từ,,rửa,2,daily_routine
-355,手,shǒu,Danh từ,,tay,2,health
-356,手表,shǒubiǎo,Danh từ,,đồng hồ ,2,time
-357,洗手间,xǐshǒujiān,Danh từ,,nhà vệ sinh,2,home
-358,高,gāo,Tính từ,,cao,2,comparison
-359,穿,chuān,Động từ,,mặc,2,clothing
-360,新年,xīnnián,Danh từ (thời gian),,năm mới,2,celebrations
-361,春节,chūnjié,Danh từ (thời gian),,Tết Nguyên Đán,2,celebrations
-362,快乐,kuàilè,Tính từ,,"vui vẻ, hạnh phúc",2,celebrations
-363,生日,shēngrì,Danh từ (thời gian),,sinh nhật,2,celebrations
-364,国外,guówài,Danh từ (phương vị),,nước ngoài,2,cities_and_countries
-365,外语,wàiyǔ,Danh từ,,ngoại ngữ,2,language
-366,加拿大,jiānádà,Danh từ,,Canada,2,cities_and_countries
-367,日本,rìběn,Danh từ,,Nhật Bản,2,cities_and_countries
-368,国家,guójiā,Danh từ,,quốc gia,2,cities_and_countries
-369,块,kuài,Lượng từ,,"miếng, cái, mảnh, cục; 1 tệ (khẩu ngữ)",2,money_and_units
-370,元,yuán,Lượng từ,,tệ (CNY-đơn vị tiền tệ Trung Quốc),2,money_and_units
-371,角,jiǎo,Lượng từ,,hào = 1/10 tệ,2,money_and_units
-372,毛,máo,Lượng từ,,"lông, tóc",2,health
-373,冰块,bīngkuài,Danh từ,,đá viên,2,meals
-374,糖块,tángkuài,Danh từ,,cục kẹo,2,meals
-375,比,bǐ,Giới từ,,"hơn, so",2,comparison
-376,比较,bǐjiào,"Động từ, Giới từ, Phó từ",,"so sánh; so với; tương đối, khá",2,comparison
-377,千,qiān,Số từ,,nghìn,2,money_and_units
-378,里边,lǐbian,Danh từ (phương vị),,bên trong,2,position
-379,外边,wàibian,Danh từ (phương vị),,bên ngoài,2,position
-380,东边,dōngbian,Danh từ (phương vị),,phía đông,2,directions
-381,西边,xībiān,Danh từ (phương vị),,phía tây,2,directions
-382,南边,nánbian,Danh từ (phương vị),,phía nam,2,directions
-383,北边,běibiān,Danh từ (phương vị),,phía bắc,2,directions
-384,对面,duìmiàn,Danh từ,,đối diện,2,position
-385,后面,hòumiàn,Danh từ (phương vị),,phía sau,2,position
-386,前面,qiánmiàn,Danh từ (phương vị),,phía trước,2,position
-387,上面,shàngmiàn,Danh từ (phương vị),,phía trên,2,position
-388,下面,xiàmiàn,Danh từ (phương vị),,phía dưới,2,position
-389,地图,dìtú,Danh từ,,"bản đồ, địa đồ",2,directions
-390,还是,háishi,"Liên từ, Phó từ",,"hay là; vẫn, vẫn còn",2,connectors
-391,明白,míngbai,Danh từ,,hiểu,2,memory
-392,房子,fángzi,Danh từ,,ngôi nhà,2,home
-393,房间,fángjiān,Danh từ,,căn phòng,2,home
-394,间,jiān,Danh từ (phương vị),,phòng,2,quantity
-395,照片,zhàopiàn,Danh từ,,bức ảnh,2,home
-396,旁边,pángbiān,Danh từ (phương vị),,bên cạnh,2,position
-397,红色,hóngsè,Danh từ,,màu đỏ,2,colors
-398,黑色,hēisè,Danh từ,,màu đen,2,colors
-399,颜色,yánsè,Danh từ,,màu sắc,2,colors
-400,哭,kū,Động từ,,khóc,2,emotions
-401,早,zǎo,Tính từ,,sớm; buổi sáng,2,timing
-402,晚,wǎn,Danh từ,,muộn; buổi tối,2,timing
-403,左边,zuǒbian,Danh từ (phương vị),,bên trái,2,directions
-404,右边,yòubian,Danh từ (phương vị),,bên phải,2,directions
-405,中间,zhōngjiān,Danh từ (phương vị),,ở giữa,2,position
-406,一样,yīyàng,Đại từ,,giống nhau,2,comparison
-407,哎呀,āiyā,Thán từ,,Ôi chao,2,emotions
-408,我的天,wǒ de tiān,Thán từ,,Trời đất ơi,2,emotions
-409,车站,chēzhàn,Danh từ,,"bến xe, ga xe",2,travel
-410,站,zhàn,Động từ,,đứng,2,actions
-411,来到,láidào,Động từ,,đến,2,movement
-412,车票,chēpiào,Danh từ,,vé xe,2,travel
-414,放,fàng,Động từ,,đặt,2,actions
-415,钱包,qiánbāo,Danh từ,,cái ví,2,shopping
-416,身上,shēnshang,Danh từ (phương vị),,trên người,2,position
-417,身边,shēnbiān,Danh từ (phương vị),,"xung quanh, chung quanh",2,position
-418,在身边,zài shēnbiān,Danh từ (phương vị),,bên cạnh,2,position
-419,睡,shuì,Động từ,,ngủ,2,daily_routine
-420,坐下,zuòxia,Động từ,,ngồi xuống,2,actions
-421,出来,chūlái,Động từ,,đi ra ngoài,2,movement
-423,有的,yǒu de,Đại từ,,có thứ; có một số,2,quantity
-424,有时,yǒushí,Đại từ,,thỉnh thoảng,2,timing
-425,着,zhe,Trợ từ,,nhấn mạnh sự tiếp diễn,2,grammar
-426,考试,kǎoshì,Danh từ / Động từ,,làm bài kiểm tra,2,exams
-427,考,kǎo,Động từ,,kiểm tra,2,exams
-428,难,nán,Tính từ,,khó,2,exams
-429,问题,wèntí,Danh từ,,"câu hỏi, vấn đề",2,exams
-430,最后,zuìhòu,Danh từ (phương vị),,cuối cùng,2,sequence
-431,回答,huídá,Động từ,,trả lời,2,exams
-432,对,duì,Tính từ / Giới từ,,đối với; đúng vậy; đúng,2,exams
-433,错,cuò,Tính từ,,sai,2,exams
-434,记得,jìde,Động từ,,nhớ,2,memory
-435,忘记,wàngjì,Động từ,,quên,2,memory
-436,记住,jìzhu,Động từ,,ghi nhớ,2,memory
-437,听写,tīngxiě,Động từ,,nghe viết,2,language
-438,教,jiào,Động từ,,dạy học,2,school
-439,教室,jiàoshì,Danh từ,,lớp học,2,school
-440,教授,jiàoshòu,Danh từ,,giáo sư,2,school
-441,教学楼,jiàoxuélóu,Danh từ,,giảng đường,2,school
-442,页,yè,Số từ,,trang sách,2,study
-443,课本,kèběn,Danh từ,,sách giáo khoa,2,study
-444,课文,kèwén,Danh từ,,"bài khóa, đoạn văn",2,study
-445,次,cì,Lượng từ,,lần,2,sequence
-446,第,dì,Trợ từ,,thứ (thứ tự),2,sequence
-447,第一,dìyī,Số từ,,"thứ nhất, đầu tiên",2,sequence
-448,上次,shàngcì,Danh từ (thời gian),,lần trước,2,sequence
-449,下次,xiàcì,Danh từ (thời gian),,lần sau,2,sequence
-450,住在,zhù zài,Động từ,,"sống tại, sống ở",2,home
-451,想,xiǎng,Động từ,,nghĩ; muốn; nhớ,2,modals
-452,进来,jìnlái,Động từ,,vào (người ở trong nói),2,movement
-453,进去,jìnqù,Động từ,,vào (người bên ngoài nói),2,movement
-454,得到,dédào,Động từ,,đạt được,2,help
-455,道德,dàodé,Danh từ,,đạo đức,2,school
-456,日期,rìqī,Danh từ (thời gian),,ngày,2,calendar
-457,地点,dìdiǎn,Danh từ,,"địa điểm, nơi",2,distance
-458,地址,dìzhǐ,Danh từ,,địa chỉ,2,distance
-459,重,zhòng,Tính từ,,nặng,2,comparison
-460,中心,zhōngxīn,Danh từ,,trung tâm,2,distance
-461,重心,zhòngxīn,Danh từ,,trọng tâm,2,sports
-462,书包,shūbāo,Danh từ,,cặp sách,2,study
-463,读书,dúshū,Danh từ,,đi học (nghĩa bóng); đọc sách (nghĩa đen),2,study
-464,本子,běnzi,Danh từ,,sách,2,study
-465,中文,zhōngwén,Danh từ,,"tiếng Trung, ngữ văn Trung",2,language
-466,汉语,hànyǔ,Danh từ,,Tiếng Trung,2,language
-467,班,bān,Danh từ,,lớp học,2,school
-468,小学生,xiǎoxuéshēng,Danh từ,,học sinh tiểu học,2,children
-469,中学生,zhōngxuéshēng,Danh từ,,học sinh trung học,2,children
-470,有用,yǒuyòng,Tính từ,,có ích,2,description
-471,无用,wúyòng,Tính từ,,vô ích,2,description
-472,找到,zhǎodào,Động từ,,"tìm thấy, tìm được",2,actions
-473,用,yòng,Động từ / Giới từ,,sử dụng,2,actions
-474,去年,qùnián,Danh từ (thời gian),,năm ngoái,2,calendar
-475,明年,míngnián,Danh từ (thời gian),,năm tới,2,calendar
-476,前天,qiántiān,Danh từ (thời gian),,hôm kia,2,calendar
-477,昨天,zuótiān,Danh từ (thời gian),,hôm qua,2,calendar
-478,后天,hòutiān,Danh từ (thời gian),,ngày mốt,2,calendar
-479,明天,míngtiān,Danh từ (thời gian),,ngày mai,2,calendar
-480,今天,jīntiān,Danh từ (thời gian),,hôm nay,2,calendar
-481,还没,hái méi,Phó từ,,vẫn chưa,2,timing
-482,准备,zhǔnbèi,Động từ,,chuẩn bị,2,exams
-483,知识,zhīshi,Danh từ,,"kiến thức, tri thức",2,study
-484,认真,rènzhēn,Tính từ,,"chăm chỉ, nghiêm túc",2,exams
-485,床,chuáng,Danh từ,,cái giường,2,home
-486,跑步,pǎobù,Động từ,,chạy bộ,2,sports
-487,运动,yùndòng,Danh từ / Động từ,,thể thao,2,sports
-488,游泳,yóuyǒng,Danh từ / Động từ,,bơi lội,2,sports
-489,每天,měitiān,Danh từ (thời gian),,mỗi ngày,2,daily_routine
-490,音乐,yīnyuè,Danh từ,,âm nhạc,2,entertainment
-491,出,chū,Động từ,,"xuất, ra ngoài",2,movement
-492,出租车,chūzūchē,Danh từ,,taxi,2,vehicles
-493,公交车,gōngjiāochē,Danh từ,,xe buýt,2,vehicles
-494,公共汽车,gōnggòngqìchē,Danh từ,,xe buýt,2,vehicles
-495,火车,huǒchē,Danh từ,,xe lửa,2,vehicles
-496,地铁,dìtiě,Danh từ,,tàu điện ngầm,2,vehicles
-497,常常,chángcháng,Phó từ,,"thường xuyên, thường hay",2,timing
-498,别人,biéren,Đại từ,,những người khác,2,relationships
-499,奖学金,jiǎngxuéjīn,Danh từ,,học bổng,2,school
-500,金,jīn,Danh từ,,"vàng, kim loại vàng (nghĩa bóng chỉ tiền bạc)",2,money_and_units
-501,都,dōu,Phó từ,,"mọi, tất cả; đều",2,degree
-502,告诉,gàosu,Động từ,,"nói, kể",2,conversation
-503,学院,xuéyuàn,Danh từ,,học viện,2,school
-504,有名,yǒumíng,Tính từ,,nổi tiếng,2,description
-505,最,zuì,Phó từ,,nhất,2,degree
-506,最好,zuìhǎo,Tính từ,,tốt nhất,2,degree
-507,看到,kàndào,Động từ,,nhìn thấy,2,actions
-508,下车,xiàchē,Động từ,,xuống xe,2,traffic
-509,上车,shàngchē,Động từ,,lên xe,2,traffic
-510,地上,dìshang,Danh từ (phương vị),,dưới đất,2,position
-511,老人,lǎorén,Danh từ,,"người già, người lớn tuổi",2,relationships
-512,过马路,guò mǎlù,Động từ,,băng qua đường,2,traffic
-513,小朋友,xiǎopéngyǒu,Danh từ,,"bạn nhỏ, trẻ em, đứa trẻ con",2,children
-514,还给,huángěi,Động từ,,trả lại,2,help
-515,送给,sònggěi,Động từ,,tặng cho,2,celebrations
-516,得,dé,Trợ từ,,phải,2,grammar
-517,地,dì,Trợ từ,,đất,2,grammar
-518,的,de,Trợ từ,,của,2,grammar
-519,作业,zuòyè,Danh từ,,bài tập,2,study
-520,干,gān / gàn,Tính từ / Động từ,,khô; làm,2,actions
-521,干净,gānjìng,Tính từ,,sạch sẽ,2,description
-522,楼上,lóushàng,Danh từ (phương vị),,tầng trên,2,home
-523,楼下,lóuxià,Danh từ (phương vị),,tầng dưới,2,home
-524,见面,jiànmiàn,Động từ,,gặp mặt,2,relationships
-525,电,diàn,Danh từ,,điện,2,home
-526,做饭,zuòfàn,Động từ,,"nấu cơm, nấu ăn",2,daily_routine
-527,听到,tīngdào,Động từ,,nghe thấy,2,memory
-528,懂,dǒng,Động từ,,hiểu,2,memory
-529,啊,a,Trợ từ,,"a, á (trợ từ ngữ khí)",2,emotions
-530,诶,ēi,Thán từ,,"ê, hêy",2,emotions
-531,走,zǒu,Động từ,,đi bộ,2,traffic
-532,已经,yǐjīng,Phó từ,,"đã, rồi",2,timing
-533,每,měi,Đại từ,,mỗi,2,quantity
-534,海,hǎi,Danh từ,,"biển, đại dương",2,nature
-535,上海,shànghǎi,Danh từ,,Thượng Hải,2,cities_and_countries
-536,丈夫,zhàngfu,Danh từ,,chồng,2,family
-537,妻子,qīzi,Danh từ,,vợ,2,family
-538,老公,lǎogong,Danh từ,,chồng,2,family
-539,老婆,lǎopó,Danh từ,,vợ,2,family
-541,小姐,xiǎojie,Danh từ,,"quý cô, quý bà, bà chị",2,relationships
-543,孩子们,háizi men,Danh từ,,những đứa trẻ,2,family
-544,姓,xìng,Động từ,,họ,2,relationships
-545,题,tí,Danh từ,,câu hỏi,2,exams
-546,跳舞,tiàowǔ,Động từ,,"khiêu vũ, nhảy",2,entertainment
-547,旅游,lǚyóu,Danh từ / Động từ,,du lịch,2,travel
-549,踢足球,tīzúqiú,Động từ,,chơi bóng đá,2,sports
-552,汉字,hànzì,Danh từ,,Chữ Hán,2,language
-553,离,lí,Giới từ,,"cách (bao xa, bao lâu)",2,distance
-554,离开,líkāi,Động từ,,"rời xa, rời khỏi",2,movement
-555,公里,gōnglǐ,Lượng từ,,ki-lô-mét,2,money_and_units
-556,公斤,gōngjīn,Lượng từ,,ki-lô-gram,2,money_and_units
-557,出门,chūmén,Động từ,,đi ra ngoài,2,traffic
-558,往,wǎng,Giới từ,,đi về hướng,2,directions
-559,向,xiàng,Giới từ,,đi về hướng; đối với,2,directions
-560,门,mén,Danh từ,,cửa,2,home
-561,服务,fúwù,Danh từ / Động từ,,phục vụ,2,hospitality
-562,服务员,fúwùyuán,Danh từ,,nhân viên phục vụ,2,hospitality
-563,欢迎,huānyíng,Động từ,,Chào mừng,2,hospitality
-564,出去玩儿,chūqù wánr,Động từ,,ra ngoài đi chơi,2,entertainment
-565,电脑游戏,diànnǎoyóuxì,Danh từ,,trò chơi điện tử (trên máy tính),2,entertainment
-566,过,guò,Danh từ,,qua; sống; trải qua; vượt qua; từng,2,grammar
-567,两,liǎng,Số từ,,hai,2,quantity
-568,因为,yīnwèi,Liên từ,,bởi vì,2,connectors
-569,所以,suǒyǐ,Liên từ,,"vì thế, vì vậy",2,connectors
-570,虽然,suīrán,Liên từ,,mặc dù,2,connectors
-571,但是,dànshì,Liên từ,,nhưng,2,connectors
-572,故宫,gùgōng,Danh từ,,"Tử Cấm Thành, Cố Cung",2,travel
-573,雪,xuě,Danh từ,,tuyết,2,weather
-574,下雪,xiàxuě,Động từ,,tuyết rơi,2,weather
-575,白雪,báixuě,Danh từ,,tuyết trắng,2,nature
-576,阴,yīn,Tính từ,,"âm, âm u",2,weather
-577,阴天,yīntiān,Danh từ,,ngày nhiều mây,2,weather
-578,晴,qíng,Tính từ,,"thanh, thông thoáng, nắng thanh",2,weather
-579,晴天,qíngtiān,Danh từ,,ngày có nắng,2,weather
-580,希望,xīwàng,Danh từ / Động từ,,"hy vọng, mong ",2,modals
-582,男,nán,Danh từ,,"nam giới, con trai, đàn ông",2,children
-583,女,nǚ,Danh từ,,"nữ giới, con gái, phụ nữ",2,children
-584,市场,shìchǎng,Danh từ,,cái chợ; thị trường,2,shopping
-585,礼物,lǐwù,Danh từ,,món quà,2,celebrations
-586,报纸,bàozhǐ,Danh từ,,báo,2,language
-587,忙,máng,Tính từ,,bận,2,work
-590,有点儿,yǒudiǎnr,Phó từ,,có hơi (nghĩa tiêu cực),2,degree
-591,手机,shǒujī,Danh từ,,điện thoại cầm tay,2,phone_and_internet
-592,粉色,fěnsè,Danh từ,,màu hồng,2,colors
-593,紫色,zǐsè,Danh từ,,màu tím,2,colors
-594,蓝色,lánsè,Danh từ,,màu xanh da trời,2,colors
-595,绿色,lǜsè,Danh từ,,màu xanh lá,2,colors
-596,橙色,chéngsè,Danh từ,,màu cam,2,colors
-597,黄色,huángsè,Danh từ,,màu vàng,2,colors
-598,毛衣,máoyī,Danh từ,,áo len,2,clothing
-599,大衣,dàyī,Danh từ,,áo khoác ngoài,2,clothing
-600,雨衣,yǔyī,Danh từ,,áo mưa,2,clothing
-601,衬衫,chènshān,Danh từ,,áo sơ mi,2,clothing
-602,裤子,kùzi,Danh từ,,quần đùi,2,clothing
-603,裙子,qúnzi,Danh từ,,váy,2,clothing
-604,雨伞,yǔsǎn,Danh từ,,"cây dù, cái ô",2,clothing
-605,件,jiàn,Lượng từ,,"(lượng từ cho công việc, sự việc, quần áo, văn kiện)",2,quantity
-606,呢,ne,Trợ từ,,(trợ từ ngữ khí làm diệu ngữ điệu),2,conversation
-607,就,jiù,Phó từ,,"thì, là, đã, chính",2,grammar
-608,眼睛,yǎnjīng,Danh từ,,mắt,2,health
-609,药,yào,Danh từ,,thuốc,2,health
-610,吃药,chīyào,Động từ,,uống thuốc,2,health
-611,意思,yìsi,Danh từ,,"ý nghĩa, có nghĩa là",2,language
-612,有意思,yǒuyìsi,Tính từ,,"thú vị, hấp dẫn",2,description
-613,有帮助,yǒu bāngzhù,Tính từ,,"có ích, hữu ích",2,help
-614,帮助,bāngzhù,Danh từ / Động từ,,giúp đỡ,2,help
-615,生词,shēngcí,Danh từ,,từ mới,2,language
-616,开心,kāixīn,Tính từ,,vui mừng,2,celebrations
-618,鱼,yú,Danh từ,,cá,2,nature
-619,鱼肉,yúròu,Danh từ,,thịt cá,2,food
-620,苹果,píngguǒ,Danh từ,,quả táo,2,food
-621,洗脸,xǐliǎn,Động từ,,rửa mặt,2,daily_routine
-622,西瓜,xīguā,Danh từ,,dưa hấu,2,food
-623,洗碗,xǐwǎn,Động từ,,rửa bát,2,daily_routine
-624,洗衣服,xǐyīfú,Động từ,,giặt đồ,2,daily_routine
-625,洗澡,xǐzǎo,Động từ,,tắm rửa,2,daily_routine
-626,完,wán,Động từ,,làm xong,2,sequence
-627,完成,wánchéng,Động từ,,hoàn thành,2,sequence
-628,咖啡,kāfēi,Danh từ,,cà phê,2,meals
-629,铅笔,qiānbǐ,Danh từ,,bút chì,2,study
-630,宾馆,bīnguǎn,Danh từ,,khách sạn,2,travel
-631,最近,zuìjìn,Danh từ (phương vị),,gần đây,2,calendar
-632,火车站,huǒchēzhàn,Danh từ,,ga tàu lửa,2,travel
-633,地铁站,dìtiězhàn,Danh từ,,ga tàu điện ngầm,2,travel
-634,让,ràng,Động từ,,cho phép,2,modals
-635,叫,jiào,Động từ,,gọi,2,phone_and_internet
+1,你,nǐ,Đại từ,nhĩ,bạn,1,pronounce
+2,好,hǎo,Tính từ,hảo,tốt,1,description
+3,你好,nǐhǎo,Cụm từ (chào hỏi),nhĩ hảo,xin chào,1,greeting
+4,很,hěn,Phó từ,ngận,rất,1,grammar
+5,不,bù,Phó từ,bất,(phủ định) không,1,grammar
+6,太,tài,Phó từ,thái,quá,1,grammar
+7,忙,máng,Tính từ,mang,bận,1,description
+8,吗,ma,Trợ từ,ma,(từ nghi vấn) không,1,questions
+9,累,lèi,Tính từ,lụy,mệt,1,description
+10,大,dà,Tính từ,đại,"to, lớn",1,description
+11,家,jiā,Danh từ,gia,nhà,1,home
+12,大家,dàjiā,Danh từ,đại gia,mọi người,1,pronounce
+13,我,wǒ,Đại từ,ngã,tôi,1,pronounce
+14,叫,jiào,Động từ,khiếu,"gọi, tên là",1,introduction
+15,谢谢,xièxie,Động từ,tạ tạ,cảm ơn,1,greeting
+16,不客气,bù kèqi,Cụm từ (giao tiếp),bất khách khí,"đừng khách sáo, đừng khách khí",1,greeting
+17,没关系,méiguānxi,Cụm từ (giao tiếp),một quan hệ,không sao đâu,1,greeting
+18,对不起,duìbuqǐ,Động từ,đối bất khởi,xin lỗi,1,greeting
+19,学习,xuéxí,Động từ,học tập,học tập,1,study
+20,英语,yīngyǔ,Danh từ,anh ngữ,Tiếng Anh,1,introduction
+21,汉语,hànyǔ,Danh từ,hán ngữ,Tiếng Trung,1,introduction
+22,韩语,hányǔ,Danh từ,hàn ngữ,Tiếng Hàn,1,introduction
+23,不用谢,bùyòngxiè,Cụm từ (giao tiếp),bất dụng tạ,khỏi cảm ơn,1,greeting
+24,有,yǒu,Động từ,hữu,có,1,simple_statements
+25,没有,méiyǒu,Động từ,một hữu,không có,1,simple_statements
+26,爸爸,bàba,Danh từ,ba ba,"ba, cha",1,family
+27,妈妈,māma,Danh từ,ma ma,mẹ,1,family
+28,姐姐,jiějie,Danh từ,tỷ tỷ,chị gái,1,family
+29,弟弟,dìdi,Danh từ,đệ đệ,em trai,1,family
+30,哥哥,gēge,Danh từ,ca ca,anh trai,1,family
+31,妹妹,mèimei,Danh từ,muội muội,em gái,1,family
+32,一,yī,Số từ,nhất,một,1,numbers
+33,二,èr,Số từ,nhị,hai,1,numbers
+34,三,sān,Số từ,tam,ba,1,numbers
+35,四,sì,Số từ,tứ,bốn,1,numbers
+36,五,wǔ,Số từ,ngũ,năm,1,numbers
+37,六,liù,Số từ,lục,sáu,1,numbers
+38,七,qī,Số từ,thất,bảy,1,numbers
+39,八,bā,Số từ,bát,tám,1,numbers
+40,九,jiǔ,Số từ,cửu,chín,1,numbers
+41,十,shí,Số từ,thập,mười,1,numbers
+42,百,bǎi,Số từ,bách,trăm,1,numbers
+43,和,hé,Liên từ,hòa,và,1,grammar
+44,几,jǐ,Đại từ (nghi vấn),kỷ,"vài, mấy (số lượng ít)",1,questions
+45,什么,shénme,Đại từ,thậm ma,cái gì,1,questions
+46,名字,míngzì,Danh từ,danh tự,tên,1,introduction
+47,哪,nǎ,Đại từ (nghi vấn),ná,ở đâu,1,questions
+48,那,nà,Đại từ,na,"cái đó, việc đó, ở đó",1,position
+49,国,guó,Danh từ,quốc,quốc gia,1,countries
+50,人,rén,Danh từ,nhân,người,1,countries
+51,中国,zhōngguó,Danh từ,trung quốc,Trung Quốc,1,countries
+52,越南,yuènán,Danh từ,việt nam,Việt Nam,1,countries
+53,韩国,hánguó,Danh từ,hàn quốc,Hàn Quốc,1,countries
+54,美国,měiguó,Danh từ,mỹ quốc,"Hoa Kỳ, Mỹ",1,countries
+55,英国,yīngguó,Danh từ,anh quốc,Vương quốc Anh,1,countries
+56,泰国,tàiguó,Danh từ,thái quốc,Thái Lan,1,countries
+57,是,shì,Động từ,thị,là,1,simple_statements
+58,认识,rènshi,Động từ,nhận thức,biết,1,introduction
+59,对,duì,Giới từ,đối,đúng,1,grammar
+60,高兴,gāoxìng,Tính từ,cao hứng,vui mừng,1,description
+61,也,yě,Phó từ,dã,cũng,1,grammar
+62,您,nín,Đại từ,nâm,"ông, bà, ngài (lịch sự)",1,pronounce
+63,他,tā,Đại từ,tha,"anh ấy, chú ấy, ông ấy",1,pronounce
+64,她,tā,Đại từ,tha,"cô ấy, chị ấy, bà ấy",1,pronounce
+65,它,tā,Đại từ,tha,nó,1,pronounce
+66,多,duō,Tính từ,đa,nhiều,1,description
+67,岁,suì,Số từ,tuế,tuổi,1,time
+68,老师,lǎoshī,Danh từ,lão sư,giáo viên,1,study
+69,今年,jīnnián,Danh từ (thời gian),kim niên,năm nay,1,time
+70,多大,duōdà,Cụm từ (nghi vấn),đa đại,bao nhiêu tuổi,1,time
+71,女儿,nǚér,Danh từ,nữ nhi,con gái,1,family
+72,儿子,érzi,Danh từ,nhi tử,con trai,1,family
+73,同学,tóngxué,Danh từ,đồng học,bạn học,1,study
+74,学生,xuésheng,Danh từ,học sinh,học sinh,1,study
+75,大学,dàxué,Danh từ,đại học,đại học,1,place
+76,会,huì,Động từ,hội,sẽ; biết,1,simple_statements
+77,说,shuō,Động từ,thuyết,nói,1,basic_verbs
+78,写,xiě,Động từ,tả,viết,1,study
+79,读,dú,Động từ,độc,đọc,1,study
+80,听,tīng,Động từ,thính,nghe,1,basic_verbs
+81,怎么,zěnme,Đại từ (nghi vấn),chẩm ma,"thế nào, làm sao",1,questions
+82,只,zhǐ,Phó từ,chỉ,chỉ,1,grammar
+83,的,de,Trợ từ,đích,của,1,grammar
+84,喜欢,xǐhuan,Động từ,hỉ hoan,thích,1,simple_statements
+85,菜,cài,Danh từ,thái,"đồ ăn, món ăn",1,eating
+86,吃,chī,Động từ,cật,ăn,1,basic_verbs
+87,好吃,hàochī,Tính từ,hảo cật,ngon,1,eating
+88,包子,bāozi,Danh từ,bao tử,bánh bao,1,eating
+89,饺子,jiǎozi,Danh từ,giảo tử,"bánh chẻo, há cảo",1,eating
+90,面包,miànbāo,Danh từ,diện bao,bánh mỳ,1,eating
+91,面条,miàntiáo,Danh từ,diện điều,mỳ sợi,1,eating
+92,河粉,héfěn,Danh từ,hà phấn,phở,1,eating
+93,这,zhè,Đại từ,giá,cái này,1,position
+95,两,liǎng,Số từ,lưỡng,hai,1,numbers
+96,个,gè,Lượng từ,cá,(lượng từ chỉ số lượng),1,numbers
+97,米饭,mǐfàn,Danh từ,mễ phạn,cơm,1,eating
+98,今天,jīntiān,Danh từ (thời gian),kim thiên,hôm nay,1,time
+99,明天,míngtiān,Danh từ (thời gian),minh thiên,ngày mai,1,time
+100,月,yuè,Danh từ,nguyệt,mặt trăng,1,time
+101,号,hào,Lượng từ,hiệu,con số,1,time
+102,星期,xīngqī,Danh từ (thời gian),tinh kỳ,tuần,1,time
+103,去,qù,Động từ,khứ,đi,1,basic_verbs
+104,学校,xuéxiào,Danh từ,học hiệu,trường học,1,place
+105,看,kàn,Động từ,khán,"nhìn, xem",1,basic_verbs
+106,书,shū,Danh từ,thư,sách,1,study
+107,再见,zàijiàn,Động từ,tái kiến,tạm biệt,1,greeting
+108,图书馆,túshūguǎn,Danh từ,đồ thư quán,thư viện,1,place
+109,我们,wǒmen,Đại từ,ngã môn,chúng ta,1,pronounce
+110,饿,è,Tính từ,ngạ,đói bụng,1,description
+111,想,xiǎng,Động từ,tưởng,nghĩ; muốn,1,simple_statements
+112,要,yào,Động từ,yếu,muốn,1,simple_statements
+113,喝,hē,Động từ,hát,uống,1,basic_verbs
+114,茶,chá,Danh từ,trà,trà,1,eating
+115,奶茶,nǎichá,Danh từ,nãi trà,trà sữa,1,eating
+116,店,diàn,Danh từ,điếm,"cửa hàng, tiệm",1,place
+117,饭店,fàndiàn,Danh từ,phạn điếm,"nhà hàng, quán ăn",1,place
+118,奶茶店,nǎichá diàn,Danh từ,nãi trà điếm,tiệm trà sữa,1,place
+119,买,mǎi,Động từ,mãi,mua,1,basic_verbs
+120,卖,mài,Động từ,mại,bán,1,basic_verbs
+121,杯子,bēizi,Danh từ,bôi tử,"cái ly, cái cốc",1,home
+122,多少,duōshǎo,Đại từ (nghi vấn),đa thiểu,bao nhiêu,1,questions
+123,小,xiǎo,Tính từ,tiểu,"bé, nhỏ",1,description
+124,猫,māo,Danh từ,miêu,con mèo,1,home
+125,狗,gǒu,Danh từ,cẩu,con chó,1,home
+126,在,zài,Động từ / Giới từ,tại,"(tồn tại) đang, ở",1,position
+127,里,lǐ,Danh từ (phương vị),lý,bên trong,1,position
+128,外,wài,Danh từ (phương vị),ngoại,bên ngoài,1,position
+129,哪儿,nǎr,Đại từ (nghi vấn),ná nhi,ở đâu,1,questions
+130,这儿,zhèr,Đại từ,giá nhi,ở đây,1,position
+131,那儿,nàr,Đại từ,na nhi,"ở đằng kia, ở đó",1,position
+132,工作,gōngzuò,Danh từ / Động từ,công tác,công việc,1,introduction
+133,工人,gōngrén,Danh từ,công nhân,công nhân,1,introduction
+134,医院,yīyuàn,Danh từ,y viện,bệnh viện,1,place
+135,银行,yínháng,Danh từ,ngân hàng,ngân hàng,1,place
+136,医生,yīshēng,Danh từ,y sinh,bác sỹ,1,introduction
+137,看见,kànjiàn,Động từ,khán kiến,nhìn thấy,1,basic_verbs
+138,手机,shǒujī,Danh từ,thủ cơ,điện thoại cầm tay,1,home
+139,桌子,zhuōzi,Danh từ,trác tử,cái bàn,1,home
+140,椅子,yǐzi,Danh từ,ỷ tử,cái ghế,1,home
+141,上,shàng,Danh từ (phương vị),thượng,"ở trên, lên",1,position
+142,下,xià,Danh từ (phương vị),hạ,"ở dưới, xuống",1,position
+143,电脑,diànnǎo,Danh từ,điện não,máy tính,1,home
+144,本,běn,Lượng từ,bản,(lượng từ cho sách vở),1,study
+145,前面,qiánmiàn,Danh từ (phương vị),tiền diện,"phía trước, đằng trước",1,position
+146,后面,hòumiàn,Danh từ (phương vị),hậu diện,"phía sau, đằng sau",1,position
+147,谁,shéi,Đại từ (nghi vấn),thùy,ai,1,questions
+148,能,néng,Động từ,năng,có thể,1,simple_statements
+149,做,zuò,Động từ,tố,"làm, nấu (ăn)",1,basic_verbs
+150,坐,zuò,Động từ,tọa,ngồi,1,basic_verbs
+151,请,qǐng,Động từ,thỉnh,"mời, xin mời, làm ơn",1,greeting
+152,现在,xiànzài,Danh từ (thời gian),hiện tại,"hiện tại, bây giờ",2,time
+153,点,diǎn,Danh từ,điểm,"giờ (thời gian), điểm",2,time
+154,分钟,fēnzhōng,Lượng từ,phân chung,phút,2,time
+155,午饭,wǔfàn,Danh từ,ngọ phạn,bữa trưa,2,meals
+156,半,bàn,Số từ,bán,phân nửa,2,time
+157,前,qián,Danh từ (phương vị),tiền,"trước, trước khi",2,time
+158,钱,qián,Danh từ,tiền,tiền,2,money_and_units
+159,早上,zǎoshang,Danh từ (thời gian),tảo thượng,"buổi sáng, sáng sớm (trước 8h)",2,time
+160,上午,shàngwǔ,Danh từ (thời gian),thượng ngọ,buổi sáng (sau 8h),2,time
+161,下午,xiàwǔ,Danh từ (thời gian),hạ ngọ,buổi chiều,2,time
+162,晚上,wǎnshàng,Danh từ (thời gian),vãn thượng,buổi tối,2,time
+163,早饭,zǎofàn,Danh từ,tảo phạn,bữa ăn sáng,2,meals
+164,晚饭,wǎnfàn,Danh từ,vãn phạn,bữa ăn tối,2,meals
+165,回,huí,Động từ,hồi,trở về,2,movement
+166,电影,diànyǐng,Danh từ,điện ảnh,bộ phim,2,entertainment
+167,差,chà,Tính từ / Danh từ,sai,"kém, sai, khác",2,comparison
+168,刻,kè,Lượng từ,khắc,khắc (15 phút),2,time
+169,吧,ba,Trợ từ,ba,(trợ từ ngữ khí): hãy (đề nghị làm gì đó); hoặc để khẳng định lại ý vừa nói,2,grammar
+170,冷,lěng,Tính từ,lãnh,lạnh,2,weather
+171,热,rè,Tính từ,nhiệt,nóng,2,weather
+172,了,le,Trợ từ,liễu,"rồi, đã",2,grammar
+173,雨,yǔ,Danh từ,vũ,mưa,2,weather
+174,北京,běijīng,Danh từ,bắc kinh,Bắc Kinh,2,cities_and_countries
+175,身体,shēntǐ,Danh từ,thân thể,sức khỏe,2,health
+176,水果,shuǐguǒ,Danh từ,thủy quả,"hoa quả, trái cây",2,food
+177,天气,tiānqì,Danh từ,thiên khí,thời tiết,2,weather
+178,下雨,xiàyǔ,Động từ,hạ vũ,"đổ mưa, trời mưa",2,weather
+179,一点儿,yīdiǎnr,Phó từ / Danh từ,nhất điểm nhi,một chút,2,degree
+180,怎么样,zěnmeyàng,Đại từ (nghi vấn),chẩm ma dạng,thế nào,2,conversation
+181,喂,wèi,Động từ,úy,Alo,2,phone_and_internet
+182,位,wèi,Lượng từ,vị,vị (xưng hô lịch sự),2,quantity
+183,正在,zhèngzài,Phó từ,chính tại,đang (nhấn mạnh),2,timing
+184,上网,shàngwǎng,Động từ,thượng võng,lên mạng,2,phone_and_internet
+185,网上,wǎngshàng,Danh từ (phương vị),võng thượng,trên mạng,2,phone_and_internet
+186,找,zhǎo,Động từ,trảo,tìm,2,actions
+187,网友,wǎngyǒu,Danh từ,võng hữu,bạn trên mạng,2,phone_and_internet
+188,睡觉,shuìjiào,Động từ,thụy giác,ngủ,2,daily_routine
+189,爱,ài,Động từ,ái,"yêu, thích",2,relationships
+190,电话,diànhuà,Danh từ,điện thoại,điện thoại,2,phone_and_internet
+191,号码,hàomǎ,Danh từ,hiệu mã,con số,2,phone_and_internet
+192,给,gěi,Động từ / Giới từ,cấp,"đưa, cho",2,help
+193,送,sòng,Động từ,tống,tặng,2,celebrations
+194,打电话,dǎdiànhuà,Động từ,đả điện thoại,gọi điện thoại,2,phone_and_internet
+195,开会,kāihuì,Động từ,khai hội,cuộc họp,2,work
+196,衣服,yīfú,Danh từ,y phục,"quần áo, trang phục",2,clothing
+198,爷爷,yéye,Danh từ,gia gia,ông nội,2,family
+199,奶奶,nǎinai,Danh từ,nãi nãi,bà nội,2,family
+200,动,dòng,Động từ,động,"di chuyển, động đậy",2,actions
+201,漂亮,piàoliang,Tính từ,phiêu lượng,xinh đẹp,2,description
+202,新,xīn,Tính từ,tân,mới,2,description
+203,东西,dōngxi,Danh từ,đông tây,"đồ đạc, món đồ, thứ",2,shopping
+204,骑,qí,Động từ,kỵ,"cưỡi, đi (xe đạp, ngựa, mô tô)",2,vehicles
+205,车,chē,Danh từ,xa,xe,2,vehicles
+206,自行车,zìxíngchē,Danh từ,tự hành xa,xe đạp,2,vehicles
+207,摩托车,mótuōchē,Danh từ,ma thác xa,"xe máy, mô tô",2,vehicles
+208,汽车,qìchē,Danh từ,khí xa,"xế hộp, ô tô",2,vehicles
+209,飞机,fēijī,Danh từ,phi cơ,"phi cơ, máy bay",2,vehicles
+210,船,chuán,Danh từ,thuyền,thuyền,2,vehicles
+211,坏,huài,Tính từ,hoại,xấu,2,description
+212,时候,shíhou,Danh từ,thời hậu,lúc,2,time
+213,飞,fēi,Động từ,phi,bay,2,vehicles
+214,机场,jīchǎng,Danh từ,cơ trường,sân bay,2,travel
+215,机票,jīpiào,Danh từ,cơ phiếu,vé máy bay,2,travel
+216,住,zhù,Động từ,trú,sống,2,home
+217,先生,xiānsheng,Danh từ,tiên sinh,"quý ông, ngài, tiên sinh (gọi lịch sự người nam lớn tuổi hơn); chồng, ông xã",2,relationships
+218,朋友,péngyou,Danh từ,bằng hữu,bạn bè,2,relationships
+219,包,bāo,Danh từ / Động từ,bao,gói; cái bao,2,shopping
+220,来,lái,Động từ,lai,đến,2,movement
+222,什么,shénme,Đại từ (nghi vấn),thậm ma,cái gì,2,conversation
+223,白天,báitiān,Danh từ (thời gian),bạch thiên,ban ngày,2,time
+224,上学,shàngxué,Động từ,thượng học,đi học,2,school
+225,放学,fàngxué,Động từ,phóng học,"tan học, ra về",2,school
+226,下课,xiàkè,Động từ,hạ khóa,"tan học, tan lớp",2,school
+227,上课,shàngkè,Động từ,thượng khóa,"lên lớp, đi học",2,school
+228,上班,shàngbān,Động từ,thượng ban,đi làm,2,work
+229,下班,xiàbān,Động từ,hạ ban,tan làm,2,work
+230,打,dǎ,Động từ,đả,"đánh, gọi (xe, điện thoại)",2,phone_and_internet
+231,打球,dǎqiú,Động từ,đả cầu,chơi bóng,2,sports
+232,求,qiú,Động từ,cầu,"cầu xin, yêu cầu, mong muốn",2,help
+233,事,shì,Danh từ,sự,"chuyện, sự việc",2,work
+234,事情,shìqing,Danh từ,sự tình,sự việc,2,work
+235,电影院,diànyǐngyuàn,Danh từ,điện ảnh viện,rạp chiếu phim,2,entertainment
+236,回到,huídào,Động từ,hồi đáo,về đến,2,movement
+237,贵,guì,Tính từ,quý,"đắc, mắc tiền",2,shopping
+238,便宜,piányi,Tính từ,tiện nghi,rẻ,2,shopping
+239,足球,zúqiú,Danh từ,túc cầu,bóng đá,2,sports
+240,篮球,lánqiú,Danh từ,lam cầu,bóng rổ,2,sports
+241,打篮球,dǎlánqiú,Động từ,đả lam cầu,chơi bóng rổ,2,sports
+242,网球,wǎngqiú,Danh từ,võng cầu,tennis,2,sports
+243,一起,yīqǐ,Phó từ,nhất khởi,cùng nhau,2,connectors
+244,票,piào,Danh từ,phiếu,vé,2,entertainment
+245,门票,ménpiào,Danh từ,môn phiếu,vé vào cổng,2,entertainment
+246,请进,qǐng jìn,Cụm từ (giao tiếp),thỉnh tiến,mời vào,2,hospitality
+247,请假,qǐngjià,Động từ,thỉnh giá,"xin nghỉ (nghỉ phép, nghỉ học)",2,work
+248,放假,fàngjià,Động từ,phóng giá,nghỉ lễ,2,work
+249,生病,shēngbìng,Động từ,sinh bệnh,"bị bệnh, ốm",2,health
+250,知道,zhīdào,Động từ,tri đạo,biết,2,memory
+251,看病,kànbìng,Động từ,khán bệnh,khám bệnh,2,health
+252,病人,bìngrén,Danh từ,bệnh nhân,bệnh nhân,2,health
+253,帮,bāng,Động từ,bang,giúp đỡ,2,help
+254,休息,xiūxi,Động từ,hưu tức,nghỉ ngơi,2,health
+255,没事儿,méishìr,Cụm từ (giao tiếp),một sự nhi,không sao hết,2,hospitality
+257,鸡蛋,jīdàn,Danh từ,kê đản,trứng gà,2,food
+258,试,shì,Động từ,thí,thử,2,shopping
+259,好的,hǎo de,Cụm từ (giao tiếp),hảo đích,"(đồng ý) được rồi, ok",2,hospitality
+260,开门,kāimén,Động từ,khai môn,mở cửa,2,actions
+261,开车,kāichē,Động từ,khai xa,lái xe,2,traffic
+262,开始,kāishǐ,Động từ,khai thủy,bắt đầu,2,sequence
+263,走路,zǒulù,Động từ,tẩu lộ,đi bộ,2,traffic
+264,路上,lùshang,Danh từ (phương vị),lộ thượng,trên đường,2,traffic
+265,慢,màn,Tính từ,mạn,chậm,2,comparison
+266,快,kuài,Tính từ,khoái,nhanh,2,comparison
+267,起床,qǐchuáng,Động từ,khởi sàng,thức dậy,2,daily_routine
+268,起来,qǐlai,Động từ,khởi lai,đứng lên,2,daily_routine
+269,打车,dǎchē,Động từ,đả xa,gọi xe,2,traffic
+270,非常,fēicháng,Phó từ,phi thường,"cực kỳ, vô cùng (mức độ cao)",2,degree
+271,一下儿,yīxiàr,Lượng từ,nhất hạ nhi,"một lúc, một chút",2,timing
+272,一会儿,yīhuìr,Danh từ (thời gian),nhất hội nhi,"một lúc, một chút",2,timing
+273,等,děng,Động từ,đẳng,"đợi, chờ đợi",2,timing
+274,家,jiā,Danh từ,gia,nhà,2,home
+275,别的,biéde,Đại từ,biệt đích,cái khác,2,quantity
+277,介绍,jièshào,Động từ,giới thiệu,giới thiệu,2,relationships
+278,男朋友,nánpéngyou,Danh từ,nam bằng hữu,bạn trai,2,relationships
+279,女朋友,nǚpéngyou,Danh từ,nữ bằng hữu,bạn gái,2,relationships
+280,时间,shíjiān,Danh từ,thời gian,thời gian,2,time
+281,重要,zhòngyào,Tính từ,trọng yếu,quan trọng,2,description
+282,包子,bāozi,Danh từ,bao tử,bánh bao hấp nhân,2,food
+283,能,néng,Động từ,năng,có thể (khả năng),2,modals
+284,可以,kěyǐ,Động từ,khả dĩ,có thể (sự cho phép),2,modals
+285,可能,kěnéng,Phó từ / Tính từ,khả năng,"có lẽ, có thể (dự đoán)",2,modals
+286,要,yào,Động từ,yếu,muốn,2,modals
+287,路口,lùkǒu,Danh từ (phương vị),lộ khẩu,giao lộ,2,traffic
+288,那边,nàbian,Đại từ,na biên,ở đó,2,directions
+289,这边,zhèbiān,Đại từ,giá biên,ở bên này,2,directions
+290,孩子,háizi,Danh từ,hài tử,"đứa trẻ, con cái",2,family
+291,小孩儿,xiǎoháir,Danh từ,tiểu hài nhi,trẻ con,2,children
+292,男孩儿,nánháir,Danh từ,nam hài nhi,con trai,2,children
+293,女孩儿,nǚháir,Danh từ,nữ hài nhi,con gái,2,children
+294,女生,nǚshēng,Danh từ,nữ sinh,"bạn nữ, con gái",2,children
+295,男生,nánshēng,Danh từ,nam sinh,"bạn nam, con trai",2,children
+296,动作,dòngzuò,Danh từ,động tác,"động tác, hành động",2,actions
+297,笑,xiào,Động từ,tiếu,cười,2,emotions
+298,生气,shēngqì,Tính từ,sinh khí,tức giận,2,emotions
+299,课,kè,Danh từ,khóa,lớp học,2,school
+300,可爱,kěài,Tính từ,khả ái,dễ thương,2,description
+301,先,xiān,Phó từ,tiên,Đầu tiên,2,sequence
+302,一块儿,yīkuàir,Phó từ,nhất khối nhi,cùng nhau,2,connectors
+303,真,zhēn,Phó từ,chân,thật,2,degree
+304,真的,zhēnde,Phó từ,chân đích,thật á,2,degree
+305,电视机,diànshìjī,Danh từ,điện thị cơ,"ti vi, truyền hình",2,entertainment
+306,商场,shāngchǎng,Danh từ,thương trường,trung tâm mua sắm,2,shopping
+307,商店,shāngdiàn,Danh từ,thương điếm,cửa hàng,2,shopping
+308,周末,zhōumò,Danh từ (thời gian),chu mạt,ngày cuối tuần,2,calendar
+309,觉得,juéde,Động từ,giác đắc,cảm thấy,2,conversation
+310,行,xíng,Tính từ,hành,"ok, được rồi",2,hospitality
+311,到,dào,Động từ,đáo,đến,2,movement
+312,河内,hénèi,Danh từ (phương vị),hà nội,Hà Nội,2,cities_and_countries
+313,首都,shǒudū,Phó từ,thủ đô,thủ đô,2,cities_and_countries
+314,半年,bànnián,Danh từ (thời gian),bán niên,nửa năm,2,calendar
+315,帮忙,bāngmáng,Động từ,bang mang,giúp đỡ,2,help
+316,马上,mǎshàng,Phó từ,mã thượng,ngay lập tức,2,timing
+317,跟,gēn,Giới từ / Liên từ,cân,"cùng, và (sự đồng hành)",2,connectors
+318,从……到,cóng……dào,Giới từ (cặp),tòng … đáo,Từ... đến,2,distance
+319,爱好,àihào,Danh từ,ái hảo,sở thích,2,entertainment
+320,唱,chàng,Động từ,xướng,hát,2,entertainment
+321,唱歌,chànggē,Động từ,xướng ca,hát,2,entertainment
+322,牛奶,niúnǎi,Danh từ,ngưu nãi,sữa bò,2,meals
+323,书店,shūdiàn,Danh từ,thư điếm,hiệu sách,2,shopping
+324,拿,ná,Động từ,nã,lấy,2,actions
+325,渴,kě,Tính từ,khát,khát,2,meals
+326,忘,wàng,Động từ,vong,quên,2,memory
+327,近,jìn,Tính từ,cận,gần,2,distance
+328,远,yuǎn,Tính từ,viễn,xa,2,distance
+329,地方,dìfāng,Danh từ,địa phương,"địa điểm, nơi",2,distance
+330,水,shuǐ,Danh từ,thủy,nước,2,meals
+331,树,shù,Danh từ,thụ,cây,2,nature
+332,山,shān,Danh từ,sơn,núi,2,nature
+333,河,hé,Danh từ,hà,dòng sông,2,nature
+334,花,huā,Danh từ,hoa,hoa,2,nature
+335,不用,bùyòng,Động từ,bất dụng,không cần,2,hospitality
+336,一些,yīxiē,Số từ,nhất ta,một số,2,quantity
+337,肉,ròu,Danh từ,nhục,thịt,2,food
+338,牛肉,niúròu,Danh từ,ngưu nhục,thịt bò,2,food
+339,羊肉,yángròu,Danh từ,dương nhục,thịt cừu,2,food
+340,玩儿,wánr,Danh từ,ngoạn nhi,chơi,2,entertainment
+341,出去,chūqù,Động từ,xuất khứ,đi ra ngoài,2,movement
+342,说话,shuōhuà,Động từ,thuyết thoại,nói chuyện,2,conversation
+343,话,huà,Danh từ,thoại,lời nói,2,conversation
+344,听说,tīngshuō,Động từ,thính thuyết,nghe nói là,2,conversation
+345,公园,gōngyuán,Danh từ,công viên,khu vườn,2,nature
+347,公司,gōngsī,Danh từ,công ti,công ty,2,work
+348,别,bié,Đại từ,biệt,Đừng,2,modals
+349,一边,yībiān,Phó từ,nhất biên,vừa...vừa,2,connectors
+350,好看,hǎokàn,Tính từ,hảo khán,đẹp,2,description
+351,好听,hǎotīng,Tính từ,hảo thính,nghe hay,2,description
+352,打开,dǎkāi,Động từ,đả khai,mở,2,actions
+353,开玩笑,kāiwánxiào,Động từ,khai ngoạn tiếu,"trêu đùa, nói giỡn",2,emotions
+354,洗,xǐ,Động từ,tẩy,rửa,2,daily_routine
+355,手,shǒu,Danh từ,thủ,tay,2,health
+356,手表,shǒubiǎo,Danh từ,thủ biểu,đồng hồ ,2,time
+357,洗手间,xǐshǒujiān,Danh từ,tẩy thủ gian,nhà vệ sinh,2,home
+358,高,gāo,Tính từ,cao,cao,2,comparison
+359,穿,chuān,Động từ,xuyên,mặc,2,clothing
+360,新年,xīnnián,Danh từ (thời gian),tân niên,năm mới,2,celebrations
+361,春节,chūnjié,Danh từ (thời gian),xuân tiết,Tết Nguyên Đán,2,celebrations
+362,快乐,kuàilè,Tính từ,khoái lạc,"vui vẻ, hạnh phúc",2,celebrations
+363,生日,shēngrì,Danh từ (thời gian),sinh nhật,sinh nhật,2,celebrations
+364,国外,guówài,Danh từ (phương vị),quốc ngoại,nước ngoài,2,cities_and_countries
+365,外语,wàiyǔ,Danh từ,ngoại ngữ,ngoại ngữ,2,language
+366,加拿大,jiānádà,Danh từ,gia nã đại,Canada,2,cities_and_countries
+367,日本,rìběn,Danh từ,nhật bản,Nhật Bản,2,cities_and_countries
+368,国家,guójiā,Danh từ,quốc gia,quốc gia,2,cities_and_countries
+369,块,kuài,Lượng từ,khối,"miếng, cái, mảnh, cục; 1 tệ (khẩu ngữ)",2,money_and_units
+370,元,yuán,Lượng từ,nguyên,tệ (CNY-đơn vị tiền tệ Trung Quốc),2,money_and_units
+371,角,jiǎo,Lượng từ,giác,hào = 1/10 tệ,2,money_and_units
+372,毛,máo,Lượng từ,mao,"lông, tóc",2,health
+373,冰块,bīngkuài,Danh từ,băng khối,đá viên,2,meals
+374,糖块,tángkuài,Danh từ,đường khối,cục kẹo,2,meals
+375,比,bǐ,Giới từ,tỷ,"hơn, so",2,comparison
+376,比较,bǐjiào,"Động từ, Giới từ, Phó từ",tỷ giáo,"so sánh; so với; tương đối, khá",2,comparison
+377,千,qiān,Số từ,thiên,nghìn,2,money_and_units
+378,里边,lǐbian,Danh từ (phương vị),lý biên,bên trong,2,position
+379,外边,wàibian,Danh từ (phương vị),ngoại biên,bên ngoài,2,position
+380,东边,dōngbian,Danh từ (phương vị),đông biên,phía đông,2,directions
+381,西边,xībiān,Danh từ (phương vị),tây biên,phía tây,2,directions
+382,南边,nánbian,Danh từ (phương vị),nam biên,phía nam,2,directions
+383,北边,běibiān,Danh từ (phương vị),bắc biên,phía bắc,2,directions
+384,对面,duìmiàn,Danh từ,đối diện,đối diện,2,position
+385,后面,hòumiàn,Danh từ (phương vị),hậu diện,phía sau,2,position
+386,前面,qiánmiàn,Danh từ (phương vị),tiền diện,phía trước,2,position
+387,上面,shàngmiàn,Danh từ (phương vị),thượng diện,phía trên,2,position
+388,下面,xiàmiàn,Danh từ (phương vị),hạ diện,phía dưới,2,position
+389,地图,dìtú,Danh từ,địa đồ,"bản đồ, địa đồ",2,directions
+390,还是,háishi,"Liên từ, Phó từ",hoàn thị,"hay là; vẫn, vẫn còn",2,connectors
+391,明白,míngbai,Danh từ,minh bạch,hiểu,2,memory
+392,房子,fángzi,Danh từ,phòng tử,ngôi nhà,2,home
+393,房间,fángjiān,Danh từ,phòng gian,căn phòng,2,home
+394,间,jiān,Danh từ (phương vị),gian,phòng,2,quantity
+395,照片,zhàopiàn,Danh từ,chiếu phiến,bức ảnh,2,home
+396,旁边,pángbiān,Danh từ (phương vị),bàng biên,bên cạnh,2,position
+397,红色,hóngsè,Danh từ,hồng sắc,màu đỏ,2,colors
+398,黑色,hēisè,Danh từ,hắc sắc,màu đen,2,colors
+399,颜色,yánsè,Danh từ,nhan sắc,màu sắc,2,colors
+400,哭,kū,Động từ,khốc,khóc,2,emotions
+401,早,zǎo,Tính từ,tảo,sớm; buổi sáng,2,timing
+402,晚,wǎn,Danh từ,vãn,muộn; buổi tối,2,timing
+403,左边,zuǒbian,Danh từ (phương vị),tả biên,bên trái,2,directions
+404,右边,yòubian,Danh từ (phương vị),hữu biên,bên phải,2,directions
+405,中间,zhōngjiān,Danh từ (phương vị),trung gian,ở giữa,2,position
+406,一样,yīyàng,Đại từ,nhất dạng,giống nhau,2,comparison
+407,哎呀,āiyā,Thán từ,ai nha,Ôi chao,2,emotions
+408,我的天,wǒ de tiān,Thán từ,ngã đích thiên,Trời đất ơi,2,emotions
+409,车站,chēzhàn,Danh từ,xa trạm,"bến xe, ga xe",2,travel
+410,站,zhàn,Động từ,trạm,đứng,2,actions
+411,来到,láidào,Động từ,lai đáo,đến,2,movement
+412,车票,chēpiào,Danh từ,xa phiếu,vé xe,2,travel
+414,放,fàng,Động từ,phóng,đặt,2,actions
+415,钱包,qiánbāo,Danh từ,tiền bao,cái ví,2,shopping
+416,身上,shēnshang,Danh từ (phương vị),thân thượng,trên người,2,position
+417,身边,shēnbiān,Danh từ (phương vị),thân biên,"xung quanh, chung quanh",2,position
+418,在身边,zài shēnbiān,Danh từ (phương vị),tại thân biên,bên cạnh,2,position
+419,睡,shuì,Động từ,thụy,ngủ,2,daily_routine
+420,坐下,zuòxia,Động từ,tọa hạ,ngồi xuống,2,actions
+421,出来,chūlái,Động từ,xuất lai,đi ra ngoài,2,movement
+423,有的,yǒu de,Đại từ,hữu đích,có thứ; có một số,2,quantity
+424,有时,yǒushí,Đại từ,hữu thời,thỉnh thoảng,2,timing
+425,着,zhe,Trợ từ,trước,nhấn mạnh sự tiếp diễn,2,grammar
+426,考试,kǎoshì,Danh từ / Động từ,khảo thí,làm bài kiểm tra,2,exams
+427,考,kǎo,Động từ,khảo,kiểm tra,2,exams
+428,难,nán,Tính từ,nan,khó,2,exams
+429,问题,wèntí,Danh từ,vấn đề,"câu hỏi, vấn đề",2,exams
+430,最后,zuìhòu,Danh từ (phương vị),tối hậu,cuối cùng,2,sequence
+431,回答,huídá,Động từ,hồi đáp,trả lời,2,exams
+432,对,duì,Tính từ / Giới từ,đối,đối với; đúng vậy; đúng,2,exams
+433,错,cuò,Tính từ,thác,sai,2,exams
+434,记得,jìde,Động từ,ký đắc,nhớ,2,memory
+435,忘记,wàngjì,Động từ,vong ký,quên,2,memory
+436,记住,jìzhu,Động từ,ký trú,ghi nhớ,2,memory
+437,听写,tīngxiě,Động từ,thính tả,nghe viết,2,language
+438,教,jiào,Động từ,giáo,dạy học,2,school
+439,教室,jiàoshì,Danh từ,giáo thất,lớp học,2,school
+440,教授,jiàoshòu,Danh từ,giáo thụ,giáo sư,2,school
+441,教学楼,jiàoxuélóu,Danh từ,giáo học lâu,giảng đường,2,school
+442,页,yè,Số từ,hiệt,trang sách,2,study
+443,课本,kèběn,Danh từ,khóa bản,sách giáo khoa,2,study
+444,课文,kèwén,Danh từ,khóa văn,"bài khóa, đoạn văn",2,study
+445,次,cì,Lượng từ,thứ,lần,2,sequence
+446,第,dì,Trợ từ,đệ,thứ (thứ tự),2,sequence
+447,第一,dìyī,Số từ,đệ nhất,"thứ nhất, đầu tiên",2,sequence
+448,上次,shàngcì,Danh từ (thời gian),thượng thứ,lần trước,2,sequence
+449,下次,xiàcì,Danh từ (thời gian),hạ thứ,lần sau,2,sequence
+450,住在,zhù zài,Động từ,trú tại,"sống tại, sống ở",2,home
+451,想,xiǎng,Động từ,tưởng,nghĩ; muốn; nhớ,2,modals
+452,进来,jìnlái,Động từ,tiến lai,vào (người ở trong nói),2,movement
+453,进去,jìnqù,Động từ,tiến khứ,vào (người bên ngoài nói),2,movement
+454,得到,dédào,Động từ,đắc đáo,đạt được,2,help
+455,道德,dàodé,Danh từ,đạo đức,đạo đức,2,school
+456,日期,rìqī,Danh từ (thời gian),nhật kỳ,ngày,2,calendar
+457,地点,dìdiǎn,Danh từ,địa điểm,"địa điểm, nơi",2,distance
+458,地址,dìzhǐ,Danh từ,địa chỉ,địa chỉ,2,distance
+459,重,zhòng,Tính từ,trọng,nặng,2,comparison
+460,中心,zhōngxīn,Danh từ,trung tâm,trung tâm,2,distance
+461,重心,zhòngxīn,Danh từ,trọng tâm,trọng tâm,2,sports
+462,书包,shūbāo,Danh từ,thư bao,cặp sách,2,study
+463,读书,dúshū,Danh từ,độc thư,đi học (nghĩa bóng); đọc sách (nghĩa đen),2,study
+464,本子,běnzi,Danh từ,bản tử,sách,2,study
+465,中文,zhōngwén,Danh từ,trung văn,"tiếng Trung, ngữ văn Trung",2,language
+466,汉语,hànyǔ,Danh từ,hán ngữ,Tiếng Trung,2,language
+467,班,bān,Danh từ,ban,lớp học,2,school
+468,小学生,xiǎoxuéshēng,Danh từ,tiểu học sinh,học sinh tiểu học,2,children
+469,中学生,zhōngxuéshēng,Danh từ,trung học sinh,học sinh trung học,2,children
+470,有用,yǒuyòng,Tính từ,hữu dụng,có ích,2,description
+471,无用,wúyòng,Tính từ,vô dụng,vô ích,2,description
+472,找到,zhǎodào,Động từ,trảo đáo,"tìm thấy, tìm được",2,actions
+473,用,yòng,Động từ / Giới từ,dụng,sử dụng,2,actions
+474,去年,qùnián,Danh từ (thời gian),khứ niên,năm ngoái,2,calendar
+475,明年,míngnián,Danh từ (thời gian),minh niên,năm tới,2,calendar
+476,前天,qiántiān,Danh từ (thời gian),tiền thiên,hôm kia,2,calendar
+477,昨天,zuótiān,Danh từ (thời gian),tạc thiên,hôm qua,2,calendar
+478,后天,hòutiān,Danh từ (thời gian),hậu thiên,ngày mốt,2,calendar
+479,明天,míngtiān,Danh từ (thời gian),minh thiên,ngày mai,2,calendar
+480,今天,jīntiān,Danh từ (thời gian),kim thiên,hôm nay,2,calendar
+481,还没,hái méi,Phó từ,hoàn một,vẫn chưa,2,timing
+482,准备,zhǔnbèi,Động từ,chuẩn bị,chuẩn bị,2,exams
+483,知识,zhīshi,Danh từ,tri thức,"kiến thức, tri thức",2,study
+484,认真,rènzhēn,Tính từ,nhận chân,"chăm chỉ, nghiêm túc",2,exams
+485,床,chuáng,Danh từ,sàng,cái giường,2,home
+486,跑步,pǎobù,Động từ,bào bộ,chạy bộ,2,sports
+487,运动,yùndòng,Danh từ / Động từ,vận động,thể thao,2,sports
+488,游泳,yóuyǒng,Danh từ / Động từ,du vịnh,bơi lội,2,sports
+489,每天,měitiān,Danh từ (thời gian),mỗi thiên,mỗi ngày,2,daily_routine
+490,音乐,yīnyuè,Danh từ,âm nhạc,âm nhạc,2,entertainment
+491,出,chū,Động từ,xuất,"xuất, ra ngoài",2,movement
+492,出租车,chūzūchē,Danh từ,xuất tô xa,taxi,2,vehicles
+493,公交车,gōngjiāochē,Danh từ,công giao xa,xe buýt,2,vehicles
+494,公共汽车,gōnggòngqìchē,Danh từ,công cộng khí xa,xe buýt,2,vehicles
+495,火车,huǒchē,Danh từ,hỏa xa,xe lửa,2,vehicles
+496,地铁,dìtiě,Danh từ,địa thiết,tàu điện ngầm,2,vehicles
+497,常常,chángcháng,Phó từ,thường thường,"thường xuyên, thường hay",2,timing
+498,别人,biéren,Đại từ,biệt nhân,những người khác,2,relationships
+499,奖学金,jiǎngxuéjīn,Danh từ,tưởng học kim,học bổng,2,school
+500,金,jīn,Danh từ,kim,"vàng, kim loại vàng (nghĩa bóng chỉ tiền bạc)",2,money_and_units
+501,都,dōu,Phó từ,đô,"mọi, tất cả; đều",2,degree
+502,告诉,gàosu,Động từ,cáo tố,"nói, kể",2,conversation
+503,学院,xuéyuàn,Danh từ,học viện,học viện,2,school
+504,有名,yǒumíng,Tính từ,hữu danh,nổi tiếng,2,description
+505,最,zuì,Phó từ,tối,nhất,2,degree
+506,最好,zuìhǎo,Tính từ,tối hảo,tốt nhất,2,degree
+507,看到,kàndào,Động từ,khán đáo,nhìn thấy,2,actions
+508,下车,xiàchē,Động từ,hạ xa,xuống xe,2,traffic
+509,上车,shàngchē,Động từ,thượng xa,lên xe,2,traffic
+510,地上,dìshang,Danh từ (phương vị),địa thượng,dưới đất,2,position
+511,老人,lǎorén,Danh từ,lão nhân,"người già, người lớn tuổi",2,relationships
+512,过马路,guò mǎlù,Động từ,quá mã lộ,băng qua đường,2,traffic
+513,小朋友,xiǎopéngyǒu,Danh từ,tiểu bằng hữu,"bạn nhỏ, trẻ em, đứa trẻ con",2,children
+514,还给,huángěi,Động từ,hoàn cấp,trả lại,2,help
+515,送给,sònggěi,Động từ,tống cấp,tặng cho,2,celebrations
+516,得,dé,Trợ từ,đắc,phải,2,grammar
+517,地,dì,Trợ từ,địa,đất,2,grammar
+518,的,de,Trợ từ,đích,của,2,grammar
+519,作业,zuòyè,Danh từ,tác nghiệp,bài tập,2,study
+520,干,gān / gàn,Tính từ / Động từ,can / cán,khô; làm,2,actions
+521,干净,gānjìng,Tính từ,can tịnh,sạch sẽ,2,description
+522,楼上,lóushàng,Danh từ (phương vị),lâu thượng,tầng trên,2,home
+523,楼下,lóuxià,Danh từ (phương vị),lâu hạ,tầng dưới,2,home
+524,见面,jiànmiàn,Động từ,kiến diện,gặp mặt,2,relationships
+525,电,diàn,Danh từ,điện,điện,2,home
+526,做饭,zuòfàn,Động từ,tố phạn,"nấu cơm, nấu ăn",2,daily_routine
+527,听到,tīngdào,Động từ,thính đáo,nghe thấy,2,memory
+528,懂,dǒng,Động từ,đổng,hiểu,2,memory
+529,啊,a,Trợ từ,a,"a, á (trợ từ ngữ khí)",2,emotions
+530,诶,ēi,Thán từ,ai,"ê, hêy",2,emotions
+531,走,zǒu,Động từ,tẩu,đi bộ,2,traffic
+532,已经,yǐjīng,Phó từ,dĩ kinh,"đã, rồi",2,timing
+533,每,měi,Đại từ,mỗi,mỗi,2,quantity
+534,海,hǎi,Danh từ,hải,"biển, đại dương",2,nature
+535,上海,shànghǎi,Danh từ,thượng hải,Thượng Hải,2,cities_and_countries
+536,丈夫,zhàngfu,Danh từ,trượng phu,chồng,2,family
+537,妻子,qīzi,Danh từ,thê tử,vợ,2,family
+538,老公,lǎogong,Danh từ,lão công,chồng,2,family
+539,老婆,lǎopó,Danh từ,lão bà,vợ,2,family
+541,小姐,xiǎojie,Danh từ,tiểu thư,"quý cô, quý bà, bà chị",2,relationships
+543,孩子们,háizi men,Danh từ,hài tử môn,những đứa trẻ,2,family
+544,姓,xìng,Động từ,tính,họ,2,relationships
+545,题,tí,Danh từ,đề,câu hỏi,2,exams
+546,跳舞,tiàowǔ,Động từ,khiêu vũ,"khiêu vũ, nhảy",2,entertainment
+547,旅游,lǚyóu,Danh từ / Động từ,lữ du,du lịch,2,travel
+549,踢足球,tīzúqiú,Động từ,thích túc cầu,chơi bóng đá,2,sports
+552,汉字,hànzì,Danh từ,hán tự,Chữ Hán,2,language
+553,离,lí,Giới từ,ly,"cách (bao xa, bao lâu)",2,distance
+554,离开,líkāi,Động từ,ly khai,"rời xa, rời khỏi",2,movement
+555,公里,gōnglǐ,Lượng từ,công lý,ki-lô-mét,2,money_and_units
+556,公斤,gōngjīn,Lượng từ,công cân,ki-lô-gram,2,money_and_units
+557,出门,chūmén,Động từ,xuất môn,đi ra ngoài,2,traffic
+558,往,wǎng,Giới từ,vãng,đi về hướng,2,directions
+559,向,xiàng,Giới từ,hướng,đi về hướng; đối với,2,directions
+560,门,mén,Danh từ,môn,cửa,2,home
+561,服务,fúwù,Danh từ / Động từ,phục vụ,phục vụ,2,hospitality
+562,服务员,fúwùyuán,Danh từ,phục vụ viên,nhân viên phục vụ,2,hospitality
+563,欢迎,huānyíng,Động từ,hoan nghênh,Chào mừng,2,hospitality
+564,出去玩儿,chūqù wánr,Động từ,xuất khứ ngoạn nhi,ra ngoài đi chơi,2,entertainment
+565,电脑游戏,diànnǎoyóuxì,Danh từ,điện não du hí,trò chơi điện tử (trên máy tính),2,entertainment
+566,过,guò,Danh từ,quá,qua; sống; trải qua; vượt qua; từng,2,grammar
+567,两,liǎng,Số từ,lưỡng,hai,2,quantity
+568,因为,yīnwèi,Liên từ,nhân vị,bởi vì,2,connectors
+569,所以,suǒyǐ,Liên từ,sở dĩ,"vì thế, vì vậy",2,connectors
+570,虽然,suīrán,Liên từ,tuy nhiên,mặc dù,2,connectors
+571,但是,dànshì,Liên từ,đãn thị,nhưng,2,connectors
+572,故宫,gùgōng,Danh từ,cố cung,"Tử Cấm Thành, Cố Cung",2,travel
+573,雪,xuě,Danh từ,tuyết,tuyết,2,weather
+574,下雪,xiàxuě,Động từ,hạ tuyết,tuyết rơi,2,weather
+575,白雪,báixuě,Danh từ,bạch tuyết,tuyết trắng,2,nature
+576,阴,yīn,Tính từ,âm,"âm, âm u",2,weather
+577,阴天,yīntiān,Danh từ,âm thiên,ngày nhiều mây,2,weather
+578,晴,qíng,Tính từ,tình,"thanh, thông thoáng, nắng thanh",2,weather
+579,晴天,qíngtiān,Danh từ,tình thiên,ngày có nắng,2,weather
+580,希望,xīwàng,Danh từ / Động từ,hy vọng,"hy vọng, mong ",2,modals
+582,男,nán,Danh từ,nam,"nam giới, con trai, đàn ông",2,children
+583,女,nǚ,Danh từ,nữ,"nữ giới, con gái, phụ nữ",2,children
+584,市场,shìchǎng,Danh từ,thị trường,cái chợ; thị trường,2,shopping
+585,礼物,lǐwù,Danh từ,lễ vật,món quà,2,celebrations
+586,报纸,bàozhǐ,Danh từ,báo chỉ,báo,2,language
+587,忙,máng,Tính từ,mang,bận,2,work
+590,有点儿,yǒudiǎnr,Phó từ,hữu điểm nhi,có hơi (nghĩa tiêu cực),2,degree
+591,手机,shǒujī,Danh từ,thủ cơ,điện thoại cầm tay,2,phone_and_internet
+592,粉色,fěnsè,Danh từ,phấn sắc,màu hồng,2,colors
+593,紫色,zǐsè,Danh từ,tử sắc,màu tím,2,colors
+594,蓝色,lánsè,Danh từ,lam sắc,màu xanh da trời,2,colors
+595,绿色,lǜsè,Danh từ,lục sắc,màu xanh lá,2,colors
+596,橙色,chéngsè,Danh từ,tranh sắc,màu cam,2,colors
+597,黄色,huángsè,Danh từ,hoàng sắc,màu vàng,2,colors
+598,毛衣,máoyī,Danh từ,mao y,áo len,2,clothing
+599,大衣,dàyī,Danh từ,đại y,áo khoác ngoài,2,clothing
+600,雨衣,yǔyī,Danh từ,vũ y,áo mưa,2,clothing
+601,衬衫,chènshān,Danh từ,sấn sam,áo sơ mi,2,clothing
+602,裤子,kùzi,Danh từ,khố tử,quần đùi,2,clothing
+603,裙子,qúnzi,Danh từ,quần tử,váy,2,clothing
+604,雨伞,yǔsǎn,Danh từ,vũ tản,"cây dù, cái ô",2,clothing
+605,件,jiàn,Lượng từ,kiện,"(lượng từ cho công việc, sự việc, quần áo, văn kiện)",2,quantity
+606,呢,ne,Trợ từ,ni,(trợ từ ngữ khí làm diệu ngữ điệu),2,conversation
+607,就,jiù,Phó từ,tựu,"thì, là, đã, chính",2,grammar
+608,眼睛,yǎnjīng,Danh từ,nhãn tình,mắt,2,health
+609,药,yào,Danh từ,dược,thuốc,2,health
+610,吃药,chīyào,Động từ,cật dược,uống thuốc,2,health
+611,意思,yìsi,Danh từ,ý tư,"ý nghĩa, có nghĩa là",2,language
+612,有意思,yǒuyìsi,Tính từ,hữu ý tư,"thú vị, hấp dẫn",2,description
+613,有帮助,yǒu bāngzhù,Tính từ,hữu bang trợ,"có ích, hữu ích",2,help
+614,帮助,bāngzhù,Danh từ / Động từ,bang trợ,giúp đỡ,2,help
+615,生词,shēngcí,Danh từ,sinh từ,từ mới,2,language
+616,开心,kāixīn,Tính từ,khai tâm,vui mừng,2,celebrations
+618,鱼,yú,Danh từ,ngư,cá,2,nature
+619,鱼肉,yúròu,Danh từ,ngư nhục,thịt cá,2,food
+620,苹果,píngguǒ,Danh từ,bình quả,quả táo,2,food
+621,洗脸,xǐliǎn,Động từ,tẩy kiểm,rửa mặt,2,daily_routine
+622,西瓜,xīguā,Danh từ,tây qua,dưa hấu,2,food
+623,洗碗,xǐwǎn,Động từ,tẩy oản,rửa bát,2,daily_routine
+624,洗衣服,xǐyīfú,Động từ,tẩy y phục,giặt đồ,2,daily_routine
+625,洗澡,xǐzǎo,Động từ,tẩy táo,tắm rửa,2,daily_routine
+626,完,wán,Động từ,hoàn,làm xong,2,sequence
+627,完成,wánchéng,Động từ,hoàn thành,hoàn thành,2,sequence
+628,咖啡,kāfēi,Danh từ,ca phi,cà phê,2,meals
+629,铅笔,qiānbǐ,Danh từ,diên bút,bút chì,2,study
+630,宾馆,bīnguǎn,Danh từ,tân quán,khách sạn,2,travel
+631,最近,zuìjìn,Danh từ (phương vị),tối cận,gần đây,2,calendar
+632,火车站,huǒchēzhàn,Danh từ,hỏa xa trạm,ga tàu lửa,2,travel
+633,地铁站,dìtiězhàn,Danh từ,địa thiết trạm,ga tàu điện ngầm,2,travel
+634,让,ràng,Động từ,nhượng,cho phép,2,modals
+635,叫,jiào,Động từ,khiếu,gọi,2,phone_and_internet
 636,季节,jìjié,Danh từ,quý tiết,"mùa, vụ",3,seasons
 637,春天,chūntiān,Danh từ,xuân thiên,mùa xuân,3,seasons
 638,夏天,xiàtiān,Danh từ,hạ thiên,"mùa hè, mùa hạ",3,seasons

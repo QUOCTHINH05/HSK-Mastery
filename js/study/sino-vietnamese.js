@@ -1,4 +1,4 @@
-// Supplemental flashcard readings for missing CSV fields. Use whole words, since
+// Supplemental dictionary and flashcard readings for missing CSV fields. Use whole words, since
 // characters such as 行 and 乐 change reading by context. The CSV always wins.
 // Based on vocabulary.csv, with individual readings checked at https://hvdic.thivien.net/.
 const readings = {
@@ -86,11 +86,11 @@ const readings = {
     '还没': 'hoàn một', '准备': 'chuẩn bị', '知识': 'tri thức', '认真': 'nhận chân', '床': 'sàng',
     '跑步': 'bào bộ', '运动': 'vận động', '游泳': 'du vịnh', '每天': 'mỗi thiên', '音乐': 'âm nhạc', '出': 'xuất',
     '出租车': 'xuất tô xa', '公交车': 'công giao xa', '公共汽车': 'công cộng khí xa', '火车': 'hỏa xa',
-    '地铁': 'địa thiết', '常常': 'thường thường', '别人': 'biệt nhân', '奖学金': 'thưởng học kim', '金': 'kim',
+    '地铁': 'địa thiết', '常常': 'thường thường', '别人': 'biệt nhân', '奖学金': 'tưởng học kim', '金': 'kim',
     '都': 'đô', '告诉': 'cáo tố', '学院': 'học viện', '有名': 'hữu danh', '最': 'tối', '最好': 'tối hảo',
     '看到': 'khán đáo', '下车': 'hạ xa', '上车': 'thượng xa', '地上': 'địa thượng', '老人': 'lão nhân',
     '过马路': 'quá mã lộ', '小朋友': 'tiểu bằng hữu', '还给': 'hoàn cấp', '送给': 'tống cấp', '得': 'đắc',
-    '地': 'địa', '作业': 'tác nghiệp', '干': 'can', '干净': 'can tịnh', '楼上': 'lâu thượng', '楼下': 'lâu hạ',
+    '地': 'địa', '作业': 'tác nghiệp', '干': 'can / cán', '干净': 'can tịnh', '楼上': 'lâu thượng', '楼下': 'lâu hạ',
     '见面': 'kiến diện', '电': 'điện', '做饭': 'tố phạn', '听到': 'thính đáo', '懂': 'đổng', '啊': 'a',
     '诶': 'ai', '走': 'tẩu', '已经': 'dĩ kinh', '每': 'mỗi', '海': 'hải', '上海': 'thượng hải',
     '丈夫': 'trượng phu', '妻子': 'thê tử', '老公': 'lão công', '老婆': 'lão bà', '小姐': 'tiểu thư',

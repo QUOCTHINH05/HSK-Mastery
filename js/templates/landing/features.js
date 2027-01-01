@@ -16,7 +16,7 @@ export default `
             <div class="lp-feature-copy">
                 <span class="lp-feature-number"><i class="fa-solid fa-book-open" aria-hidden="true"></i>02 / TỪ VỰNG</span>
                 <h3>Tra một từ. Hiểu thêm một chút.</h3>
-                <p>Tra chữ Hán, pinyin và nghĩa tiếng Việt theo từng cấp độ. Lưu những từ cần ôn vào Collections để quay lại bất cứ lúc nào.</p>
+                <p>Tra chữ Hán, Pinyin, từ loại, âm Hán Việt và nghĩa tiếng Việt theo từng cấp độ. Nghe phát âm và ôn lại các từ trong mỗi trang.</p>
                 <a href="app.html#dictionary" class="lp-link">Khám phá từ điển<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
         </article>

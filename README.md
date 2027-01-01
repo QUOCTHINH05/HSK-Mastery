@@ -11,12 +11,13 @@ Frontend chạy trực tiếp trên trình duyệt, không cần bước build. 
 | Khu vực | Chức năng |
 | --- | --- |
 | **Landing page** | Giới thiệu ứng dụng, tính năng và chọn nhanh cấp HSK 1–5 để bắt đầu học. |
+| **Tài khoản** | Đăng ký, đăng nhập bằng email hoặc Google, xác minh email, đặt lại mật khẩu và đăng xuất ngay trên trang. Có thể tiếp tục học với tư cách khách. |
 | **Góc học tập** | Chọn cấp HSK, chiều **Trung → Việt / Việt → Trung**, số từ **10 / 20 / 50 / 100** và kiểu bài **trắc nghiệm / thử thách nhập đáp án**. |
 | **Từ điển HSK** | Tra chữ Trung hoặc nghĩa Việt (có/không dấu) trên HSK 1–5; tự mở đúng cấp/tab và làm nổi bật kết quả. Bộ chọn tab gọn, có nút trước/sau và ôn tab hiện tại. |
 | **Collections** | Lưu từ cần ôn theo cấp HSK và luyện tập lại từ danh sách cá nhân. |
 | **Đọc văn bản** | Nhập đoạn tiếng Trung, chọn giọng của thiết bị và nghe đọc. |
 | **Bài đọc** | Chọn bài học hoặc đoạn văn dài, nghe MP3 và bật tắt riêng chữ Hán, Pinyin, bản dịch tiếng Việt. |
-| **Kỷ lục** | Theo dõi thành tích luyện tập được lưu trên trình duyệt. |
+| **Kỷ lục** | Theo dõi thành tích tốt nhất theo chế độ, số từ và cấp HSK. |
 | **AI Tutor** | Hỏi đáp theo cấp HSK, luyện hội thoại, nhận gợi ý; trả lời dạng streaming, hỗ trợ dừng và thử lại. |
 | **Scan & Translate** | Tải ảnh hoặc chụp ảnh, OCR chữ Trung, kiểm tra/chỉnh sửa văn bản rồi dịch sang tiếng Việt. |
 | **AI Quiz** | Tạo bài chọn từ theo nghĩa hoặc điền từ vào câu, chấm điểm, xem giải thích và ôn bằng flashcard; thêm từ vào Collections. |
@@ -37,7 +38,7 @@ Giao diện sử dụng **Be Vietnam Pro**, hỗ trợ sáng/tối và màn hìn
 | Frontend | HTML, JavaScript ES Modules, Vue 3 Composition API qua CDN |
 | Giao diện | Tailwind CSS cho trang học, CSS tùy chỉnh, Font Awesome, Be Vietnam Pro |
 | Dữ liệu từ vựng | CSV, Papa Parse |
-| Lưu trữ cá nhân | localStorage của trình duyệt |
+| Tài khoản và lưu trữ | Firebase Authentication, Cloud Firestore và localStorage của trình duyệt |
 | Âm thanh | Web Speech API cho từ và văn bản, HTML Audio cho bản thu và hiệu ứng MP3 |
 | Backend AI | Python, FastAPI, Pydantic, HTTPX, Pillow |
 | Chạy mô hình | Ollama: `qwen3:4b-instruct` và `qwen3-vl:2b-instruct` |
@@ -80,6 +81,8 @@ Mở:
 - Trang học: <http://127.0.0.1:5500/app.html>
 
 Ở bước này có thể dùng các chức năng học tập thông thường mà chưa cần chạy FastAPI hoặc Ollama. Script phục vụ frontend chỉ cho phép truy cập các trang và tài nguyên giao diện; không phục vụ thư mục backend.
+
+Để bật đăng nhập, làm theo [hướng dẫn Firebase cho localhost và GitHub Pages](docs/firebase.md). Cấu hình web nằm ở `.env` tại thư mục gốc. Nếu chưa cấu hình, bạn vẫn học được với tư cách khách. Có thể thử toàn bộ luồng bằng Firebase Emulator.
 
 Dùng HTTP server thay vì mở HTML bằng `file://` để các ES Module và file CSV được nạp đúng.
 
@@ -138,7 +141,7 @@ Giữ ba tiến trình hoạt động khi dùng AI: **frontend server, FastAPI v
 ### 5. Dùng thử
 
 1. Vào **Góc học tập**, chọn HSK, chiều luyện tập, số từ và kiểu bài rồi bắt đầu.
-2. Mở **Từ điển**, thêm một số từ vào **Collections** để ôn riêng.
+2. Mở **Từ điển**, tra một từ, xem âm Hán Việt, nghe phát âm và chọn **Ôn tab này** để luyện tập.
 3. Mở **AI Tutor**, kiểm tra kết nối và gửi một câu hỏi ngắn.
 4. Trong **Scan & Translate**, chọn ảnh chữ Trung rõ nét, bấm OCR, rà lại văn bản rồi dịch.
 5. Trong **AI Quiz**, chọn cấp và nguồn từ, tạo đề, nộp bài và ôn lại bằng flashcard.
@@ -168,11 +171,13 @@ Cùng một từ có thể xuất hiện ở nhiều cấp HSK với các ID ri�
 
 | Loại dữ liệu | Cách lưu hiện tại |
 | --- | --- |
-| Collections, kỷ lục, tùy chọn giao diện và giọng đọc | localStorage trên trình duyệt |
+| Collections và kỷ lục của khách | localStorage trên trình duyệt, giữ nguyên khi đăng nhập rồi đăng xuất |
+| Collections và kỷ lục của tài khoản | Firestore và bản sao cục bộ riêng theo UID. Không tự nhập dữ liệu khách. |
+| Tùy chọn giao diện và giọng đọc | localStorage trên trình duyệt |
 | Hội thoại Tutor | Mặc định trong phiên; lưu localStorage khi bật “Lưu trên thiết bị này” |
 | Ảnh OCR, văn bản và bản dịch hiện tại | Không được lưu thành lịch sử lâu dài trong ứng dụng |
 | Đề và kết quả AI Quiz | Trong phiên; từ thêm vào Collections được lưu riêng |
-| Tài khoản và đồng bộ giữa thiết bị | Chưa triển khai |
+| Phiên đăng nhập | Firebase Authentication quản lý trên trình duyệt |
 
 Xóa dữ liệu trình duyệt có thể làm mất dữ liệu cá nhân đã lưu. Các địa chỉ `localhost`, `127.0.0.1` và các cổng khác nhau có vùng lưu trữ riêng.
 
@@ -196,7 +201,7 @@ Sau khi khởi động frontend, FastAPI và Ollama:
 4. Tạo đề AI Quiz, nộp bài, xem flashcard và kiểm tra khả năng lưu từ.
 5. Thử đóng/mở sidebar, đổi sáng/tối và tạm dừng/tiếp tục mẫu âm thanh.
 
-Các bộ kiểm thử tự động và script thử tải được giữ riêng trong môi trường phát triển, không nằm trong bản mã nguồn này. Kết quả OCR, dịch và câu ví dụ cần được kiểm tra về chất lượng ngôn ngữ, bên cạnh trạng thái thành công của API.
+Xem [kiểm thử tài khoản và đồng bộ](docs/firebase.md#kiem-thu). Kết quả OCR, dịch và câu ví dụ cần được kiểm tra về chất lượng ngôn ngữ, bên cạnh trạng thái thành công của API.
 
 ## Xử lý một số lỗi thường gặp
 
@@ -222,6 +227,7 @@ Nếu backend khóa hàng đợi sau một inference bị timeout hoặc mất k
 | [js/templates/site-footer.js](js/templates/site-footer.js) | Mẫu chân trang dùng chung cho hai trang |
 | [css/](css/) | Giao diện landing, sidebar, bài học, AI và footer |
 | [js/app.js](js/app.js) | Khởi tạo Vue và kết nối các controller |
+| [js/auth/](js/auth/) | Giao diện tài khoản, phiên Firebase và đồng bộ dữ liệu học |
 | [js/config.js](js/config.js) | Cấp/chế độ học, giọng đọc và cấu hình frontend AI |
 | [js/api/](js/api/) | HTTP client và xử lý SSE |
 | [js/tutor/](js/tutor/) | Trạng thái Tutor, OCR/dịch và AI Quiz |
@@ -238,7 +244,7 @@ Nếu backend khóa hàng đợi sau một inference bị timeout hoặc mất k
 
 Ứng dụng hiện phù hợp cho việc tự học và thử nghiệm AI trên máy cá nhân. Frontend có thể phục vụ dưới dạng trang tĩnh; các chức năng AI cần backend/Ollama riêng. Bản frontend trên GitHub Pages không tự cung cấp mô hình AI cho người truy cập.
 
-Các hướng phát triển tiếp theo có thể gồm tài khoản, cơ sở dữ liệu, đồng bộ tiến độ, ôn tập ngắt quãng và lộ trình cá nhân hóa. Đây là các hạng mục định hướng, chưa phải tính năng hiện có.
+Các hướng phát triển tiếp theo có thể gồm ôn tập ngắt quãng và lộ trình cá nhân hóa.
 
 ## Đóng góp và liên hệ
 

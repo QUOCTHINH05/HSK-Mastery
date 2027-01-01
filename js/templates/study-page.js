@@ -3,7 +3,7 @@ import sidebarTemplate from './study/sidebar.js';
 import tutorTemplate from './study/tutor.js';
 import learningTemplate from './study/learning.js';
 import recordsTemplate from './study/records.js';
-import dictionaryTemplate from './study/dictionary.js';
+import dictionaryTemplate from './study/dictionary.js?v=20261231-3';
 import readerTemplate from './study/reader.js?v=20261227-2';
 import quizTemplate from './study/quiz.js?v=20261231-1';
 import challengeTemplate from './study/challenge.js';
@@ -23,6 +23,7 @@ export default `
                 <h1>{{ pageInfo.label }}</h1><p>{{ pageInfo.description }}</p></div>
             <span class="workspace-level"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>HSK 1–5</span>
             <details id="palette-picker" class="palette-picker"></details>
+            <div class="account" id="account"></div>
         </header>
 
         <div id="workspace-content" tabindex="-1" class="workspace-content flex-1 max-w-6xl w-full mx-auto px-4">
@@ -40,7 +41,7 @@ export default `
             </div>
             <study-dashboard v-else-if="currentView === 'dashboard'" :key="dashboardKey"
                 :words-by-level="wordsByLevel" :initial-level="studyLevel" :voice="selectedVoiceId"
-                :direction="quizMode" :count="sessionWordCount"
+                :owner="studyOwner" :direction="quizMode" :count="sessionWordCount"
                 @start="startStudy" @level="studyLevel = $event"></study-dashboard>
             <template v-else-if="currentView === 'tutor'">${tutorTemplate}</template>
             <template v-else-if="currentView === 'scan' || currentView === 'ai-quiz'">${learningTemplate}</template>

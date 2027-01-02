@@ -36,12 +36,12 @@ export function siteFooterTemplate({ studyPage = false } = {}) {
                 <h2>Kết nối với chúng tôi</h2>
                 <a class="site-footer-email" href="mailto:hskmasterysupport@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>hskmasterysupport@gmail.com</span></a>
                 <div class="site-footer-socials">
-                    <a href="#" ${socialLinkAttribute} aria-label="Facebook HSK Mastery — liên kết minh họa" title="Facebook — sắp cập nhật"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</a>
-                    <a href="#" ${socialLinkAttribute} aria-label="TikTok HSK Mastery — liên kết minh họa" title="TikTok — sắp cập nhật"><i class="fa-brands fa-tiktok" aria-hidden="true"></i>TikTok</a>
+                    <a href="#" ${socialLinkAttribute} aria-label="Facebook HSK Mastery — liên kết minh họa" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</a>
+                    <a href="#" ${socialLinkAttribute} aria-label="TikTok HSK Mastery — liên kết minh họa" title="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i>TikTok</a>
                 </div>
             </div>
         </div>
-        <div class="site-footer-bottom"><p>© 2026 HSK Mastery. Cùng bạn trên hành trình học tiếng Trung.</p><p>Thông tin liên hệ minh họa.</p></div>
+        <div class="site-footer-bottom"><p>© 2027 HSK Mastery. Cùng bạn trên hành trình học tiếng Trung.</p></div>
     </div>
 </footer>`;
 }
